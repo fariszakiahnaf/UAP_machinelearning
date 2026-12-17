@@ -1,0 +1,656 @@
+[
+  {
+    "role": "agree_LQ_CLOSE",
+    "id": 34559136,
+    "title": "Print list content in a given order",
+    "tags": "python list python-2.7 for-loop",
+    "body": "lt = ['7,777.7', '777.7', '77,777.7', '77.7'] How can I proceed to print the list content like this ? 7,777.7 777.7 77,777.7 77.7",
+    "combined_text": "Title: Print list content in a given order | Tags: python list python-2.7 for-loop | Body: lt = ['7,777.7', '777.7', '77,777.7', '77.7'] How can I proceed to print the list content like this ? 7,777.7 777.7 77,777.7 77.7",
+    "true_label": "LQ_CLOSE",
+    "bilstm": {
+      "predicted_label": "LQ_CLOSE",
+      "probabilities": {
+        "LQ_CLOSE": 0.575,
+        "LQ_EDIT": 0.4065,
+        "HQ": 0.0185
+      },
+      "top_features_for_predicted": [
+        {
+          "word": "Title",
+          "weight": 0.22139
+        },
+        {
+          "word": "Tags",
+          "weight": 0.18732
+        },
+        {
+          "word": "python",
+          "weight": 0.15474
+        },
+        {
+          "word": "loop",
+          "weight": -0.15467
+        },
+        {
+          "word": "order",
+          "weight": 0.13729
+        },
+        {
+          "word": "content",
+          "weight": -0.11882
+        },
+        {
+          "word": "777",
+          "weight": -0.08038
+        },
+        {
+          "word": "list",
+          "weight": -0.07447
+        },
+        {
+          "word": "lt",
+          "weight": 0.06558
+        },
+        {
+          "word": "in",
+          "weight": -0.06218
+        }
+      ]
+    },
+    "distilbert": {
+      "predicted_label": "LQ_CLOSE",
+      "probabilities": {
+        "LQ_CLOSE": 0.8543,
+        "LQ_EDIT": 0.1017,
+        "HQ": 0.044
+      },
+      "top_features_for_predicted": [
+        {
+          "word": "Tags",
+          "weight": 0.11673
+        },
+        {
+          "word": "order",
+          "weight": 0.11088
+        },
+        {
+          "word": "like",
+          "weight": 0.07841
+        },
+        {
+          "word": "print",
+          "weight": 0.06834
+        },
+        {
+          "word": "can",
+          "weight": 0.05213
+        },
+        {
+          "word": "How",
+          "weight": 0.03685
+        },
+        {
+          "word": "I",
+          "weight": 0.03586
+        },
+        {
+          "word": "Title",
+          "weight": 0.03439
+        },
+        {
+          "word": "777",
+          "weight": -0.03
+        },
+        {
+          "word": "given",
+          "weight": -0.02338
+        }
+      ]
+    }
+  },
+  {
+    "role": "agree_LQ_EDIT",
+    "id": 34552974,
+    "title": "How to get all the child records from different tables based on given parent ID in sql server",
+    "tags": "sql sql-server",
+    "body": "I am having 4 different tables like select * from System select * from Set select * from Item select * from Versions Now for each system Id there will be n no.of Sets , and foe each set there qill be n no. of Items and for each item there will be n no.of Versions . each system has n no of set each Set has n no of Items each Item has n no of Versions So, Now when i give SystemId then i have to retrieve all the records from Set and Items of each set and Versions of each Items in single storedprocedure.",
+    "combined_text": "Title: How to get all the child records from different tables based on given parent ID in sql server | Tags: sql sql-server | Body: I am having 4 different tables like select * from System select * from Set select * from Item select * from Versions Now for each system Id there will be n no.of Sets , and foe each set there qill be n no. of Items and for each item there will be n no.of Versions . each system has n no of set each Set has n no of Items each Item has n no of Versions So, Now when i give SystemId then i have to retrieve all the records from Set and Items of each set and Versions of each Items in single storedprocedure.",
+    "true_label": "LQ_EDIT",
+    "bilstm": {
+      "predicted_label": "LQ_EDIT",
+      "probabilities": {
+        "LQ_CLOSE": 0.0151,
+        "LQ_EDIT": 0.9648,
+        "HQ": 0.0202
+      },
+      "top_features_for_predicted": [
+        {
+          "word": "sql",
+          "weight": 0.2459
+        },
+        {
+          "word": "Tags",
+          "weight": 0.19953
+        },
+        {
+          "word": "Body",
+          "weight": 0.16932
+        },
+        {
+          "word": "select",
+          "weight": 0.14848
+        },
+        {
+          "word": "server",
+          "weight": 0.14022
+        },
+        {
+          "word": "there",
+          "weight": -0.11387
+        },
+        {
+          "word": "n",
+          "weight": 0.1103
+        },
+        {
+          "word": "each",
+          "weight": 0.09336
+        },
+        {
+          "word": "give",
+          "weight": -0.08166
+        },
+        {
+          "word": "records",
+          "weight": -0.07747
+        }
+      ]
+    },
+    "distilbert": {
+      "predicted_label": "LQ_EDIT",
+      "probabilities": {
+        "LQ_CLOSE": 0.0401,
+        "LQ_EDIT": 0.9449,
+        "HQ": 0.0149
+      },
+      "top_features_for_predicted": [
+        {
+          "word": "sql",
+          "weight": 0.0648
+        },
+        {
+          "word": "storedprocedure",
+          "weight": 0.01719
+        },
+        {
+          "word": "Item",
+          "weight": 0.01396
+        },
+        {
+          "word": "and",
+          "weight": -0.0104
+        },
+        {
+          "word": "n",
+          "weight": 0.00986
+        },
+        {
+          "word": "be",
+          "weight": 0.00906
+        },
+        {
+          "word": "I",
+          "weight": -0.00801
+        },
+        {
+          "word": "SystemId",
+          "weight": 0.00753
+        },
+        {
+          "word": "4",
+          "weight": -0.00644
+        },
+        {
+          "word": "when",
+          "weight": -0.00234
+        }
+      ]
+    }
+  },
+  {
+    "role": "agree_HQ",
+    "id": 34555135,
+    "title": "Pandas: read_html",
+    "tags": "python pandas",
+    "body": "I'm trying to extract US states from wiki URL, and for which I'm using Python Pandas. import pandas as pd import html5lib f_states = pd.read_html(' urltoken However, the above code is giving me an error L ImportError Traceback (most recent call last) in () 1 import pandas as pd ----> 2 f_states = pd.read_html(' urltoken ') if flavor in ('bs4', 'html5lib'): 662 if not _HAS_HTML5LIB: --> 663 raise ImportError(\"html5lib not found, please install it\") 664 if not _HAS_BS4: 665 raise ImportError(\"BeautifulSoup4 (bs4) not found, please install it\") ImportError: html5lib not found, please install it I installed html5lib and beautifulsoup4 as well, but it is not working. Can someone help pls.",
+    "combined_text": "Title: Pandas: read_html | Tags: python pandas | Body: I'm trying to extract US states from wiki URL, and for which I'm using Python Pandas. import pandas as pd import html5lib f_states = pd.read_html(' urltoken However, the above code is giving me an error L ImportError Traceback (most recent call last) in () 1 import pandas as pd ----> 2 f_states = pd.read_html(' urltoken ') if flavor in ('bs4', 'html5lib'): 662 if not _HAS_HTML5LIB: --> 663 raise ImportError(\"html5lib not found, please install it\") 664 if not _HAS_BS4: 665 raise ImportError(\"BeautifulSoup4 (bs4) not found, please install it\") ImportError: html5lib not found, please install it I installed html5lib and beautifulsoup4 as well, but it is not working. Can someone help pls.",
+    "true_label": "HQ",
+    "bilstm": {
+      "predicted_label": "HQ",
+      "probabilities": {
+        "LQ_CLOSE": 0.0359,
+        "LQ_EDIT": 0.0538,
+        "HQ": 0.9102
+      },
+      "top_features_for_predicted": [
+        {
+          "word": "pandas",
+          "weight": 0.32636
+        },
+        {
+          "word": "Pandas",
+          "weight": 0.31711
+        },
+        {
+          "word": "please",
+          "weight": -0.1862
+        },
+        {
+          "word": "read_html",
+          "weight": 0.16837
+        },
+        {
+          "word": "Tags",
+          "weight": -0.15631
+        },
+        {
+          "word": "ImportError",
+          "weight": 0.12967
+        },
+        {
+          "word": "python",
+          "weight": -0.12186
+        },
+        {
+          "word": "trying",
+          "weight": 0.09146
+        },
+        {
+          "word": "flavor",
+          "weight": 0.06022
+        },
+        {
+          "word": "extract",
+          "weight": -0.05991
+        }
+      ]
+    },
+    "distilbert": {
+      "predicted_label": "HQ",
+      "probabilities": {
+        "LQ_CLOSE": 0.0833,
+        "LQ_EDIT": 0.072,
+        "HQ": 0.8446
+      },
+      "top_features_for_predicted": [
+        {
+          "word": "Pandas",
+          "weight": 0.37076
+        },
+        {
+          "word": "pandas",
+          "weight": 0.19069
+        },
+        {
+          "word": "f_states",
+          "weight": 0.1631
+        },
+        {
+          "word": "help",
+          "weight": -0.09948
+        },
+        {
+          "word": "_HAS_HTML5LIB",
+          "weight": 0.08571
+        },
+        {
+          "word": "states",
+          "weight": 0.07492
+        },
+        {
+          "word": "giving",
+          "weight": 0.06638
+        },
+        {
+          "word": "read_html",
+          "weight": 0.05484
+        },
+        {
+          "word": "m",
+          "weight": 0.03609
+        },
+        {
+          "word": "me",
+          "weight": 0.00167
+        }
+      ]
+    }
+  },
+  {
+    "role": "distilbert_wins_true_LQ_CLOSE",
+    "id": 34565049,
+    "title": "I cant UPDATE datetime to MySQL",
+    "tags": "php mysql",
+    "body": "I need a little help. I'm try to UPDATE a datetime to MySQL, but it didn't work. The declaration is like this: $startDate = time(); $time = date(\"Y-m-d H:i:s\", strtotime('+7 days', $startDate)); After this i want to UPDATE, but in MySQL is still blank always. UPDATE: mtquery(\"UPDATE table SET end_time = \".$time.\" WHERE id = \".$table['id'].\"\"); If i use NOW() instead of \".$time.\", it works perfectly. If someone can help, please write the solution. Thanks, KoLi",
+    "combined_text": "Title: I cant UPDATE datetime to MySQL | Tags: php mysql | Body: I need a little help. I'm try to UPDATE a datetime to MySQL, but it didn't work. The declaration is like this: $startDate = time(); $time = date(\"Y-m-d H:i:s\", strtotime('+7 days', $startDate)); After this i want to UPDATE, but in MySQL is still blank always. UPDATE: mtquery(\"UPDATE table SET end_time = \".$time.\" WHERE id = \".$table['id'].\"\"); If i use NOW() instead of \".$time.\", it works perfectly. If someone can help, please write the solution. Thanks, KoLi",
+    "true_label": "LQ_CLOSE",
+    "bilstm": {
+      "predicted_label": "LQ_EDIT",
+      "probabilities": {
+        "LQ_CLOSE": 0.2607,
+        "LQ_EDIT": 0.7269,
+        "HQ": 0.0124
+      },
+      "top_features_for_predicted": [
+        {
+          "word": "Title",
+          "weight": -0.18984
+        },
+        {
+          "word": "cant",
+          "weight": 0.15444
+        },
+        {
+          "word": "UPDATE",
+          "weight": 0.13906
+        },
+        {
+          "word": "php",
+          "weight": -0.13642
+        },
+        {
+          "word": "mtquery",
+          "weight": 0.07238
+        },
+        {
+          "word": "I",
+          "weight": 0.06962
+        },
+        {
+          "word": "please",
+          "weight": 0.06062
+        },
+        {
+          "word": "help",
+          "weight": 0.05956
+        },
+        {
+          "word": "d",
+          "weight": 0.05562
+        },
+        {
+          "word": "of",
+          "weight": -0.04897
+        }
+      ]
+    },
+    "distilbert": {
+      "predicted_label": "LQ_CLOSE",
+      "probabilities": {
+        "LQ_CLOSE": 0.6517,
+        "LQ_EDIT": 0.3345,
+        "HQ": 0.0138
+      },
+      "top_features_for_predicted": [
+        {
+          "word": "php",
+          "weight": 0.23529
+        },
+        {
+          "word": "cant",
+          "weight": -0.19008
+        },
+        {
+          "word": "MySQL",
+          "weight": 0.11276
+        },
+        {
+          "word": "it",
+          "weight": 0.08036
+        },
+        {
+          "word": "Title",
+          "weight": 0.0722
+        },
+        {
+          "word": "need",
+          "weight": 0.06641
+        },
+        {
+          "word": "Body",
+          "weight": 0.0608
+        },
+        {
+          "word": "but",
+          "weight": 0.05341
+        },
+        {
+          "word": "help",
+          "weight": -0.04442
+        },
+        {
+          "word": "UPDATE",
+          "weight": 0.04212
+        }
+      ]
+    }
+  },
+  {
+    "role": "distilbert_wins_true_HQ",
+    "id": 34570193,
+    "title": "React Native Post Request via Fetch throws Network Request Failed",
+    "tags": "javascript android react-native fetch",
+    "body": "I´ve came across the following error. At the moment I developing an Android App with React Native therefore I´m planning to use fetch for doing a post request for me. fetch(\" urltoken { method: \"post\", body: JSON.stringify({ param: 'param', param1: 'param', }) } ) .then((response) = > response.json() ) . then((responseData) = > { ToastAndroid.show( \"Response Body -> \" + JSON.stringify(responseData.message), ToastAndroid.SHORT ) }) . catch((error) = > { console.warn(error); }) ; The app now throws an error: TypeError: Network request failed When I change the code to a GET-Request it´s working fine, in the browser with a window.alert() as a return it´s cool and also the chrome extension Postma",
+    "combined_text": "Title: React Native Post Request via Fetch throws Network Request Failed | Tags: javascript android react-native fetch | Body: I´ve came across the following error. At the moment I developing an Android App with React Native therefore I´m planning to use fetch for doing a post request for me. fetch(\" urltoken { method: \"post\", body: JSON.stringify({ param: 'param', param1: 'param', }) } ) .then((response) = > response.json() ) . then((responseData) = > { ToastAndroid.show( \"Response Body -> \" + JSON.stringify(responseData.message), ToastAndroid.SHORT ) }) . catch((error) = > { console.warn(error); }) ; The app now throws an error: TypeError: Network request failed When I change the code to a GET-Request it´s working fine, in the browser with a window.alert() as a return it´s cool and also the chrome extension Postman returns data correctly.",
+    "true_label": "HQ",
+    "bilstm": {
+      "predicted_label": "LQ_EDIT",
+      "probabilities": {
+        "LQ_CLOSE": 0.028,
+        "LQ_EDIT": 0.595,
+        "HQ": 0.3771
+      },
+      "top_features_for_predicted": [
+        {
+          "word": "urltoken",
+          "weight": 0.3096
+        },
+        {
+          "word": "body",
+          "weight": 0.25276
+        },
+        {
+          "word": "me",
+          "weight": 0.19099
+        },
+        {
+          "word": "fetch",
+          "weight": 0.15585
+        },
+        {
+          "word": "stringify",
+          "weight": -0.15102
+        },
+        {
+          "word": "following",
+          "weight": -0.10507
+        },
+        {
+          "word": "for",
+          "weight": 0.08334
+        },
+        {
+          "word": "TypeError",
+          "weight": -0.08197
+        },
+        {
+          "word": "ve",
+          "weight": -0.07346
+        },
+        {
+          "word": "warn",
+          "weight": 0.0372
+        }
+      ]
+    },
+    "distilbert": {
+      "predicted_label": "HQ",
+      "probabilities": {
+        "LQ_CLOSE": 0.0165,
+        "LQ_EDIT": 0.0151,
+        "HQ": 0.9684
+      },
+      "top_features_for_predicted": [
+        {
+          "word": "React",
+          "weight": 0.17175
+        },
+        {
+          "word": "react",
+          "weight": 0.10563
+        },
+        {
+          "word": "throws",
+          "weight": 0.08902
+        },
+        {
+          "word": "Native",
+          "weight": 0.08226
+        },
+        {
+          "word": "post",
+          "weight": 0.05722
+        },
+        {
+          "word": "developing",
+          "weight": -0.02532
+        },
+        {
+          "word": "Network",
+          "weight": -0.01442
+        },
+        {
+          "word": "ToastAndroid",
+          "weight": -0.01206
+        },
+        {
+          "word": "therefore",
+          "weight": -0.008
+        },
+        {
+          "word": "me",
+          "weight": -0.00608
+        }
+      ]
+    }
+  },
+  {
+    "role": "distilbert_wins_true_HQ",
+    "id": 34583168,
+    "title": "Safe navigation operator (&.) for nil",
+    "tags": "ruby ruby-2.3 safe-navigation-operator",
+    "body": "As Ruby 2.3 introduces the Safe navigation operator( &. ), a.k.a lonely operator, the behavior on nil object seems odd. nil.nil? # => true nil&.nil? # => nil Is that designed to behave like this way? Or some edge case that slipped away when adding the lonely operator?",
+    "combined_text": "Title: Safe navigation operator (&.) for nil | Tags: ruby ruby-2.3 safe-navigation-operator | Body: As Ruby 2.3 introduces the Safe navigation operator( &. ), a.k.a lonely operator, the behavior on nil object seems odd. nil.nil? # => true nil&.nil? # => nil Is that designed to behave like this way? Or some edge case that slipped away when adding the lonely operator?",
+    "true_label": "HQ",
+    "bilstm": {
+      "predicted_label": "LQ_CLOSE",
+      "probabilities": {
+        "LQ_CLOSE": 0.4976,
+        "LQ_EDIT": 0.3294,
+        "HQ": 0.1729
+      },
+      "top_features_for_predicted": [
+        {
+          "word": "Title",
+          "weight": 0.17227
+        },
+        {
+          "word": "operator",
+          "weight": 0.16943
+        },
+        {
+          "word": "lonely",
+          "weight": -0.15999
+        },
+        {
+          "word": "Tags",
+          "weight": 0.10056
+        },
+        {
+          "word": "Safe",
+          "weight": -0.09685
+        },
+        {
+          "word": "away",
+          "weight": 0.08764
+        },
+        {
+          "word": "ruby",
+          "weight": -0.08658
+        },
+        {
+          "word": "k",
+          "weight": -0.0865
+        },
+        {
+          "word": "2",
+          "weight": -0.07734
+        },
+        {
+          "word": "Body",
+          "weight": 0.06597
+        }
+      ]
+    },
+    "distilbert": {
+      "predicted_label": "HQ",
+      "probabilities": {
+        "LQ_CLOSE": 0.0807,
+        "LQ_EDIT": 0.0404,
+        "HQ": 0.8789
+      },
+      "top_features_for_predicted": [
+        {
+          "word": "introduces",
+          "weight": 0.2283
+        },
+        {
+          "word": "3",
+          "weight": 0.2192
+        },
+        {
+          "word": "nil",
+          "weight": 0.17814
+        },
+        {
+          "word": "seems",
+          "weight": 0.15332
+        },
+        {
+          "word": "As",
+          "weight": 0.13854
+        },
+        {
+          "word": "odd",
+          "weight": 0.12562
+        },
+        {
+          "word": "this",
+          "weight": 0.1063
+        },
+        {
+          "word": "Ruby",
+          "weight": 0.10507
+        },
+        {
+          "word": "Title",
+          "weight": -0.09581
+        },
+        {
+          "word": "ruby",
+          "weight": -0.07987
+        }
+      ]
+    }
+  }
+]

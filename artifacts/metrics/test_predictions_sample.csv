@@ -1,0 +1,1001 @@
+Id,Title,Tags,True_Label,BiLSTM_Pred,BiLSTM_Conf,DistilBERT_Pred,DistilBERT_Conf
+34552974,How to get all the child records from different tables based on given parent ID in sql server,sql sql-server,LQ_EDIT,LQ_EDIT,0.9648,LQ_EDIT,0.9449
+34554721,Retrieve all except some data of the another table,php mysql sql codeigniter mysqli,LQ_EDIT,LQ_EDIT,0.9823,LQ_EDIT,0.9741
+34555135,Pandas: read_html,python pandas,HQ,HQ,0.9102,HQ,0.8444
+34555448,Reader Always gimme NULL,sql-server c#-4.0,LQ_EDIT,LQ_EDIT,0.9695,LQ_EDIT,0.6974
+34555752,php rearrange array elements based on condition,php,LQ_EDIT,LQ_EDIT,0.9809,LQ_CLOSE,0.8656
+34557209,How do I make a constructor for a derived class?,c++ inheritance constructor derived-class,LQ_CLOSE,LQ_CLOSE,0.8194,HQ,0.7237
+34557363,how can i create a dynamic tow dimensional array in c++?,c++,LQ_EDIT,LQ_CLOSE,0.7452,LQ_CLOSE,0.5947
+34557587,Re-exporting ES6 modules in TS 1.7?,typescript ecmascript-6 es6-module-loader typescript1.7,HQ,HQ,0.984,HQ,0.9641
+34558264,Fetch API with Cookie,cookies fetch-api,HQ,HQ,0.9765,HQ,0.9619
+34559136,Print list content in a given order,python list python-2.7 for-loop,LQ_CLOSE,LQ_CLOSE,0.575,LQ_CLOSE,0.8545
+34559402,c# - List all primes upto 100,c# primes,LQ_EDIT,LQ_CLOSE,0.5755,LQ_EDIT,0.834
+34561346,Angular2 exception: Token must be defined,angular,HQ,HQ,0.9136,HQ,0.9332
+34562193,Form Validation project,javascript html validation,LQ_CLOSE,LQ_CLOSE,0.8712,LQ_CLOSE,0.8003
+34562473,Most Pythonic way to kill a thread after some period of time,python multithreading,HQ,LQ_CLOSE,0.6716,LQ_CLOSE,0.7826
+34562496,"Gulp error internal/child_process.js:298 throw errnoException(err, 'spawn'); Error: spawn EACCES",gulp,HQ,HQ,0.9042,HQ,0.9507
+34563285,Filter Name with Starting Letter in C#,sql,LQ_EDIT,LQ_EDIT,0.7112,LQ_EDIT,0.7226
+34563454,Django ImageField upload_to path,python django,HQ,HQ,0.8642,HQ,0.9541
+34564148,Compiling SASS in Windows 7,windows-7 compilation sass,LQ_CLOSE,LQ_CLOSE,0.8352,LQ_CLOSE,0.8865
+34564297,to get or set the values of controls of a form froma class file,c# asp.net winforms class,LQ_EDIT,LQ_EDIT,0.9348,LQ_EDIT,0.9267
+34564356,i am new to pythn and was trying to fix indentation error : this is my code class Cylinder(object):,python,LQ_EDIT,LQ_EDIT,0.9535,LQ_EDIT,0.9486
+34565049,I cant UPDATE datetime to MySQL,php mysql,LQ_CLOSE,LQ_EDIT,0.7269,LQ_CLOSE,0.6517
+34566278,How to correctly share JAX-RS 2.0 client,rest jakarta-ee rest-client,HQ,HQ,0.9614,HQ,0.8777
+34566996,argument of type'NoneType' is not itrable,python list sorting iterable nonetype,LQ_EDIT,LQ_EDIT,0.6923,LQ_EDIT,0.7011
+34567406,I am getting a StringIndexOutOfBoundsException when I attempt to use array parts from the children classes,java arraylist,LQ_EDIT,LQ_EDIT,0.8967,LQ_EDIT,0.5792
+34567920,In python-telegram-bot how to get all participants of the group?,telegram telegram-bot python-telegram-bot,HQ,HQ,0.9143,HQ,0.9291
+34568849,GIT Split Repository directory preserving *move / renames* history,git,HQ,HQ,0.9461,HQ,0.9525
+34570193,React Native Post Request via Fetch throws Network Request Failed,javascript android react-native fetch,HQ,LQ_EDIT,0.5951,HQ,0.9684
+34571454,What is the mathematical definition of (f(n)) and O(f(n)),algorithm math big-o,LQ_EDIT,LQ_EDIT,0.6591,LQ_CLOSE,0.7473
+34572496,Turn Android into USB host,android arduino usb,LQ_CLOSE,LQ_CLOSE,0.7815,LQ_CLOSE,0.7676
+34572819,I want to insert a couple of sentences into an array,java,LQ_CLOSE,LQ_CLOSE,0.7267,LQ_CLOSE,0.9248
+34572878,Elasticsearch Bulk API - Index vs Create/Update,elasticsearch elasticsearch-bulk,HQ,HQ,0.9357,HQ,0.9662
+34574349,SockJS Python Client,python spring rabbitmq stomp spring-websocket,HQ,HQ,0.8496,HQ,0.8189
+34574803,Simple console graphics in C,c graphics dos,LQ_CLOSE,LQ_CLOSE,0.7288,LQ_CLOSE,0.9165
+34575618,Hover effect is backward from image. How hover effect can be forward from image?,html css,LQ_EDIT,LQ_EDIT,0.9841,LQ_EDIT,0.9693
+34577221,"I am trying to build a small web crawler, but pycharm does not show data",python web-crawler,LQ_EDIT,LQ_EDIT,0.9538,LQ_EDIT,0.7228
+34577818,Finding any element with specific first coordinate in set<pair> >,c++ stl containers,HQ,LQ_EDIT,0.5665,LQ_CLOSE,0.5684
+34579052,Godaddy refresh function in php,php,LQ_EDIT,LQ_EDIT,0.6306,LQ_EDIT,0.537
+34580095,Using R and plot.ly - how do I script saving my output as a webpage,r plotly,HQ,HQ,0.5664,HQ,0.8448
+34581582,Does return ends function if ifelse is used?,php function if-statement scope return,LQ_CLOSE,LQ_CLOSE,0.8887,LQ_CLOSE,0.7065
+34582991,Why do we need field if we have property?,c# .net oop properties,LQ_EDIT,LQ_CLOSE,0.8895,LQ_CLOSE,0.9013
+34583168,Safe navigation operator (&.) for nil,ruby ruby-2.3 safe-navigation-operator,HQ,LQ_CLOSE,0.4976,HQ,0.8787
+34583357,Fastest way to convert a integer to arbitrarily ordered byte arrays in JavaScript?,javascript numbers bitmask,HQ,LQ_CLOSE,0.668,LQ_CLOSE,0.7405
+34583878,Planning to make web app like Canva,javascript html css web,LQ_CLOSE,LQ_CLOSE,0.5376,LQ_CLOSE,0.7865
+34583925,Cannot find alphabet symbol,java encryption symbols,LQ_CLOSE,LQ_CLOSE,0.8423,LQ_CLOSE,0.9027
+34584576,What is the easiest way to use material design in a react-native iOS app?,material-design react-native material-ui,HQ,HQ,0.9428,HQ,0.9395
+34584959,cross or one to many in c#,c# loops for-loop one-to-many,LQ_EDIT,LQ_EDIT,0.7092,LQ_CLOSE,0.6475
+34587588,Need Help UnPIckling as String on Python,python io typeerror pickle,LQ_EDIT,LQ_EDIT,0.9149,LQ_EDIT,0.8112
+34588421,How to log to journald (systemd) via Python?,python logging systemd,HQ,HQ,0.8123,HQ,0.887
+34588464,Python: how to capture image from webcam on click using OpenCV,python python-2.7 opencv,HQ,LQ_EDIT,0.4238,HQ,0.5973
+34589286,i have json file on local computer i want to use that file in javascript how can i use that in js,javascript json,LQ_EDIT,LQ_EDIT,0.6957,LQ_EDIT,0.8196
+34589435,Get the enclosing class of a Java lambda expression,java lambda,HQ,HQ,0.8785,HQ,0.9333
+34589807,how to give CAKEPHP validation ?,cakephp cakephp-2.0 cakephp-1.3 cakephp-2.3 cakephp-2.1,LQ_EDIT,LQ_CLOSE,0.5536,LQ_EDIT,0.4862
+34590038,Javascript regex to find expression in a line then append to the end of that line,javascript regex,LQ_CLOSE,LQ_CLOSE,0.8653,LQ_CLOSE,0.7798
+34590168,What are typescript typings?,typescript angular,HQ,HQ,0.7529,HQ,0.9493
+34591847,Text to morse code using jQuery,javascript morse-code,LQ_CLOSE,LQ_CLOSE,0.8355,LQ_CLOSE,0.9197
+34595356,What does compound let/const assignment mean?,javascript bluebird compound-assignment,HQ,HQ,0.9561,HQ,0.9605
+34595597,C# send string array over socket,c# arrays sockets,LQ_CLOSE,LQ_EDIT,0.7761,LQ_EDIT,0.6993
+34595670,Android studio error: unreported exception Throwable; must be caught or declares to be thrown,java android,LQ_CLOSE,LQ_EDIT,0.5071,LQ_EDIT,0.5743
+34596217,Which regex should I use?,javascript regex google-apps-script,LQ_EDIT,LQ_CLOSE,0.7479,LQ_CLOSE,0.5315
+34597576,CLI 400 error deploying to Google App Engine,google-app-engine deployment,HQ,HQ,0.9707,HQ,0.9487
+34597768,"Visual Studio 2015- How to disable ""based on your project, we have identified extensions you may find helpful"" message?",html asp.net-mvc visual-studio visual-studio-2015,HQ,HQ,0.9628,HQ,0.9492
+34598541,How can I add new elements to an array inside of another struct array in C?,c arrays,LQ_CLOSE,LQ_EDIT,0.5782,LQ_EDIT,0.5845
+34598845,i want to get the keys and values of each set using java,java,LQ_CLOSE,LQ_EDIT,0.5025,LQ_CLOSE,0.6692
+34600588,"I want to use the output of gcloud in a script, but the format changes. What should I do?",gcloud,HQ,HQ,0.6116,HQ,0.7166
+34600612,Weird checkbox behaviour,html css google-chrome internet-explorer,LQ_EDIT,LQ_EDIT,0.9695,LQ_EDIT,0.9707
+34600833,I want to populate a single element in a 2D array randomly with a single char value?,java arrays multidimensional-array,LQ_CLOSE,LQ_CLOSE,0.8082,LQ_CLOSE,0.9113
+34604508,How to create a duplicate of a stack in Java,java nullpointerexception stack,LQ_CLOSE,LQ_CLOSE,0.9188,LQ_CLOSE,0.8649
+34605604,Magento Error :There has been an error processing your request ?,mysql apache magento,LQ_EDIT,LQ_CLOSE,0.7503,HQ,0.7386
+34606196,Create a post activate script in Conda,python django conda,HQ,HQ,0.9546,HQ,0.938
+34606601,How can I set different opacity of edgecolor and facecolor of a patch in Matplotlib,python matplotlib,HQ,LQ_EDIT,0.7561,HQ,0.899
+34606682,How to modify SDK manger path?,android android-studio android-studio-import,LQ_EDIT,LQ_EDIT,0.9894,LQ_EDIT,0.9737
+34607210,How do you add a Root element/Tag in XML using perl,xml perl xml-simple,LQ_EDIT,LQ_EDIT,0.7524,LQ_EDIT,0.6441
+34607877,What document is Play Store expecting me to upload to show that I'm not impersonating others?,android google-play,HQ,LQ_CLOSE,0.4624,LQ_CLOSE,0.5911
+34611991,How to package a multi-architecture .NET library that targets the Universal Windows Platform?,nuget uwp nuget-package,HQ,HQ,0.9636,HQ,0.9247
+34612019,Programmatic SchemaExport / SchemaUpdate with Hibernate 5 and Spring 4,java spring hibernate spring-4 hibernate-5.x,HQ,HQ,0.9781,HQ,0.9476
+34612415,"What is "".v8flags.3.14.5.9.{Name}""?",node.js,HQ,HQ,0.7074,HQ,0.8896
+34614710,Why is systemd stopping service immediately after it is started?,linux systemd,HQ,HQ,0.9207,HQ,0.6101
+34615796,pure Domain Driven Design in PHP project,php symfony domain-driven-design onion-architecture,LQ_CLOSE,HQ,0.8109,HQ,0.4964
+34617269,How to use Byebug with Sidekiq and Foreman,ruby-on-rails sidekiq foreman byebug,HQ,HQ,0.9615,HQ,0.9659
+34618297,please convert this code in c# for decode bmp file(Please help me),c#,LQ_EDIT,LQ_EDIT,0.9676,LQ_EDIT,0.8819
+34619582,Generate a Stripe test card token for testing,php stripe-payments,HQ,HQ,0.9627,HQ,0.9537
+34620169,Swap position of number in a 4 digit number without array,javascript,LQ_CLOSE,LQ_CLOSE,0.6151,LQ_CLOSE,0.849
+34620695,Docker: what is the equivalent of the legacy --link parameter,docker legacy,HQ,HQ,0.9407,HQ,0.9549
+34621375,DateDiff use current date if enddate is null,sql sql-server tsql,LQ_CLOSE,LQ_CLOSE,0.5341,LQ_EDIT,0.4287
+34622076,Calling an explicit constructor with a braced-init list: ambiguous or not?,c++ c++11 gcc language-lawyer,HQ,HQ,0.9638,HQ,0.9625
+34623257,What kind of Cloud do I need?,delphi azure cloud,LQ_CLOSE,LQ_CLOSE,0.5935,LQ_CLOSE,0.4817
+34624636,Can anyone help me with performance tuning algorithms (queries) for oracle 11g express?,oracle oracle11g,LQ_CLOSE,LQ_CLOSE,0.5511,LQ_CLOSE,0.5412
+34629646,Configure proxy settings in Notepad++ via Plugin Manager,windows proxy notepad++,HQ,HQ,0.963,HQ,0.9332
+34630823,IOException -> number format exception,java parseint numberformatexception,LQ_EDIT,LQ_CLOSE,0.9057,LQ_CLOSE,0.8325
+34631374,"Structures in C, keytab program",c structure,LQ_CLOSE,LQ_EDIT,0.8125,LQ_EDIT,0.5114
+34632352,"How to convert String [{""Title"":""name"",""Value"":""Sam""}, {""Title"":""mobile"",""Value"":""(606) 87-0238""}] to Arraylist<JSONObj>",android android-intent,LQ_EDIT,LQ_EDIT,0.733,LQ_EDIT,0.5583
+34633100,OpenGL do stuff when player don't look,c++ opengl 3d,LQ_CLOSE,LQ_CLOSE,0.93,LQ_CLOSE,0.8914
+34633666,Use of class/struct to store info in R,r class,LQ_CLOSE,LQ_CLOSE,0.8777,LQ_CLOSE,0.9387
+34634577,how to condense a string of numbers,c++,LQ_CLOSE,LQ_CLOSE,0.5938,LQ_CLOSE,0.6942
+34636885,Why are Comma's being printed?,php explode,LQ_EDIT,LQ_CLOSE,0.828,LQ_CLOSE,0.7255
+34636934,Android Data Binding SetSupportActionBar,android xml android-toolbar,HQ,LQ_EDIT,0.5674,LQ_EDIT,0.5169
+34640066,JSON with document.getElementById(),javascript json,LQ_CLOSE,LQ_EDIT,0.5509,LQ_CLOSE,0.729
+34641001,Upcasting in java for non primitive types,java casting,LQ_EDIT,LQ_EDIT,0.6566,LQ_CLOSE,0.7038
+34641694,Zip only files starting with mprm* into mprm.zip in python,python bash zip ziparchive,LQ_CLOSE,HQ,0.7782,LQ_CLOSE,0.5347
+34642595,Tensorflow Strides Argument,python neural-network convolution tensorflow conv-neural-network,HQ,HQ,0.9782,HQ,0.9653
+34643620,"How can I split my Click commands, each with a set of sub-commands, into multiple files?",python command-line-interface python-click,HQ,HQ,0.7686,HQ,0.8525
+34644612,Conda - Silently installing a package,python conda installation-package miniconda,HQ,HQ,0.9839,HQ,0.9641
+34646237,Parse Line and Break it into Variables in C#,c# parsing,LQ_EDIT,LQ_CLOSE,0.7095,LQ_CLOSE,0.7732
+34647918,How to setup input bindings for a component when it's created by router-outlet?,angular angular2-routing,HQ,HQ,0.9377,HQ,0.9139
+34649191,"Two Date Field. Date Selected in first field , second field date should be more than first",javascript php jquery html mysql,LQ_EDIT,LQ_CLOSE,0.5504,LQ_CLOSE,0.6348
+34649321,Regular Expressions in Elixir case,regex elixir,HQ,HQ,0.8656,HQ,0.9581
+34652348,Returning to Android Development - Which test device / min SDK?,android development-environment,LQ_CLOSE,LQ_CLOSE,0.7498,LQ_CLOSE,0.7706
+34653176,R: Vector Group by Defined group,r,LQ_CLOSE,LQ_CLOSE,0.9442,LQ_CLOSE,0.8378
+34654996,How to bind html into Angular 2.0,angular ng-bind-html,HQ,LQ_CLOSE,0.4967,HQ,0.7211
+34655031,javax.net.ssl.SSLPeerUnverifiedException: Host name does not match the certificate subject provided by the peer,java ssl ssl-certificate apache-httpclient-4.x wso2-am,HQ,HQ,0.7343,HQ,0.8237
+34655141,Compare camera feed to a stored image using objective-c iOS,ios objective-c,LQ_CLOSE,LQ_CLOSE,0.7145,LQ_CLOSE,0.8303
+34655445,AppCompact dont work on Xperia Z2,android android-theme,LQ_EDIT,LQ_EDIT,0.9369,LQ_EDIT,0.7859
+34659366,"With Bootstrap, how do I show radio inputs as buttons?",html css twitter-bootstrap radio-button radio-group,HQ,LQ_CLOSE,0.7919,HQ,0.8106
+34659761,Stop until in ruby when condition is met,ruby selenium automated-tests watir,LQ_EDIT,LQ_CLOSE,0.7914,LQ_EDIT,0.9307
+34659935,sendmail.php - send email to variable AND email address,php sendmail,LQ_CLOSE,LQ_CLOSE,0.6545,LQ_CLOSE,0.6532
+34659962,What would happen if Create a object in non-static method of class in java?,java instance stack-overflow heap-memory local-variables,LQ_EDIT,LQ_CLOSE,0.6397,LQ_CLOSE,0.8725
+34660263,Angular2 conditional routing,angular router,HQ,HQ,0.9525,HQ,0.9158
+34660417,"Beautiful Soup if Class ""Contains"" or Regex?",python regex web-scraping beautifulsoup,HQ,LQ_CLOSE,0.9333,LQ_CLOSE,0.4917
+34660698,download zip file using URL in java,java rest httpclient,LQ_EDIT,LQ_EDIT,0.7148,LQ_EDIT,0.6011
+34661072,Do you need license for publishing android apps?,android,LQ_CLOSE,LQ_CLOSE,0.8229,LQ_CLOSE,0.929
+34661207,How to Increase build vnext build agent execution time?,tfsbuild,HQ,HQ,0.9726,HQ,0.8289
+34661664,How do I find the MAC Address of my Android phone or tablet?,android tablet,LQ_CLOSE,LQ_EDIT,0.5417,LQ_CLOSE,0.7185
+34663829,Problems with basic python syntax for regular expressions,python regex match bioinformatics,LQ_CLOSE,LQ_CLOSE,0.8597,LQ_CLOSE,0.8892
+34663896,EWS Java API: The meeting request is out of date. The calendar couldn't be updated,java exchange-server exchangewebservices ewsjavaapi,HQ,HQ,0.8657,HQ,0.911
+34666399,What's the best way to distribute the header files of my C++ shared library?,c++ header,LQ_CLOSE,LQ_CLOSE,0.9589,LQ_CLOSE,0.9298
+34667923,ASP.NET if route parameter is not given then do something,c# asp.net asp.net-mvc asp.net-mvc-4 razor,LQ_CLOSE,LQ_CLOSE,0.6045,LQ_CLOSE,0.4791
+34669725,How i can get preg_match by url,javascript regex,LQ_EDIT,LQ_EDIT,0.8385,LQ_EDIT,0.8303
+34671218,How to Log Boolean value from Preference,android,LQ_CLOSE,LQ_EDIT,0.7589,LQ_CLOSE,0.6576
+34674863,I want to insert the record which is not alredy inserted,c# sql sql-server,LQ_EDIT,LQ_EDIT,0.9794,LQ_EDIT,0.9413
+34675961,Generalize 3 enums into one type,java enums,HQ,LQ_CLOSE,0.3754,HQ,0.7984
+34676548,borders around table cells - CSS,html css html-table,LQ_EDIT,LQ_CLOSE,0.4697,LQ_EDIT,0.611
+34677395,Spring Boot + Cloud | Zuul Proxy | Integration testing,java spring-boot integration-testing spring-cloud netflix-zuul,HQ,HQ,0.9691,HQ,0.9497
+34678209,What is the format for the card? Regex,javascript regex validation,LQ_CLOSE,LQ_CLOSE,0.8973,LQ_CLOSE,0.5901
+34680155,Stackoverflow exception too early,java arrays stack-overflow,LQ_EDIT,LQ_CLOSE,0.8926,LQ_CLOSE,0.8263
+34683963,Pandas: Group by rounded floating number,pandas group-by,HQ,HQ,0.9735,HQ,0.9648
+34684754,ListView giving nullpointerException,java android listview,LQ_CLOSE,LQ_EDIT,0.7485,LQ_CLOSE,0.8364
+34692850,PHP How would I extract information from multiple strings and input it into database as separate tables,php,LQ_EDIT,LQ_EDIT,0.9188,LQ_CLOSE,0.6648
+34692866,About output of this loop rogram,java loops increment,LQ_EDIT,LQ_EDIT,0.7879,LQ_EDIT,0.8647
+34700504,How to check if CSS is on an element?,css,LQ_CLOSE,LQ_CLOSE,0.8095,LQ_CLOSE,0.7795
+34705044,save URL parameters into variable,javascript,LQ_CLOSE,LQ_CLOSE,0.8475,LQ_CLOSE,0.883
+34706114,Get specific words followed by and preceed by words,java regex pattern-matching,LQ_EDIT,LQ_CLOSE,0.6485,LQ_EDIT,0.7712
+34706263,Trying to call a function from a dictionary based on lists,python list function dictionary iterable,LQ_CLOSE,LQ_CLOSE,0.6474,LQ_CLOSE,0.5975
+34707586,"Python, tkinter user input",python tkinter tk,LQ_EDIT,LQ_EDIT,0.6208,LQ_EDIT,0.7872
+34709091,I'm brand new to coding and get my program to work. Any help would be amazing,c#,LQ_EDIT,LQ_EDIT,0.9664,LQ_EDIT,0.8895
+34711766,Python prob with a Variable,python function undefined,LQ_EDIT,LQ_EDIT,0.5398,LQ_EDIT,0.8825
+34712329,"Regex , regular expression",regex perl,LQ_CLOSE,LQ_CLOSE,0.5038,LQ_CLOSE,0.7706
+34713153,"Symfony2, Assetic, Compass, and SASS",php symfony sass assetic symfony-2.8,LQ_CLOSE,LQ_CLOSE,0.691,HQ,0.6753
+34715049,How to convert minutes to find how many number of years are in those minutes?,java algorithm,LQ_CLOSE,LQ_CLOSE,0.9226,LQ_CLOSE,0.9184
+34717293,I want to identify a click on google ad on my website and want to perform some javascript on click function,javascript jquery google-analytics,LQ_CLOSE,LQ_EDIT,0.5855,LQ_CLOSE,0.765
+34718253,adding minutes in scala with formatting,scala,LQ_EDIT,LQ_EDIT,0.8814,LQ_EDIT,0.7613
+34718369,"Python, PHP-style",php python html preprocessor web-frameworks,LQ_EDIT,LQ_CLOSE,0.7032,LQ_CLOSE,0.8528
+34718946,"invalid number (error token is ""16##0x00a002"")",shell sh,LQ_EDIT,LQ_EDIT,0.7227,LQ_EDIT,0.8177
+34721504,how to store array within dictionary in objective c-(how i modify my codes. im newbie only,ios,LQ_EDIT,LQ_EDIT,0.9708,LQ_EDIT,0.9256
+34722226,how to add route inside android mapfragment?,android google-maps,LQ_CLOSE,LQ_EDIT,0.8382,LQ_EDIT,0.8123
+34727248,How do I change first elements of 2 dimensions array in Ruby?,arrays ruby,LQ_EDIT,LQ_EDIT,0.8462,LQ_EDIT,0.8228
+34729248,Printing multiple characters from a string,java,LQ_CLOSE,LQ_CLOSE,0.9489,LQ_CLOSE,0.9125
+34729697,Squares as rating bars,html css,LQ_CLOSE,LQ_CLOSE,0.9066,LQ_CLOSE,0.918
+34734716,remove duplicates based on one column and combine certain value in one column,r duplicates,LQ_CLOSE,LQ_CLOSE,0.7115,LQ_CLOSE,0.8869
+34737853,C++ : RAII idiom for classes with container members,c++ c++11 containers raii,LQ_EDIT,HQ,0.9376,HQ,0.6976
+34739082,C# singelton for global data,c#,LQ_EDIT,LQ_CLOSE,0.6551,LQ_EDIT,0.952
+34739660,Objective-C send variable to Swift,objective-c,LQ_EDIT,LQ_EDIT,0.5818,LQ_EDIT,0.6658
+34743160,Android I don't understand nine patch tool,android,LQ_CLOSE,LQ_CLOSE,0.7865,LQ_EDIT,0.6834
+34745955,Replaceobjectatindex doesn't reload the tableview in ios?,ios objective-c uitableview nsarray,LQ_EDIT,LQ_EDIT,0.9622,LQ_CLOSE,0.4637
+34746775,Scheduling a second notification if first is ignored in swift (or completing any action if notification is ignored),ios iphone swift notifications uilocalnotification,HQ,HQ,0.4876,HQ,0.8259
+34747233,I want to compare two values from two lists of dictionaries,python csv dictionary list-comprehension dictionary-comprehension,LQ_EDIT,LQ_EDIT,0.9429,LQ_EDIT,0.7556
+34749819,Maven resource filtering exclude,maven,HQ,HQ,0.9365,HQ,0.949
+34752519,Regular expression to search for files and folders,c# regex,LQ_CLOSE,LQ_CLOSE,0.8784,LQ_CLOSE,0.8382
+34752647,Why are these ID's no longer visible?,html css visible,LQ_EDIT,LQ_CLOSE,0.8819,LQ_CLOSE,0.7742
+34754142,Stripe Error: 'Token is Not Supported' when trying to sign up to subscription,javascript angularjs node.js stripe-payments,HQ,HQ,0.8998,HQ,0.926
+34755728,Profile Python import times,python profiling python-import,HQ,HQ,0.8841,HQ,0.9238
+34756522,Interaction of other programs outside application,c# visual-studio cross-application,LQ_CLOSE,LQ_CLOSE,0.7486,LQ_CLOSE,0.926
+34756809,ActionCable channel not accessible outside rails plugin,ruby-on-rails ruby ruby-on-rails-5 actioncable,HQ,HQ,0.9712,HQ,0.9551
+34760758,"Perhaps you need a different ""datestyle"" setting",sql postgresql postgresql-9.3,HQ,LQ_EDIT,0.7255,HQ,0.8565
+34760763,I have this JSON:,javascript json,LQ_EDIT,LQ_EDIT,0.7093,LQ_EDIT,0.5977
+34760940,Testing Smart Lock for Passwords app integration,google-smartlockpasswords,HQ,LQ_CLOSE,0.9263,HQ,0.5
+34762571,(VBA) possible combination of data with constraints,vba excel combinations,LQ_EDIT,LQ_EDIT,0.8622,LQ_EDIT,0.8801
+34765124,Why is my code not working in this challenge?,java for-loop,LQ_CLOSE,LQ_CLOSE,0.9329,LQ_CLOSE,0.7904
+34765301,"Converting php to c#, curl to .net",c# php .net curl,LQ_CLOSE,LQ_CLOSE,0.7878,LQ_CLOSE,0.8182
+34765944,"""Declared but not used"" variable in for's condition expression",go,LQ_CLOSE,LQ_CLOSE,0.7921,LQ_CLOSE,0.8186
+34766876,Sql Server 2012 Crash,sql-server sql-server-2012,LQ_EDIT,LQ_EDIT,0.9769,LQ_EDIT,0.9782
+34767272,How to organize casperjs test with es6 modules,phantomjs casperjs,HQ,HQ,0.9631,HQ,0.9441
+34767684,create a migration file with role admin rails app,ruby-on-rails activerecord migration,LQ_EDIT,HQ,0.5187,LQ_CLOSE,0.7847
+34770802,ld: -bundle and -bitcode_bundle (Xcode setting ENABLE_BITCODE=YES) cannot be used together,xcode swift bitcode,HQ,HQ,0.9558,HQ,0.9558
+34771191,matplotlib taking time when being imported,python matplotlib,HQ,HQ,0.7953,HQ,0.9669
+34772012,Capturing panic() in golang,logging go panic,HQ,HQ,0.6497,HQ,0.9523
+34772320,JS framework for dividing the code into categories,javascript node.js frameworks,LQ_CLOSE,LQ_CLOSE,0.9164,LQ_CLOSE,0.9294
+34772755,Detect Mobile or Windows PHP,php redirect mobile web,LQ_CLOSE,LQ_CLOSE,0.9099,LQ_CLOSE,0.6922
+34773317,Python Pandas removing substring using another column,python string pandas replace series,HQ,HQ,0.7844,HQ,0.6032
+34775308,Leaflet: How to add a text label to a custom marker icon?,leaflet mapbox,HQ,HQ,0.9634,HQ,0.8891
+34775543,Add an a tag using css or javascript,javascript css,LQ_CLOSE,LQ_CLOSE,0.8891,LQ_CLOSE,0.889
+34775810,What's the purpose of the || [] operator,javascript,LQ_CLOSE,LQ_CLOSE,0.8692,LQ_CLOSE,0.8666
+34776282,Type mysteries. Why does this code compile?,haskell,HQ,LQ_CLOSE,0.5328,LQ_CLOSE,0.517
+34777184,Regax to extract consent form response data?,regex jmeter,LQ_EDIT,LQ_EDIT,0.5192,LQ_EDIT,0.906
+34779436,C# - Textbox Issues,c# visual-studio,LQ_CLOSE,LQ_CLOSE,0.9849,LQ_CLOSE,0.957
+34779894,Executing SQL scripts on docker container,mysql docker,HQ,HQ,0.886,HQ,0.9519
+34781422,Is it possible to install a package from a repository on Gitlab using Composer?,php composer-php gitlab,HQ,HQ,0.9165,HQ,0.9509
+34781645,I have to write orcale query here is the scenior,sql oracle,LQ_EDIT,LQ_EDIT,0.9791,LQ_EDIT,0.9632
+34781651,How to organize large amounts of state in Haskell projects,haskell emulation,HQ,HQ,0.7193,LQ_CLOSE,0.5137
+34781934,PHP random image from folder,php image,LQ_EDIT,LQ_CLOSE,0.8875,LQ_CLOSE,0.9168
+34782382,Finding out how many words appear in all 5 files,java,LQ_CLOSE,LQ_CLOSE,0.9263,LQ_CLOSE,0.6306
+34784431,I do not how to give event on href,jquery asp.net,LQ_CLOSE,LQ_CLOSE,0.5288,LQ_EDIT,0.5002
+34785318,Code for adding Autogenerated ID in Textbox when user click on Clear_data button,c# asp.net c#-4.0,LQ_EDIT,LQ_EDIT,0.8748,LQ_EDIT,0.635
+34786264,Android Studio Changing Background theme of activities using 1 button,android android-layout android-fragments android-intent android-activity,LQ_CLOSE,LQ_EDIT,0.7495,LQ_EDIT,0.7547
+34786669,Extract all video frames as images with FFMPEG,image batch-file video command-line ffmpeg,HQ,LQ_EDIT,0.815,HQ,0.8809
+34791244,Retrofit2: Modifying request body in OkHttp Interceptor,android retrofit okhttp,HQ,HQ,0.9618,HQ,0.9618
+34794664,Average speed by road segments,sql sql-server mean,LQ_EDIT,LQ_EDIT,0.6497,LQ_CLOSE,0.4816
+34794679,Change App Name In React Native,react-native,HQ,HQ,0.9686,HQ,0.9545
+34794961,using form_for without a model or changeset,elixir phoenix-framework,HQ,HQ,0.8762,HQ,0.9567
+34796507,what m i doing wrong?,mysql sql,LQ_EDIT,LQ_EDIT,0.7325,LQ_EDIT,0.7772
+34796611,【javascript 】 for() not working,javascript jquery,LQ_EDIT,LQ_EDIT,0.6654,LQ_CLOSE,0.6175
+34797140,Using node-sass watch option with npm run-script,node.js sass npm build-tools node-sass,HQ,HQ,0.9733,HQ,0.9684
+34797512,Angular2 i18n at this point?,internationalization angular,HQ,HQ,0.9747,HQ,0.8747
+34798936,How to run SUDO command in WinSCP to transfer files from Windows to linux,linux sudo winscp,HQ,LQ_EDIT,0.5344,LQ_EDIT,0.6197
+34798967,Use object array list as spinner adapter,android user-interface drop-down-menu spinner,HQ,LQ_CLOSE,0.7519,HQ,0.6924
+34800343,Python/Pandas - Convert type from pandas period to string,python pandas data-structures,HQ,HQ,0.9663,HQ,0.946
+34802243,Wordlist generator in python,python python-2.7 python-3.x,LQ_CLOSE,LQ_CLOSE,0.8038,LQ_CLOSE,0.7975
+34802805,What is the concept behind building a template for a multi tenancy application?,wordpress templates ruby-on-rails-4 shopify multi-tenant,LQ_CLOSE,LQ_EDIT,0.5684,LQ_CLOSE,0.8415
+34802813,How to make AJAX call with angular2(ts)?,angular,HQ,HQ,0.5827,LQ_CLOSE,0.6578
+34804260,Downloading url content using BeautifulSoup in Pyhton,python-3.x beautifulsoup,LQ_EDIT,LQ_EDIT,0.957,LQ_EDIT,0.9592
+34804654,How to get the historical weather for any city with BigQuery?,sql google-bigquery weather opendata,HQ,LQ_CLOSE,0.3969,LQ_CLOSE,0.7019
+34805296,Check if an Interval is running and viceversa,javascript ajax,HQ,LQ_CLOSE,0.5202,LQ_EDIT,0.8843
+34806368,save user images in MYSQL database by which method?,php mysql database,LQ_CLOSE,LQ_CLOSE,0.9102,LQ_CLOSE,0.8838
+34808024,How do I wait for a Scala future's onSuccess callback to complete?,scala concurrency future,HQ,HQ,0.946,HQ,0.9465
+34808844,Vue.js: event after v-for is done,javascript dom vue.js,HQ,HQ,0.9524,HQ,0.9495
+34809178,React.js - default prop is not used with null is passed,javascript reactjs components,HQ,HQ,0.9707,HQ,0.9555
+34811097,Custom angular2 form input component with two way binding and validation inside a component,angular angular2-template angular2-forms,HQ,HQ,0.9839,HQ,0.9654
+34811971,How do I fill a column with one value in Pandas?,python pandas,HQ,HQ,0.9008,HQ,0.79
+34814348,"In c, read floats from one line, seperated by space",c,LQ_CLOSE,LQ_CLOSE,0.8366,LQ_CLOSE,0.8381
+34816025,Angular2 routing / deep linking not working with Apache 404,angular angular2-routing,HQ,HQ,0.9598,HQ,0.9454
+34817444,Check if Hard Disk uses RAID,c# .net,LQ_CLOSE,LQ_CLOSE,0.9371,LQ_CLOSE,0.8939
+34817619,Cannot define T in C#,c# .net,LQ_CLOSE,LQ_CLOSE,0.6906,LQ_CLOSE,0.809
+34818343,Importing a form from another project in c#,c#,LQ_EDIT,LQ_CLOSE,0.6397,LQ_CLOSE,0.6909
+34819485,C# How to edit text in a text file using streamwriter?,c# streamwriter,LQ_EDIT,LQ_EDIT,0.7567,LQ_EDIT,0.5982
+34823020,Android - DataBinding with Preference activity,android xml preferenceactivity android-databinding,HQ,HQ,0.8982,HQ,0.8447
+34824004,AWS Domain Transfer stuck in Step 14,amazon-web-services amazon-route53,LQ_CLOSE,HQ,0.9597,HQ,0.9244
+34824573,Periscope Comments Animation,android android-animation,LQ_CLOSE,HQ,0.8237,LQ_CLOSE,0.7315
+34826717,"JQuery dealing id=""q1"" and id=""q10"" as same.",jquery html,LQ_EDIT,LQ_EDIT,0.621,LQ_EDIT,0.9106
+34827918,How can I restart the ruby script from inside the script?,ruby,LQ_CLOSE,LQ_CLOSE,0.5583,LQ_CLOSE,0.8621
+34828013,how to get the STL list which is stored in a STL array?,c++ arrays list stl,LQ_CLOSE,LQ_CLOSE,0.799,LQ_CLOSE,0.542
+34828994,Escape charaters are staying in my std::string,c++ string visual-studio std,LQ_CLOSE,LQ_CLOSE,0.4629,LQ_EDIT,0.6753
+34829167,What is the difference between the LTS version and the stable version of node.js?,node.js,HQ,HQ,0.9394,HQ,0.847
+34831142,How to center vector drawable in layer-list without scaling,android android-drawable layer-list android-vectordrawable,HQ,HQ,0.973,HQ,0.966
+34831815,Where can I set the ES6 option for jshint?,javascript gruntjs jshint,HQ,HQ,0.9286,HQ,0.9664
+34831987,"Runing node server using ""node server &""",linux node.js,LQ_CLOSE,LQ_CLOSE,0.5505,LQ_CLOSE,0.765
+34832143,Alarm notification android system,android,LQ_CLOSE,LQ_CLOSE,0.8201,LQ_CLOSE,0.776
+34833258,Kotlin. Basic JavaFX application,javafx kotlin,HQ,HQ,0.915,HQ,0.963
+34833327,How to test single file under pytest,python pytest,HQ,HQ,0.9764,HQ,0.96
+34834714,Does TensorFlow by default use all available GPUs in the machine?,machine-learning computer-vision gpu tensorflow,HQ,HQ,0.9758,HQ,0.9589
+34836406,How to prevent windows from going to sleep when my c++ application is running?,c++ windows visual-studio qt,HQ,LQ_CLOSE,0.9193,LQ_CLOSE,0.9295
+34836602,Laravel uploading file Unable to write in directory,php laravel file-upload laravel-5 digital-ocean,HQ,HQ,0.8727,HQ,0.6937
+34836683,Can we call interface methods from windows forms in c#?,c# interface windows-forms-designer,LQ_CLOSE,LQ_CLOSE,0.9001,LQ_CLOSE,0.8168
+34837972,Why does this code output nothing?,python keyword,LQ_EDIT,LQ_CLOSE,0.5614,LQ_CLOSE,0.805
+34839505,How to call the brightness of iPhone system screen interface,ios screen brightness,LQ_EDIT,LQ_EDIT,0.984,LQ_EDIT,0.9634
+34842427,redirect_to vs redirect_to and return,ruby-on-rails,HQ,HQ,0.9233,HQ,0.9129
+34842647,How would you store menu of a restaurant in a database?,database,LQ_CLOSE,LQ_CLOSE,0.8845,LQ_CLOSE,0.9239
+34843341,populate email with data from multiple columns database php,php mysql,LQ_CLOSE,LQ_CLOSE,0.8892,LQ_CLOSE,0.7817
+34843516,Snow automation on frontpage,css automation,LQ_EDIT,LQ_CLOSE,0.7953,LQ_CLOSE,0.9082
+34843605,"Calculate the sum, arithmetic mean, minimum and maximum of a sequence of numbers input by the user in Java?",java sum max sequence mean,LQ_CLOSE,LQ_CLOSE,0.582,LQ_CLOSE,0.7775
+34844001,How to import website to Wordpress,html css wordpress wordpress-theming,LQ_EDIT,LQ_CLOSE,0.6888,LQ_CLOSE,0.5514
+34846413,Find how many lines in string,python python-3.x,HQ,LQ_CLOSE,0.8715,LQ_CLOSE,0.865
+34846771,Exception not catched but program exit and finally is executed,java try-catch-finally,LQ_CLOSE,LQ_EDIT,0.4966,LQ_CLOSE,0.7997
+34847565,How can I sort a multidimensional array in Java Script?,javascript jquery arrays sorting multidimensional-array,LQ_CLOSE,LQ_CLOSE,0.6308,LQ_CLOSE,0.6829
+34848146,"Vagrant error ""The box 'hashicorp/precise32' could not be found..."" windows 10 downloader exit status 3221225781",vagrant-windows,HQ,HQ,0.4063,HQ,0.8519
+34848758,How is it posseble to draew several images on one image texture and rotate the texture?,libgdx sprite,LQ_EDIT,LQ_EDIT,0.9553,LQ_EDIT,0.9598
+34850186,Bash: subtracting 10 mins from a given time (as argument),bash date,LQ_EDIT,LQ_CLOSE,0.8541,LQ_CLOSE,0.6273
+34851452,What causes this error? - PHP/MySQL,php mysql mysqli,LQ_EDIT,LQ_CLOSE,0.8872,LQ_CLOSE,0.8515
+34851943,Couldn't expand RemoteViews: MediaSessionCompat and NotificationCompat.MediaStyle on HUAWEI devices,android android-notifications android-mediasession,HQ,LQ_EDIT,0.6546,HQ,0.9196
+34853196,if statement does not work properly?,java,LQ_CLOSE,LQ_CLOSE,0.8206,LQ_CLOSE,0.7966
+34855033,"Bring ""infront"" of parent , but make JS skip it",javascript jquery html css,LQ_CLOSE,LQ_CLOSE,0.8291,LQ_EDIT,0.4919
+34856834,Create custom Build init type - for Gradle Build Init Plugin?,java gradle gradle-plugin,HQ,HQ,0.8903,HQ,0.9121
+34856926,Transparent AppBarLayout and CollapsingToolbarLayout,android android-layout transparent android-collapsingtoolbarlayout,HQ,HQ,0.9746,HQ,0.962
+34858171,Server giving null value when id exceeds table length,android mysql json,LQ_CLOSE,LQ_CLOSE,0.7035,LQ_CLOSE,0.5104
+34858709,Json schema validation in Spring REST APIs,java rest spring-mvc spring-boot json-schema-validator,HQ,HQ,0.9705,HQ,0.916
+34858764,How to use IF condition for Cookies?,php cookies,LQ_EDIT,LQ_CLOSE,0.4608,LQ_CLOSE,0.5509
+34858788,Tool/Application for visualize trajectories,matlab graph plot graphics,LQ_CLOSE,LQ_CLOSE,0.9642,LQ_CLOSE,0.8797
+34859544,"Why does my Array give me this ""[I@106d69c"" output always?",java eclipse,LQ_CLOSE,LQ_EDIT,0.794,LQ_CLOSE,0.7513
+34859574,What is the difference between Python's unittest and unittest2 modules?,python-3.x compatibility python-2.x python-module python-unittest,HQ,HQ,0.9425,HQ,0.963
+34860535,How to use dplyr to generate a frequency table,r dataframe dplyr frequency,HQ,LQ_CLOSE,0.8324,LQ_CLOSE,0.4564
+34865690,Xcode giving stupid errors that make no sense,swift compiler-errors swift2,LQ_EDIT,LQ_CLOSE,0.6988,HQ,0.8596
+34865774,c++ fill call is creating an error,c++ arrays runtime-error,LQ_CLOSE,LQ_CLOSE,0.898,LQ_CLOSE,0.8811
+34866025,How to implement a HTTPS proxy client using C language,c https proxy,LQ_CLOSE,LQ_CLOSE,0.8828,LQ_CLOSE,0.9295
+34867026,"If we polyfill fn.bind() in JavaScript, why do you have to check the type of ""this""?",javascript prototypal-inheritance,HQ,LQ_CLOSE,0.7315,HQ,0.9646
+34867334,Node.js server not releasing memory,node.js express memory-leaks,HQ,LQ_EDIT,0.8175,HQ,0.9378
+34869048,How to load all pages of crystal reports at once,asp.net crystal-reports crystal-reports-viewer,HQ,HQ,0.9667,HQ,0.9595
+34869352,How to declare private variables and private methods in es6 class,javascript node.js ecmascript-6,HQ,HQ,0.7144,HQ,0.8753
+34869889,What is the proper way to determine if an object is a bytes-like object in Python?,python python-3.x,HQ,LQ_CLOSE,0.6412,LQ_CLOSE,0.5588
+34870330,How to keep client JSON web token secure in a React Native app?,security token react-native json-web-token,HQ,HQ,0.9739,HQ,0.9605
+34871994,"failed in ""sudo pip""",python permissions pip sudo,HQ,LQ_EDIT,0.762,LQ_EDIT,0.7805
+34872408,How to show Toast in class which extends Activity,java android facebook-graph-api android-activity android-toast,LQ_CLOSE,LQ_CLOSE,0.5058,LQ_EDIT,0.5189
+34873166,I'm getting read access violation while deleting pointer,c++ mfc,LQ_CLOSE,LQ_EDIT,0.5611,LQ_CLOSE,0.6072
+34873656,Update the content of html,javascript html css,LQ_CLOSE,LQ_CLOSE,0.8806,LQ_CLOSE,0.8979
+34874488,C#.NET & Translation of external component,c# visual-studio internationalization resources,HQ,LQ_CLOSE,0.8631,LQ_CLOSE,0.695
+34877177,how to make a sum of integer value,php,LQ_EDIT,LQ_CLOSE,0.8014,LQ_CLOSE,0.8186
+34877580,Text-decoration none and color not working,html css,LQ_EDIT,LQ_EDIT,0.9869,LQ_EDIT,0.7948
+34877649,warning: templates not found /usr/local/git/share/git-core/templates,macos atlassian-sourcetree sourcetree,HQ,HQ,0.9533,HQ,0.9368
+34878560,Hi I am new to VBA coding and stuck in a situation. i have set of data in excel file whose first row,excel vba,LQ_EDIT,LQ_EDIT,0.9845,LQ_EDIT,0.9745
+34879086,"Java 8 Stream API : Filter on instance, and cast",java java-8,HQ,LQ_CLOSE,0.6675,HQ,0.9368
+34880946,Not understanding some programming patterns,c++ c debugging variables optimization,LQ_CLOSE,LQ_CLOSE,0.8994,LQ_CLOSE,0.8929
+34882668,Import png into RStudio,r image png rstudio,LQ_CLOSE,LQ_CLOSE,0.9442,LQ_CLOSE,0.8096
+34884117,Is there any .NET Core compatible library for reading excel spreadsheet file?,c# linux excel xlsx .net-core,HQ,HQ,0.5386,HQ,0.7225
+34885397,Using custom diff tool with git show,git,HQ,HQ,0.9408,HQ,0.9375
+34887660,"With only rudimentary prior programming experience, exactly how would I begin creating a 3d top-down game using unity3D?",c++ unity3d top-down,LQ_CLOSE,LQ_EDIT,0.8028,LQ_CLOSE,0.93
+34888500,"Joining list into a string and printing as int, ValueError: invalid literal for int() with base 10: ""x""",python python-3.x,LQ_EDIT,LQ_CLOSE,0.704,LQ_EDIT,0.6518
+34889482,What is the best way to version control a multi app project?,git,LQ_CLOSE,LQ_CLOSE,0.5867,LQ_CLOSE,0.8372
+34890133,Converting JSON objects to TSV formats error,javascript json,LQ_CLOSE,LQ_CLOSE,0.8727,LQ_CLOSE,0.8402
+34893707,"Is there a polyfill for getIntersectionList, getEnclosureList, checkIntersection, checkEnclosure for Firefox SVG?",javascript firefox svg,HQ,HQ,0.9554,HQ,0.9571
+34896106,Attach event to dynamic elements in javascript,javascript,HQ,LQ_CLOSE,0.9584,LQ_CLOSE,0.8482
+34896130,Laravel What is a guard?,php laravel authentication,HQ,HQ,0.9523,HQ,0.9363
+34896236,Laravel where has passing additional arguments to function,php laravel arguments closures,HQ,HQ,0.4521,HQ,0.9358
+34896954,How to avoid slack command timeout error?,python slack-api slack,HQ,HQ,0.9713,HQ,0.7498
+34897834,How to customize django rest auth password reset email content/template,django django-rest-auth,HQ,HQ,0.9178,HQ,0.9533
+34897866,"How to divide a MP3,MP4 file?",ios objective-c swift,LQ_EDIT,LQ_CLOSE,0.7538,LQ_CLOSE,0.7756
+34898804,Convert Image path stored in sql db to understandable for imagetoken tag in mvc,c# html asp.net-mvc image src,LQ_CLOSE,LQ_EDIT,0.5816,LQ_CLOSE,0.6667
+34900475,Elasticsearch: is bulk search possible?,elasticsearch elasticsearch-dsl elasticsearch-query,HQ,HQ,0.9175,HQ,0.965
+34901113,Array min to max,c# arrays sorting random,LQ_EDIT,LQ_EDIT,0.7209,LQ_EDIT,0.607
+34903151,How to omit empty collections when serializing with Json.NET,c# json json.net,HQ,HQ,0.9718,HQ,0.9478
+34904191,Java - Passing and executing a function,java,LQ_CLOSE,LQ_CLOSE,0.8929,LQ_CLOSE,0.9014
+34905105,Is there an api status page for LinkedIn anywhere?,linkedin,HQ,HQ,0.9489,HQ,0.8357
+34905540,separate strings based on new lines xcode,ios,LQ_EDIT,LQ_CLOSE,0.6077,LQ_EDIT,0.571
+34905628,"How to implement OAuth2 ""Token Exchange"" with Spring Cloud Security",spring spring-boot spring-cloud spring-oauth2,HQ,HQ,0.9733,HQ,0.9644
+34906056,Debug OOP javascript,javascript oop,LQ_CLOSE,LQ_CLOSE,0.5883,LQ_CLOSE,0.7233
+34907616,Prompting user to enter file path for installation using NSIS,installation registry nsis,LQ_EDIT,LQ_EDIT,0.5508,LQ_CLOSE,0.5177
+34909733,how to set direction of whole application to RTL?,android,HQ,LQ_CLOSE,0.7709,LQ_CLOSE,0.8099
+34909915,Operator '?' cannot be applied to operand of type 'method group',c# .net c#-6.0,HQ,LQ_CLOSE,0.5156,HQ,0.9205
+34910383,Xcode - free to clear devices folder?,ios xcode macos ios-simulator,HQ,HQ,0.9611,HQ,0.9468
+34910988,Is it possible to restart a machine when provisioning a machine using Vagrant and pickup where the script left off?,bash vagrant vagrant-provision,HQ,HQ,0.7104,HQ,0.7065
+34918351,for more than one text boxes in a tab this urltoken example not working,javascript jquery working-directory,LQ_EDIT,LQ_EDIT,0.5909,LQ_EDIT,0.7298
+34918612,Java for loop isn't terminating in my code,java loops for-loop while-loop stringbuilder,HQ,LQ_EDIT,0.8604,LQ_CLOSE,0.7365
+34918691,"my table has 4 columns, in that i have to find the minimum value from col1, col2, col3, and display the date of that record",sql oracle,LQ_EDIT,LQ_EDIT,0.9069,LQ_EDIT,0.7536
+34922237,How do you count number of characters for an Button in Android?,android android-button,LQ_EDIT,LQ_EDIT,0.66,LQ_CLOSE,0.6526
+34922569,"How to add ""sign up with your facebook account feature"" in a webiste built in j2ee?",java-ee-7 jakarta-ee,LQ_EDIT,LQ_EDIT,0.4329,LQ_CLOSE,0.4941
+34922749,How to install multiple gulp packages at once using node?,javascript node.js npm gulp,HQ,HQ,0.9458,HQ,0.9637
+34923485,Converting Boolean to Varchar2,plsql oracle11g,HQ,LQ_CLOSE,0.7067,HQ,0.7785
+34925464,Reducing background image opacity in one div,css image background opacity,LQ_CLOSE,LQ_EDIT,0.5541,LQ_EDIT,0.4941
+34928406,work of OXFF in SDL while creating windows in SDL4,c++ sdl,LQ_EDIT,LQ_EDIT,0.7734,LQ_EDIT,0.7691
+34929778,KeyError: 'plotly_domain' when using plotly to do scatter plot in python,python plot plotly keyerror,HQ,HQ,0.8912,HQ,0.9619
+34932253,Universal Auth Redux & React Router,reactjs react-router redux,HQ,HQ,0.9742,HQ,0.9631
+34933397,user to change size of div using the row-resize cursor - like codepen.io,javascript jquery html css,LQ_CLOSE,LQ_CLOSE,0.8351,LQ_CLOSE,0.9013
+34933439,"How to build React Native iOS app, get an .app file and deploy to device?",ios react-native,HQ,HQ,0.9532,HQ,0.9184
+34933905,Matplotlib - adding subplots to a subplot?,python matplotlib figure subplot,HQ,HQ,0.9823,HQ,0.9452
+34934405,Android database - which thread to use,android sqlite,LQ_CLOSE,LQ_CLOSE,0.8042,LQ_CLOSE,0.8467
+34935006,getApplicationContext in fragment,java android android-fragments,LQ_CLOSE,LQ_EDIT,0.6483,LQ_EDIT,0.6024
+34935922,Delete a row in mysql with php,php mysql delete-row,LQ_CLOSE,LQ_CLOSE,0.7322,LQ_CLOSE,0.6475
+34936226,How can I convert an absolutely massive number to a string in a reasonable amount of time?,python string primes biginteger,HQ,LQ_CLOSE,0.8583,LQ_CLOSE,0.7613
+34936912,iOS sandbox/test account keeps asking to sign in after app exit,ios storekit skpaymenttransaction,HQ,HQ,0.9078,HQ,0.9301
+34938182,"go tool: no such tool ""tour""",macos go,HQ,HQ,0.445,HQ,0.6494
+34940455,php write hebrew / UTF-8 in csv,php codeigniter csv hebrew,HQ,LQ_EDIT,0.5102,LQ_EDIT,0.5904
+34941043,How do I set an environment variable in Android Studio before it runs my gradle build,android android-studio gradle android-gradle-plugin,HQ,HQ,0.9504,HQ,0.9685
+34941514,Webpack exclude entries for CommonsChunkPlugin,javascript reactjs webpack,HQ,HQ,0.9778,HQ,0.9649
+34941829,Setting focus of an input element in vue.js,javascript vue.js,HQ,HQ,0.9476,HQ,0.955
+34942300,How to run android emulator in AMD devices?,java android eclipse-plugin amd-processor,LQ_CLOSE,HQ,0.384,LQ_CLOSE,0.7982
+34942927,how to define a variable const or static,php,LQ_EDIT,LQ_CLOSE,0.9297,LQ_CLOSE,0.6907
+34943048,"i have to forech an array result ,when i print_r the array,i got this result .plz help me to forach the result in view page",php mysql codeigniter codeigniter-2,LQ_EDIT,LQ_EDIT,0.9763,LQ_EDIT,0.961
+34943466,How to disable @Scheduled method via properties file?,java spring,HQ,HQ,0.972,HQ,0.9657
+34944004,How to precompile jsp in a spring boot application?,spring maven jsp spring-mvc spring-boot,HQ,HQ,0.7547,HQ,0.7382
+34945514,Remove Exact one space from string,shell awk sed cut,LQ_EDIT,LQ_CLOSE,0.5257,LQ_EDIT,0.7281
+34945562,Vue Resource root options not used?,vue.js vue-resource,HQ,HQ,0.9485,HQ,0.9605
+34950160,Angular 2: How to get the selected value from different options of a form?,forms html-select angular angular-ngmodel angular2-forms,HQ,HQ,0.8741,HQ,0.9647
+34950201,PyCharm print end='\r' statement not working,python pycharm,HQ,LQ_CLOSE,0.5335,HQ,0.9546
+34952528,Using .StartsWith in a Switch statement?,c# asp.net .net,HQ,LQ_CLOSE,0.713,LQ_CLOSE,0.7253
+34955155,Matching array entries in AWS Cloudwatch log metrics filter,amazon-cloudwatch,HQ,HQ,0.9675,HQ,0.9697
+34956154,Can I draw a bar chart using only HTML div?,javascript html css,LQ_CLOSE,LQ_CLOSE,0.5204,LQ_CLOSE,0.7795
+34956711,One-step object creation and property initialization in Swift?,swift properties swift2 instance,HQ,HQ,0.952,HQ,0.9451
+34957319,How to listen for url change with Chrome Extension,javascript jquery google-chrome google-chrome-extension,HQ,HQ,0.9018,HQ,0.9142
+34957926,Can a TLS 1.2 server/client get by with just TLS_RSA_WITH_AES_128_CBC_SHA?,ssl tls1.2,HQ,HQ,0.969,HQ,0.9406
+34960012,Android CountDown Timer from Mysql database,php android mysql,LQ_CLOSE,LQ_CLOSE,0.9307,LQ_CLOSE,0.8839
+34960454,javascript arrays difference,javascript arrays,LQ_CLOSE,LQ_CLOSE,0.681,LQ_CLOSE,0.71
+34960823,Sorting Python List,python list sorting dictionary,LQ_EDIT,LQ_CLOSE,0.7195,LQ_CLOSE,0.568
+34962026,why golang has both values and pointers for struct types,go,LQ_CLOSE,LQ_CLOSE,0.7745,LQ_CLOSE,0.8034
+34962889,What is the difference between Expressions and Statements in Scala,scala,HQ,LQ_CLOSE,0.8765,LQ_CLOSE,0.9261
+34963056,Getting the Gradle.build version into Spring Boot,java spring gradle spring-boot,HQ,HQ,0.9279,HQ,0.9534
+34965201,Customize Jackson ObjectMapper to Read custom Annotation and mask fields annotated,java json annotations jackson,HQ,HQ,0.7153,HQ,0.9628
+34965273,String permutations with recursion?,java string recursion permutation,LQ_CLOSE,LQ_CLOSE,0.6015,LQ_CLOSE,0.8508
+34966541,How can one display an image using cv2 in Python,python opencv matplotlib,HQ,LQ_EDIT,0.5125,HQ,0.7895
+34967616,"What is the meaning of this symbol "">>"" in PHP",php operators,LQ_CLOSE,LQ_CLOSE,0.8809,LQ_CLOSE,0.8757
+34967660,Python syntax error in identation?,python,LQ_CLOSE,LQ_CLOSE,0.6693,LQ_CLOSE,0.8158
+34967795,Order of Symfony form CollectionType field,forms symfony doctrine-orm arraycollection,HQ,LQ_CLOSE,0.41,HQ,0.9188
+34967935,TXT file to char array and char array to TXT file,c++ arrays file-io,LQ_CLOSE,LQ_CLOSE,0.6614,LQ_CLOSE,0.7441
+34970272,"InvalidStateError: An attempt was made to use an object that is not, or is no longer, usable",javascript firefox html5-video,HQ,HQ,0.9207,HQ,0.9393
+34971109,How to copy part of text file into a string in c?,c string file io,LQ_EDIT,LQ_CLOSE,0.704,LQ_EDIT,0.6589
+34971998,How to apply custom theme in material ui,reactjs material-ui,HQ,HQ,0.9843,HQ,0.8422
+34972310,SAP Business Planning and Consolidation Script Logic,sap epm,LQ_EDIT,LQ_EDIT,0.9634,LQ_EDIT,0.8216
+34973971,Windows Forms gestion,c# winforms visual-studio-2015,LQ_EDIT,LQ_EDIT,0.9067,LQ_EDIT,0.9507
+34974317,Java script how to make a confirm dialog?,javascript php jquery django dialog,LQ_CLOSE,LQ_CLOSE,0.948,LQ_EDIT,0.5919
+34975535,How can i make a text to appear on div list left corner like given below?,html twitter-bootstrap css twitter-bootstrap-3,LQ_EDIT,LQ_EDIT,0.9705,LQ_EDIT,0.9742
+34975550,Compare numerous figures and identify the similar ones,python r pattern-recognition principal-components,LQ_CLOSE,LQ_CLOSE,0.8974,LQ_CLOSE,0.8271
+34980150,"Parse error: syntax error, unexpected '{' in C:\xmpp\htdocs\e-kartbz\includes\config.php on line 4",php,LQ_CLOSE,LQ_CLOSE,0.914,LQ_CLOSE,0.9158
+34980549,powershell script to parse a text file,powershell scripting text-files extract text-extraction,LQ_EDIT,LQ_CLOSE,0.5885,LQ_EDIT,0.6243
+34982051,Getting NetworkOnMainThreadException while implementing Runnable,java android multithreading,LQ_CLOSE,LQ_EDIT,0.8331,LQ_CLOSE,0.7229
+34982964,Bcrypt error: illegal arguments String unidentified,node.js,HQ,LQ_EDIT,0.5674,HQ,0.5624
+34983520,Express.js Routing error: Can't set headers after they are sent,node.js express,HQ,HQ,0.9593,HQ,0.9597
+34984290,Building OpenCV code using Bazel,opencv bazel,HQ,HQ,0.9556,HQ,0.928
+34984366,What sort of URL structure should be used to display AMP HTML vs vanilla HTML,seo amp-html,LQ_CLOSE,HQ,0.6783,LQ_CLOSE,0.4573
+34985267,How to compare time using vba,excel vba,LQ_EDIT,LQ_EDIT,0.7259,LQ_EDIT,0.822
+34985846,Mongoose document references with a one-to-many relationship,node.js mongodb mongoose mongodb-query mongoose-schema,HQ,HQ,0.9327,HQ,0.9535
+34987973,How can i convert this code to swift!??,objective-c swift,LQ_EDIT,LQ_EDIT,0.9019,LQ_CLOSE,0.6798
+34988748,Does python fucnation str.find() returns string rather than index num,python python-3.x,LQ_EDIT,LQ_EDIT,0.6877,LQ_EDIT,0.9455
+34990971,"Same/different DTO object in create, update and get rest end points?",java rest spring-mvc dto content-negotiation,HQ,HQ,0.8226,HQ,0.8391
+34991797,How to Jump-Start PhoneGap App Development,html css twitter-bootstrap cordova,LQ_CLOSE,LQ_CLOSE,0.5299,LQ_EDIT,0.494
+34992650,I need to add menu in word press using woo commerce product category?,wordpress woocommerce,LQ_EDIT,LQ_EDIT,0.939,LQ_EDIT,0.9296
+34993410,How to transform information to Cocos code in the Android platform,android cocos2d-x,LQ_CLOSE,LQ_EDIT,0.7839,LQ_CLOSE,0.6618
+34995079,React Native Android Build Error MainActivity.java:29: error: cannot find symbol,react-native,HQ,HQ,0.9562,HQ,0.9674
+34996423,try to use large sql query,sql oracle excel vba,LQ_EDIT,LQ_EDIT,0.8676,LQ_EDIT,0.9555
+34996636,DCount sintax error,vba ms-access,LQ_EDIT,LQ_EDIT,0.948,LQ_EDIT,0.8827
+34997892,reading char by char from a stringbuilder,java,LQ_CLOSE,LQ_CLOSE,0.9073,LQ_CLOSE,0.8568
+34998568,Count SQL Query,sql sql-server count,LQ_CLOSE,LQ_CLOSE,0.7708,LQ_CLOSE,0.8423
+34999136,"How do I select the first, second, or third digit from a String containing three digits?",java string char int,LQ_CLOSE,LQ_CLOSE,0.6982,LQ_CLOSE,0.6931
+35004385,"New to Java, UML to object?",object uml,LQ_EDIT,LQ_CLOSE,0.864,LQ_CLOSE,0.7408
+35005306,why does String.interpolate behave differently in ruby depending on the sequence?,ruby quotes,LQ_EDIT,LQ_EDIT,0.9357,LQ_CLOSE,0.5449
+35006816,Music Format Conversion C# or Java,java c# mp3 flac,LQ_CLOSE,LQ_CLOSE,0.7515,LQ_CLOSE,0.9051
+35008146,is it possible to run old java web app on new tomcat,java tomcat servlets java-8,LQ_CLOSE,LQ_CLOSE,0.6485,HQ,0.5293
+35008722,PHP website debug,php syntax syntax-error,LQ_CLOSE,LQ_CLOSE,0.9839,LQ_CLOSE,0.8277
+35009747,Not Equal Condition not working (JS),javascript if-statement,LQ_CLOSE,LQ_CLOSE,0.7025,LQ_EDIT,0.7131
+35009939,Operator PlusPlus in C,c operators,LQ_CLOSE,LQ_CLOSE,0.7054,LQ_EDIT,0.594
+35010151,"Vb ""varible"" is not declared error",sql vb.net,LQ_EDIT,LQ_EDIT,0.8261,LQ_EDIT,0.9572
+35010164,"Get an element from SQlite Db, App forced close",android sqlite android-sqlite android-query,LQ_CLOSE,LQ_EDIT,0.9248,LQ_EDIT,0.8637
+35012077,Resume PHP function execution after GUI,javascript php jquery,LQ_CLOSE,LQ_CLOSE,0.9799,LQ_CLOSE,0.9466
+35016060,I am getting a parse error code in PHP when the semi colon is un-needed. What is happening and how would I go about fixing it?,php error-handling syntax-error,LQ_EDIT,LQ_CLOSE,0.6631,LQ_CLOSE,0.7765
+35018071,Is there a simpler encryption/decription has algorithm out there?,php encryption hash,LQ_EDIT,LQ_CLOSE,0.8245,LQ_CLOSE,0.5732
+35020263,Loading Swift Nib via Class NOT string,ios swift nib,LQ_EDIT,LQ_CLOSE,0.7954,LQ_CLOSE,0.6393
+35020406,New to Programming : What is the difference between run time error and compilation error?,java c data-structures,LQ_CLOSE,LQ_CLOSE,0.9614,LQ_CLOSE,0.9395
+35022637,Why does my .find() function keep throwing up an error?,python text-files,LQ_CLOSE,LQ_CLOSE,0.7424,LQ_CLOSE,0.7568
+35022693,C Language scientific notation problems,c floating-point,LQ_CLOSE,LQ_CLOSE,0.5953,LQ_CLOSE,0.8707
+35022889,How to put decimal value in textbox field?,c# wpf,LQ_CLOSE,LQ_CLOSE,0.9139,LQ_CLOSE,0.8183
+35025415,Is what I am seeing normal?,ruby rbenv irb,LQ_EDIT,LQ_EDIT,0.4365,HQ,0.596
+35033093,Run SQL Server 2008 R2 DTS on SQL Server 2012/2014,sql-server ssis sql-server-2008-r2 sql-server-2012,LQ_EDIT,LQ_EDIT,0.9449,LQ_EDIT,0.5964
+35034245,Android error APK,android,LQ_CLOSE,LQ_EDIT,0.8719,LQ_EDIT,0.8261
+35035240,SQL to seperate YYYY MM to fiscal year,sql sql-server sql-server-2012 tableau-api,LQ_EDIT,LQ_CLOSE,0.4851,LQ_EDIT,0.8955
+35035362,ASP.NET MVC Enumerable to delimited HTML in Razor,c# asp.net-mvc asp.net-mvc-4 razor,LQ_CLOSE,LQ_CLOSE,0.9133,HQ,0.9517
+35036717,Prompt for user input Powershell,powershell,LQ_EDIT,LQ_CLOSE,0.5217,LQ_CLOSE,0.5385
+35036720,C# Socket Recieve to String,c# sockets,LQ_EDIT,LQ_EDIT,0.9803,LQ_EDIT,0.9729
+35041257,declaring and assigning variable,java variables variable-assignment declaration,LQ_CLOSE,LQ_CLOSE,0.551,LQ_CLOSE,0.7549
+35043265,Best way to implement an angular js site with multiple templates,javascript angularjs,LQ_CLOSE,LQ_CLOSE,0.6799,LQ_CLOSE,0.8436
+35044672,"Why regex for alphanumeric with hyphen and space is passing the special characters like , # etc",javascript regex,LQ_CLOSE,LQ_CLOSE,0.6344,LQ_CLOSE,0.7735
+35054131,I need help to find an easy way for ( if else statement) please,java if-statement arraylist,LQ_EDIT,LQ_EDIT,0.8264,LQ_EDIT,0.8328
+35054763,one database with multiple tables,android sqlite,LQ_CLOSE,LQ_EDIT,0.6865,LQ_CLOSE,0.6642
+35055483,how to do validate Login button by onclick event and post() function in javascript? i want to validate logiin button now,javascript php post onclick,LQ_EDIT,LQ_EDIT,0.9691,LQ_EDIT,0.8674
+35056884,php variable inside HTML form,php html,LQ_EDIT,LQ_CLOSE,0.8594,LQ_CLOSE,0.8004
+35059350,add blank line before ---select--- and after that values fill from db in DropDownlist. Thanks if anyone help for these Scenario.Thanking u.,c# asp.net,LQ_EDIT,LQ_EDIT,0.9632,LQ_EDIT,0.8655
+35061516,Get Posts from Facebook Page PHP,javascript php facebook facebook-graph-api,LQ_CLOSE,LQ_CLOSE,0.936,LQ_CLOSE,0.9077
+35065124,What happens to a double variable when %d is used in a printf?,c int double,LQ_CLOSE,LQ_CLOSE,0.7289,LQ_CLOSE,0.7882
+35065413,check if a date falls in the next 24 hours with c #,c# wpf datetime,LQ_CLOSE,LQ_CLOSE,0.8087,LQ_CLOSE,0.8637
+35067656,JAVA - Printing a random integer from an Array,java arrays,LQ_CLOSE,LQ_CLOSE,0.7893,LQ_CLOSE,0.668
+35069003,Using map block to solve 'FizzBuzz',ruby fizzbuzz,LQ_EDIT,LQ_EDIT,0.5016,LQ_EDIT,0.7265
+35070915,Which ascii code is this symbol?,excel vba ascii,LQ_CLOSE,LQ_CLOSE,0.923,LQ_CLOSE,0.9436
+35071462,Linux rename time stamped file,linux bash timestamp rename,LQ_CLOSE,LQ_CLOSE,0.7185,LQ_CLOSE,0.8473
+35071919,Why am I getting a syntax unexpected tIDNENTIFER error in Chef recipe?,ruby chef-infra chef-recipe knife,LQ_EDIT,LQ_EDIT,0.7757,LQ_EDIT,0.7581
+35072940,Need help on Regex return values,java regex string,LQ_CLOSE,LQ_EDIT,0.9143,LQ_EDIT,0.5881
+35079548,How to call Shell script or python script in from a Atom electron app,javascript python node.js shell electron,HQ,LQ_CLOSE,0.6119,HQ,0.7371
+35080160,Github include md files in README.md?,github markdown readme,HQ,HQ,0.9455,HQ,0.9551
+35080375,A gem to convert a picture into B&W grid,ruby rmagick gtk2,LQ_EDIT,LQ_EDIT,0.6842,LQ_CLOSE,0.6339
+35080959,How can I loop through objects in Swift?,ios swift loops object swift2,LQ_CLOSE,LQ_CLOSE,0.8051,LQ_CLOSE,0.7761
+35080981,java.io.IOException: unexpected end of stream,java android httpurlconnection multipartform-data,HQ,HQ,0.5755,LQ_CLOSE,0.7813
+35084387,how to detect if there is same word while saving data using vb.net,database vb.net ms-access save edit,LQ_EDIT,LQ_EDIT,0.9622,LQ_EDIT,0.9087
+35084676,i want to give an office 365 user some rights with powershell,powershell office365,LQ_EDIT,LQ_EDIT,0.616,LQ_CLOSE,0.7567
+35086038,why am i getting errors although the code is fine?,c,LQ_EDIT,LQ_EDIT,0.5242,LQ_EDIT,0.559
+35086806,Use different Spring test context configuration for different test methods,java spring junit junit4 spring-test,HQ,HQ,0.9781,HQ,0.9556
+35087706,Array preincrement,java arrays increment,LQ_EDIT,LQ_EDIT,0.7211,LQ_EDIT,0.5799
+35088429,"Cordova: still getting the error ""please install android target 23"" with android-23 sdk installed",android cordova,HQ,HQ,0.9613,HQ,0.8929
+35088498,How to get response body in Zuul post filter?,java proxy netflix-zuul,HQ,HQ,0.6005,HQ,0.9616
+35091781,How to achieve this relational model in EF code-first?,c# entity-framework,LQ_CLOSE,LQ_EDIT,0.5219,HQ,0.3953
+35095671,Can I develop android apps on Android tablet?,android tablet,LQ_CLOSE,LQ_CLOSE,0.5671,LQ_CLOSE,0.8926
+35098316,Adding BOTH Mail and SMS/MMS delegates to class type,ios swift class mfmailcomposeviewcontroller mfmessagecomposeview,LQ_CLOSE,LQ_EDIT,0.8362,LQ_CLOSE,0.5882
+35098883,Is there a way to embed an iframe in an email with text that updates?,email iframe chat html-email,HQ,LQ_CLOSE,0.8929,HQ,0.7208
+35100117,How to serve static page in phoenix framework?,elixir phoenix-framework,HQ,HQ,0.8162,HQ,0.8958
+35102745,How to upload file apple-app-site-association for universal linking in server for iOS app?,ios ios9 ios-universal-links,HQ,LQ_EDIT,0.5466,HQ,0.7507
+35102899,"Simple, efficient FIFO queue with Elixir",elixir,HQ,HQ,0.9254,HQ,0.9597
+35104116,How to use Channel instead of Group when using django channels?,python django asynchronous push channels,HQ,HQ,0.9716,HQ,0.9016
+35105267,How to set up Openshift with let's encrypt (letsencrypt),openshift lets-encrypt,HQ,HQ,0.8799,HQ,0.9085
+35105793,Trying to figure out to equate values in two arrays in ruby.,arrays ruby variables,LQ_EDIT,LQ_EDIT,0.956,LQ_EDIT,0.9408
+35106034,How to implement Swift-like enums with associated values in JavaScript?,javascript swift data-structures enums language-design,HQ,HQ,0.6026,HQ,0.9403
+35106644,String index out of range - Java,java,LQ_EDIT,LQ_CLOSE,0.8817,LQ_CLOSE,0.5975
+35107106,Creating date object returns NaN in Safari,javascript angularjs,LQ_CLOSE,HQ,0.5322,LQ_CLOSE,0.5344
+35109819,How do I get the activity that my fragment is in?,android android-fragments android-activity,LQ_CLOSE,LQ_CLOSE,0.5734,HQ,0.621
+35111265,How does Python's Twisted Reactor work?,python twisted event-loop reactor,HQ,HQ,0.9379,HQ,0.9171
+35112799,How to convert string to date and vise versa?,java android string date simpledateformat,LQ_CLOSE,LQ_CLOSE,0.6344,LQ_CLOSE,0.78
+35114244,linked list definitions assignment c++,c++,LQ_EDIT,LQ_CLOSE,0.925,LQ_CLOSE,0.87
+35115130,Oauth2 lib cannot import name 'run',python oauth-2.0,HQ,LQ_EDIT,0.8348,HQ,0.9538
+35115541,Laravel 5 - skip migrations,php laravel,HQ,HQ,0.971,HQ,0.9605
+35115765,Working with cash in Android,java android bigdecimal,LQ_EDIT,HQ,0.9135,LQ_CLOSE,0.7746
+35116796,How to reverse the Fibonacci Series in c without using an Array?,c,LQ_CLOSE,LQ_CLOSE,0.872,LQ_CLOSE,0.8105
+35116980,Program doesn't run,python,LQ_CLOSE,LQ_EDIT,0.7461,LQ_EDIT,0.755
+35117265,C# Enum.TryParse parses invalid number strings,c# enums,HQ,LQ_EDIT,0.5222,HQ,0.9362
+35118524,I have error on python 3.5 debian 8,python pymongo telegram pymongo-3.x,LQ_EDIT,LQ_EDIT,0.808,LQ_EDIT,0.8158
+35120401,"python script to split a file in two parts, name each one seperately",python data-processing,LQ_EDIT,LQ_EDIT,0.6198,LQ_EDIT,0.828
+35120939,Username authentication instead of email,firebase firebase-authentication,HQ,HQ,0.9218,HQ,0.9379
+35122246,"Typescript: ""Cannot find module"" with valid typings",node.js express typescript typescript1.7,HQ,HQ,0.976,HQ,0.9687
+35124997,Creating Github Repository from command line,git github repository,HQ,HQ,0.9212,HQ,0.8718
+35126280,How to initialize an empty 2-dimensional array in Julia?,multidimensional-array julia,HQ,HQ,0.8705,HQ,0.9423
+35127781,How i can export string inside if to another if,php html,LQ_CLOSE,LQ_EDIT,0.798,LQ_CLOSE,0.5716
+35129380,remove last few characters from a specific line in a file,c++ file,LQ_EDIT,LQ_CLOSE,0.9297,LQ_CLOSE,0.9253
+35130798,Install Java 8 in debian Jessie,java linux jvm debian,HQ,LQ_CLOSE,0.7141,HQ,0.7984
+35131435,"makefile C , gcc",c makefile,LQ_CLOSE,LQ_CLOSE,0.8594,HQ,0.6639
+35131748,"Can someone please help me device a method to declare a known number of variables with numerically sequenced names using a loop. like var_1, var_2",sql sql-server sql-server-2014,LQ_EDIT,LQ_EDIT,0.9518,LQ_EDIT,0.9444
+35131769,Error type 3. Activity class {com.awesome_project/ com.awesome_project.MainActivity} does not exist in react native (Android device),javascript android react-native,HQ,HQ,0.9678,HQ,0.9512
+35131943,Overwriting tap event with preventDefault,javascript jquery,HQ,LQ_CLOSE,0.6005,HQ,0.7982
+35132463,SQLAlchemy Core: order by desc,python sqlalchemy,HQ,HQ,0.9778,HQ,0.956
+35136648,"""Where query"" creates wrong SQL on production",hibernate grails gorm grails-2.3,HQ,HQ,0.8346,HQ,0.7484
+35136867,drop event not working angular 2,angular angular2-template,HQ,HQ,0.9082,HQ,0.9459
+35137205,Are Clojure transducers the same concept as intermediate operations on streams in Java?,java clojure java-8 java-stream transducer,HQ,HQ,0.6361,HQ,0.9291
+35137952,Pandas concat failing,python pandas,HQ,HQ,0.8896,HQ,0.9261
+35138126,Use of Integer.getInteger(),java,LQ_CLOSE,LQ_CLOSE,0.6972,LQ_CLOSE,0.778
+35138538,How can I start the Flink job manager web interface when running Flink from an IDE,apache-flink,HQ,LQ_EDIT,0.6889,HQ,0.6332
+35139179,Detect or Approximate Bluetooth Latency on Android (Audio Playback),android audio youtube bluetooth latency,HQ,HQ,0.473,HQ,0.5731
+35140674,Calling a function in a child Angular2 Component?,angular,HQ,HQ,0.9619,HQ,0.9556
+35140809,Android AAR package for native library,android android-ndk android-gradle-plugin aar maven-central,HQ,HQ,0.9264,HQ,0.9523
+35141951,React Native - java.lang.RuntimeException: SDK location not found. Define location with sdk.dir in the local.properties,java android react-native,HQ,HQ,0.9614,HQ,0.9636
+35142855,Emergency!! restoring to a old commit -- software Student,git,LQ_EDIT,LQ_CLOSE,0.6567,LQ_CLOSE,0.863
+35145381,Get selected menu item's index value in the navigation drawer,android,HQ,LQ_CLOSE,0.4852,HQ,0.8826
+35145786,I am facing difficulty to understand this program,c,LQ_CLOSE,LQ_EDIT,0.7987,LQ_CLOSE,0.6142
+35146413,How to generate a kotlin file from an annotation processor?,kotlin annotation-processing,HQ,HQ,0.9768,HQ,0.9616
+35146730,Explain Aspect Ratio and respective terms in iOS?,ios autolayout aspect-ratio,HQ,HQ,0.8274,LQ_CLOSE,0.6629
+35146731,"All Build for iTunes Connect, there was an error importing this build",ios xcode app-store-connect,HQ,HQ,0.8546,HQ,0.6401
+35147242,Which of the two is better to use? and why?,c# sql sql-server,LQ_EDIT,LQ_EDIT,0.9677,LQ_EDIT,0.9723
+35147615,how can i count different row values and crerate new colum?,php mysql count row,LQ_EDIT,LQ_EDIT,0.9862,LQ_EDIT,0.9709
+35150504,How to refresh parent page after closing popup window in jQUERY?,php jquery mysql,LQ_CLOSE,LQ_CLOSE,0.8705,LQ_CLOSE,0.8689
+35152834,how i creat database for fetch student marks,php sql,LQ_EDIT,LQ_EDIT,0.9876,LQ_EDIT,0.9726
+35153541,Add claims on successful login and retrieve it elsewhere in the application,asp.net asp.net-mvc claims-based-identity,HQ,HQ,0.6997,HQ,0.4987
+35153844,Program should not work as per C faq but it works [C],c coredump,LQ_EDIT,LQ_CLOSE,0.7804,LQ_CLOSE,0.6527
+35153873,Tuple vs Struct in Swift,swift struct tuples,HQ,HQ,0.9477,HQ,0.8847
+35154657,"Regex, match text inside a double tag in C#",c# regex,LQ_EDIT,LQ_EDIT,0.6739,LQ_CLOSE,0.6395
+35156635,3 invalid syntax errors in python 2,python syntax,LQ_CLOSE,LQ_EDIT,0.6557,LQ_CLOSE,0.7895
+35157399,How to concatenate static strings in Rust,rust,HQ,LQ_EDIT,0.4623,HQ,0.6821
+35157799,JavaScript Encryption Tool,javascript arrays string encryption,LQ_CLOSE,LQ_CLOSE,0.766,LQ_CLOSE,0.7718
+35159593,The End of File Error in PHP,php pdo,LQ_CLOSE,LQ_CLOSE,0.9017,LQ_CLOSE,0.7916
+35161315,how to so multple scatter plot in matploatlib,python numpy pandas matplotlib,LQ_EDIT,HQ,0.9654,LQ_EDIT,0.9639
+35161553,MY CODE DOESNT WORK (VBA EXCEL) IF function,vba excel,LQ_EDIT,LQ_EDIT,0.9665,LQ_EDIT,0.9216
+35161789,Correct use of Elvis operator in Angular2 for Dart component's view,angular angular2-forms,HQ,HQ,0.9767,HQ,0.9657
+35161855,T_SQL: Conversion of Date to DateTime ... error,tsql,LQ_CLOSE,LQ_EDIT,0.505,LQ_EDIT,0.4954
+35164680,Trigger after every 3rd time,javascript,LQ_CLOSE,LQ_CLOSE,0.9098,LQ_CLOSE,0.8553
+35166930,Java ArrayList Out of Bounds Exeption,java arraylist blackjack,LQ_CLOSE,LQ_EDIT,0.55,LQ_CLOSE,0.7806
+35167190,React how to update another component's state?,javascript web reactjs react-native frontend,HQ,HQ,0.8445,HQ,0.893
+35168738,Execute a recurring job in Hangfire every 8 days,c# cron hangfire,HQ,HQ,0.6028,HQ,0.8895
+35170119,How to read tabular data from text file - Perl,perl,LQ_CLOSE,LQ_EDIT,0.9152,LQ_EDIT,0.8347
+35174544,GIT: How to copy contents of one branch to other branch?,git git-branch,HQ,LQ_CLOSE,0.8462,HQ,0.4857
+35174667,What architectures may be used to break up a monolithic ASP.NET website?,c# asp.net-mvc ssl architecture url-routing,LQ_CLOSE,HQ,0.7575,HQ,0.8461
+35175498,Remote server error - Warning: Cannot modify header information - headers already sent,php,LQ_CLOSE,LQ_CLOSE,0.8114,LQ_CLOSE,0.8943
+35176680,hardcoded double variable with 0.3 value turns into 0.299999992,c# double,LQ_CLOSE,LQ_CLOSE,0.5459,LQ_CLOSE,0.7055
+35178294,java.util.stream.Collectors with EnumSet Stream,java java-8 java-stream enumset,HQ,LQ_EDIT,0.5519,HQ,0.8485
+35179653,How would you edit all values of an array for a fixed function?,arrays ruby vector,LQ_EDIT,LQ_EDIT,0.6493,LQ_CLOSE,0.518
+35179656,Slice chunking in Go,go slice chunking,HQ,HQ,0.437,HQ,0.4651
+35180377,Time complexity of string slice,python time-complexity,HQ,LQ_CLOSE,0.7345,HQ,0.8401
+35180511,div click event not being fired,javascript jquery html,LQ_CLOSE,LQ_CLOSE,0.8814,LQ_EDIT,0.7862
+35182716,Assigning multiple environments,r,HQ,HQ,0.5477,LQ_CLOSE,0.8205
+35184359,"loop, nested loop codes to make Christmas tree in c++",c loops,LQ_EDIT,LQ_EDIT,0.9829,LQ_EDIT,0.9723
+35184363,class not founf despite importing it,jakarta-ee,LQ_EDIT,LQ_CLOSE,0.6512,LQ_EDIT,0.5666
+35184489,Google carboard camera zoom,android android-camera zooming,LQ_CLOSE,LQ_CLOSE,0.5057,LQ_EDIT,0.5953
+35184924,How to compare two excel files cell by cell and print the difference in the output using perl?,excel perl,LQ_EDIT,LQ_EDIT,0.7091,LQ_EDIT,0.8139
+35185449,How to send jquery array to php?,javascript php jquery html ajax,LQ_CLOSE,LQ_CLOSE,0.9001,LQ_EDIT,0.7162
+35186526,Running pip gives 'command not found' after successful Python homebrew install,python terminal pip homebrew,HQ,HQ,0.9146,HQ,0.9014
+35188445,Typescript + webpack (with hot reload) + NodeJS,node.js reactjs typescript webpack-dev-server,HQ,HQ,0.9589,HQ,0.9555
+35188892,Request origin not allowed: urltoken when using Rails5 and ActionCable,ruby-on-rails ruby-on-rails-5 actioncable,HQ,HQ,0.9816,HQ,0.963
+35190034,Where is the default zsh history file?,default zsh logfile,HQ,HQ,0.5657,HQ,0.9056
+35190182,Why does autolayout not work anymore in x-code 7.2?,ios autolayout xcode7.2,LQ_EDIT,LQ_EDIT,0.9806,LQ_EDIT,0.9735
+35191984,Java ArrayList behaving differently,java arraylist,LQ_CLOSE,LQ_EDIT,0.4908,LQ_CLOSE,0.6583
+35192712,Kubernetes Watch Pod Events with api,kubernetes,HQ,HQ,0.9747,HQ,0.9602
+35193400,how to do Json format,python nltk entity-relationship named-entity-recognition,LQ_CLOSE,LQ_EDIT,0.8866,LQ_EDIT,0.8468
+35194431,how to build mongodb from source version 2.2.7 windows,windows mongodb,LQ_EDIT,LQ_CLOSE,0.5011,LQ_CLOSE,0.5433
+35197237,How to set tag to Google Map's marker in Android?,android google-maps,HQ,LQ_CLOSE,0.5054,HQ,0.9461
+35197745,How to run Karma server without starting any Jasmine tests,javascript jasmine tdd karma-runner karma-jasmine,HQ,HQ,0.9663,HQ,0.9474
+35198864,Recursion puzzle. I am trying to print the steps leading to the answer but not getting anywhere,c++ recursion,LQ_EDIT,LQ_EDIT,0.9816,LQ_EDIT,0.9724
+35200399,Customized image in ios and save on gallery,ios objective-c uiimage customization,LQ_EDIT,LQ_CLOSE,0.7383,LQ_EDIT,0.5849
+35200891,Html form using SMPT Server by use of JAVA?,java html,LQ_EDIT,LQ_CLOSE,0.7229,LQ_CLOSE,0.5173
+35201571,Replace EJBAccessException stacktrace logged by JBoss,java jboss7.x ejb-3.0 resteasy,HQ,HQ,0.4499,HQ,0.9367
+35201881,Should I use async/await for every method that returns a Task,c# async-await,HQ,HQ,0.4507,HQ,0.9202
+35203488,an expression of type Null is ineligible for implicit conversion,scala null,HQ,LQ_EDIT,0.7155,HQ,0.5799
+35203965,Noob SQL Q? How to check for one value in multiple rows,mysql sql,LQ_EDIT,LQ_EDIT,0.508,LQ_EDIT,0.9058
+35204849,Is there an easy way to see what an Elixir macro expands to?,macros elixir,HQ,HQ,0.9608,HQ,0.8776
+35206015,Intellij Annotate Option Grayed Out,intellij-idea intellij-15,HQ,HQ,0.936,HQ,0.9547
+35206032,Programatically Post a URL on a Facebook Group,facebook-graph-api,LQ_CLOSE,LQ_CLOSE,0.6322,LQ_EDIT,0.7985
+35206080,How to disable Chrome data saver in crosswalk webview?,crosswalk-runtime crosswalk crosswalk-project,HQ,HQ,0.5259,HQ,0.9534
+35206977,How to check each typed word without click btn,javascript angularjs,LQ_CLOSE,LQ_CLOSE,0.6402,LQ_CLOSE,0.5278
+35209099,Converting LINQ to lambda expression,c# asp.net .net linq lambda,LQ_CLOSE,LQ_EDIT,0.6197,LQ_CLOSE,0.7158
+35210142,How can we initialize variables in a loop in incerement,c++,LQ_EDIT,LQ_CLOSE,0.5722,LQ_EDIT,0.7805
+35211191,Auto generate web api model from xsd,c# web asp.net-web-api xsd svcutil.exe,LQ_CLOSE,LQ_CLOSE,0.6753,LQ_CLOSE,0.6519
+35214384,How to use AsyncRestTemplate to make multiple calls simultaneously?,java spring resttemplate,HQ,HQ,0.8769,HQ,0.9503
+35214680,AWS Mobile Push with users that may be logged into multiple devices,amazon-web-services push-notification aws-sdk amazon-sns aws-php-sdk,HQ,HQ,0.9447,HQ,0.7188
+35214944,What is the best way to perform OAuth2 authentication using akka-http?,scala oauth-2.0 spray akka-http,HQ,HQ,0.9508,HQ,0.9656
+35215376,Please help me with beginner coding homework,java,LQ_EDIT,LQ_EDIT,0.87,LQ_EDIT,0.6512
+35219073,How will I delete particular line no in vi Editor?,linux shell vi,LQ_CLOSE,LQ_EDIT,0.821,LQ_CLOSE,0.73
+35219760,Selecting multiple items to perform a task,javascript php mysql,LQ_CLOSE,LQ_CLOSE,0.95,LQ_CLOSE,0.9137
+35220807,convert from milliseconds to date format in javascript,javascript,LQ_CLOSE,LQ_CLOSE,0.905,LQ_CLOSE,0.8708
+35221349,Repalce less than and greater than symbol in php with text,php,LQ_EDIT,LQ_CLOSE,0.757,LQ_EDIT,0.6011
+35221625,How is memory allocation being done in this C program?,c memory-management,LQ_CLOSE,LQ_CLOSE,0.5844,LQ_CLOSE,0.5984
+35222201,Count against group by in sql query,sql oracle oracle-sqldeveloper,LQ_EDIT,LQ_EDIT,0.9422,LQ_EDIT,0.8865
+35227773,How can I test ActionCable channels using RSpec?,ruby-on-rails rspec ruby-on-rails-5 actioncable,HQ,HQ,0.9645,HQ,0.9539
+35228167,How do I make Visual Studio Replace default to Current Selection?,visual-studio keyboard-shortcuts,HQ,HQ,0.9717,HQ,0.9655
+35229520,Getting the issue to remove class in jQuery,javascript jquery,LQ_EDIT,LQ_EDIT,0.7428,LQ_EDIT,0.5178
+35229604,How to change the default browser used by the ipython/jupyter notebook in Linux?,linux google-chrome firefox ipython,HQ,HQ,0.9778,HQ,0.9595
+35231291,Intellij Idea incorrect encoding in console output,java intellij-idea encoding utf-8 character-encoding,HQ,HQ,0.8979,HQ,0.963
+35231846,Golang check if string is valid path,go,HQ,LQ_CLOSE,0.5358,HQ,0.7762
+35234678,Open an intermediate view to show grid items,android android-layout android-fragments android-intent,LQ_CLOSE,LQ_CLOSE,0.5125,LQ_CLOSE,0.6584
+35235949,"JAVA: 8 errors, need correcting",java geometry radius,LQ_CLOSE,LQ_CLOSE,0.8314,LQ_CLOSE,0.5068
+35239234,Android Glide: prevent white image if the request fails,android android-glide,HQ,HQ,0.882,HQ,0.9536
+35239873,CSS Align top of child container to bottom of parent container,html css,HQ,LQ_CLOSE,0.6526,LQ_CLOSE,0.6983
+35243432,How to generate a schema from a CSV for a PostgreSQL Copy,postgresql csv schema postgresql-copy,HQ,HQ,0.8807,HQ,0.9651
+35243744,get specific row from spark dataframe,apache-spark apache-spark-sql,HQ,LQ_CLOSE,0.4564,LQ_EDIT,0.5412
+35245501,What's the best way to display product images for an e-comm site?,php mysql,LQ_EDIT,LQ_CLOSE,0.8638,LQ_CLOSE,0.9324
+35246465,Can't run specific SDL2 executable by double-click,c executable sdl-2 double-click,LQ_EDIT,LQ_EDIT,0.9714,LQ_EDIT,0.9721
+35246581,Reading Numbers until condition met,java while-loop java.util.scanner,LQ_CLOSE,LQ_CLOSE,0.8268,LQ_CLOSE,0.7618
+35246737,Postgres Tutorial: pg_restore: [archiver] input file does not appear to be a valid archive,postgresql tar pg-restore postgresql-9.5,HQ,HQ,0.8795,HQ,0.9587
+35246838,Limit function in Kotlin,java-8 java-stream kotlin,HQ,HQ,0.8675,HQ,0.9594
+35247443,Get Top 5 values on Count field,sql,LQ_EDIT,LQ_CLOSE,0.4306,LQ_EDIT,0.8906
+35248357,How can i print out input from the user in C#?,c#,LQ_CLOSE,LQ_CLOSE,0.6106,LQ_CLOSE,0.8049
+35248748,Calling setState in a loop only updates state 1 time,javascript reactjs,HQ,LQ_CLOSE,0.794,HQ,0.8898
+35251188,Generate a Random File of 0's and 1's,linux windows random binaryfiles,LQ_EDIT,LQ_CLOSE,0.907,LQ_CLOSE,0.9335
+35252327,Click Event On Every Item Of ListView,android listview,LQ_CLOSE,LQ_EDIT,0.8985,LQ_EDIT,0.7433
+35252872,How to avoid typescript error: Property 'innerHTML' does not exist on type 'Element',typescript,HQ,HQ,0.9771,HQ,0.958
+35252922,Neo4JClient: How to view the relationship?,c# neo4j,LQ_EDIT,LQ_EDIT,0.979,LQ_EDIT,0.9618
+35253368,How can I create an array in Kotlin like in Java by just providing a size?,java arrays arraylist kotlin,HQ,LQ_CLOSE,0.7161,LQ_CLOSE,0.7814
+35254434,Is there a CI service for bitbucket.org which allow managing build commands in a VCS file?,continuous-integration bitbucket,HQ,HQ,0.9471,HQ,0.95
+35259338,"Ruby Syntax error only says ""unexpected '\n', expecting =>",ruby,LQ_CLOSE,LQ_CLOSE,0.8368,LQ_EDIT,0.4954
+35260044,How to sort an empty array?,php arrays foreach,LQ_CLOSE,LQ_CLOSE,0.6171,LQ_CLOSE,0.8511
+35260824,How to test app on Edge on Mac OS or Linux,microsoft-edge,HQ,LQ_CLOSE,0.5251,LQ_CLOSE,0.5052
+35261055,'method' object is not subscriptable. Don't know what's wrong,python python-3.x,HQ,LQ_CLOSE,0.4964,LQ_CLOSE,0.8387
+35261922,"Debugging the famous - FastCGI sent in stderr: ""Primary script unknown"" while reading response header from upstream",php nginx,HQ,HQ,0.8873,HQ,0.9164
+35262884,How to convert strong to date time,php php-5.6,LQ_EDIT,LQ_CLOSE,0.6997,LQ_CLOSE,0.877
+35263603,how to convert jquery hide/show+animation to javascript?,javascript jquery,LQ_CLOSE,LQ_EDIT,0.7041,LQ_CLOSE,0.7703
+35264172,"C# ""Cannot Implicitly convert type 'float' to 'int'"" even when I'm not using any ints",c# .net arrays,LQ_EDIT,LQ_EDIT,0.7398,LQ_EDIT,0.7133
+35264314,Alternative of using in several lines,php html css,LQ_CLOSE,LQ_CLOSE,0.9772,LQ_CLOSE,0.9197
+35265906,Retrofit 2.x : Log Header for request and response,android retrofit android-networking retrofit2,HQ,HQ,0.9643,HQ,0.9653
+35266157,How to apply a filter within a Vuejs component?,javascript vue.js,HQ,HQ,0.9711,HQ,0.9697
+35266166,oneArray's objects + twoAarray's objects to and of oneArray,javascript angularjs underscore.js,LQ_CLOSE,LQ_EDIT,0.4709,LQ_EDIT,0.4935
+35266578,How to disable Costura.Fody resources embedding in Debug mode?,c# visual-studio fody fody-costura,HQ,HQ,0.9678,HQ,0.9532
+35267946,Toolbar leaving space when i tryed to hide on RecyclerView scroll,android android-recyclerview android-toolbar android-coordinatorlayout,LQ_EDIT,LQ_EDIT,0.9682,LQ_EDIT,0.9712
+35268136,I am getting finished with non-zero exit value 2. how to resolve it?,java android android-studio,LQ_CLOSE,LQ_EDIT,0.8901,LQ_EDIT,0.7949
+35268779,Access s3 bucket from Ec2 service,amazon-web-services amazon-s3 amazon-ec2 amazon-iam,LQ_EDIT,HQ,0.9359,HQ,0.9486
+35268812,Samsung Galaxy S6 Emulator in Android studio,android android-studio,HQ,LQ_CLOSE,0.5348,HQ,0.7047
+35268940,How to force telegram to update link preview?,seo telegram,HQ,HQ,0.9031,HQ,0.7373
+35269327,How to disable new version notifications?,sublimetext,HQ,HQ,0.9258,HQ,0.9335
+35269811,how to calculate the number of common integers between two sorted sets,c#,LQ_CLOSE,LQ_CLOSE,0.8821,LQ_CLOSE,0.8477
+35269947,CSS align one item right with flexbox,css alignment flexbox,HQ,LQ_CLOSE,0.4806,HQ,0.647
+35271413,What is a Kotlin module?,kotlin,HQ,HQ,0.9608,HQ,0.9647
+35272010,"Excel VBA: Fetch google map latitude, longituded by clicking",excel google-maps vba,LQ_EDIT,LQ_EDIT,0.9567,LQ_EDIT,0.9249
+35272024,Is there any way to save variable and its values during debugging in intellij?,debugging intellij-idea,HQ,HQ,0.8167,HQ,0.959
+35273575,jquery cookies / javascript cookies,javascript jquery cookies,LQ_CLOSE,LQ_EDIT,0.6129,LQ_CLOSE,0.8168
+35274183,How could I run C++ on Sublime Text 2 for mac?,c++ sublimetext2,LQ_CLOSE,LQ_CLOSE,0.586,LQ_EDIT,0.4279
+35274184,Richedit and remove all text from a person content,delphi,LQ_CLOSE,LQ_EDIT,0.6212,LQ_EDIT,0.9254
+35278283,Could not find tools.jar React Native Android In windows 10,android react-native,HQ,HQ,0.9721,HQ,0.9472
+35278805,Numeric keyboard is not showing,android,LQ_CLOSE,LQ_CLOSE,0.5914,LQ_EDIT,0.6142
+35278881,How to get the table name in AWS dynamodb trigger function?,amazon-dynamodb aws-lambda,HQ,HQ,0.3875,HQ,0.905
+35279055,"C error expected unqualified-id before 'if', 'else' and ' '{' token",c,LQ_CLOSE,LQ_CLOSE,0.7233,LQ_CLOSE,0.8541
+35280712,Function output not printing?,python function,LQ_CLOSE,LQ_CLOSE,0.6329,LQ_CLOSE,0.8688
+35281138,Retrieve element's key in React,reactjs,HQ,HQ,0.9688,HQ,0.9564
+35281630,How do I change my $PS1 on a Macbook for oh-my-zsh?,bash zsh zshrc oh-my-zsh,HQ,HQ,0.8313,HQ,0.9125
+35284263,Looking for a Chrome extension to shorten urls,google-chrome google-chrome-extension,LQ_CLOSE,LQ_CLOSE,0.5308,HQ,0.686
+35285549,Add Serializer on Reverse Relationship - Django Rest Framework,django rest django-rest-framework,HQ,HQ,0.96,HQ,0.9639
+35286733,Google Apps SAML error app_not_configured_for_user,laravel saml,HQ,HQ,0.9768,HQ,0.882
+35288021,What is the equivalent of imp.find_module in importlib,python python-3.x,HQ,HQ,0.6815,HQ,0.9123
+35289762,What is best tool/framework for android app testing for developer?,android,LQ_CLOSE,LQ_CLOSE,0.9174,LQ_CLOSE,0.9369
+35291666,How to execute nested commands in ruby?,javascript ruby,LQ_EDIT,LQ_EDIT,0.7887,LQ_CLOSE,0.6469
+35293680,Using 'require' in angular component,javascript angularjs angular-directive,HQ,HQ,0.969,HQ,0.9494
+35295120,Android Data Binding layout_width and layout_height,java android mvvm data-binding,HQ,HQ,0.7008,HQ,0.9579
+35295134,Swift: Generate a float between 1 - 100,swift random,LQ_EDIT,LQ_CLOSE,0.7947,LQ_EDIT,0.4852
+35296573,download the html code of a website which uses javascript,javascript html,LQ_EDIT,LQ_CLOSE,0.6667,LQ_EDIT,0.4916
+35297590,Vertica Licensing Audit,vertica,LQ_CLOSE,LQ_EDIT,0.3914,LQ_CLOSE,0.5264
+35298513,Using ipython magics in R jupyter notebook?,r jupyter-notebook jupyter-irkernel,HQ,HQ,0.9189,HQ,0.9654
+35300362,Execute SQL statement on page load up,jquery ajax,LQ_CLOSE,LQ_EDIT,0.6736,LQ_CLOSE,0.5747
+35301194,Automatically Delete/Expire Azure Blobs after a time period,azure azure-storage-blobs,HQ,HQ,0.9131,HQ,0.9607
+35302136,Java Enum Database mapping,java hibernate-mapping,LQ_CLOSE,LQ_CLOSE,0.8466,LQ_EDIT,0.4069
+35302197,What’s does the [5.0] in Rails 5’s ActiveRecord::Migration mean?,ruby-on-rails ruby activerecord ruby-on-rails-5,HQ,HQ,0.6534,HQ,0.8533
+35304245,Multiply scipy.lti transfer functions,python scipy,HQ,HQ,0.8829,HQ,0.9653
+35304680,How to add a SSL self-signed cert to Jenkins for LDAPS within Dockerfile?,jenkins docker dockerfile,HQ,HQ,0.9786,HQ,0.9587
+35308272,What is lpformnum attribute?,html forms google-chrome,HQ,HQ,0.3464,HQ,0.6416
+35308850,Java - How to check if all the digits in a string are the same? or if it only contains 1s?,java regex string validation,LQ_EDIT,LQ_CLOSE,0.6958,LQ_EDIT,0.4949
+35308908,Why can't i insert this statement in to SQL,php mysql,LQ_CLOSE,LQ_CLOSE,0.5027,LQ_CLOSE,0.8095
+35309369,"Android What is Difference between setVariable(BR.xyz, model) and databinding.setXYZ(model)",android android-layout android-databinding,HQ,HQ,0.9175,HQ,0.9502
+35310841,What is java instance?,java,LQ_CLOSE,LQ_CLOSE,0.9089,LQ_CLOSE,0.9418
+35310976,what is wrong with this pdo transaction,php mysql pdo,LQ_EDIT,LQ_CLOSE,0.6549,LQ_CLOSE,0.7539
+35311327,String replaceAll not working with string object,java,LQ_CLOSE,LQ_CLOSE,0.9062,LQ_CLOSE,0.8281
+35313134,Assigning Static IP Address to AWS Load Balancer,amazon-web-services amazon-ec2 amazon-elb amazon-vpc,HQ,HQ,0.7745,HQ,0.7774
+35314080,Why I'm unable to access the outer class variable from inner class?,java,LQ_CLOSE,LQ_CLOSE,0.7308,LQ_CLOSE,0.9213
+35315120,How to override styles of a library which has its own Activity,android android-theme android-styles android-library,HQ,HQ,0.9795,HQ,0.9462
+35315492,Memory game (second cart doesnt show),java windows multithreading intellij-idea javafx,LQ_CLOSE,LQ_EDIT,0.676,LQ_EDIT,0.8325
+35315735,Docker. How to resume downloading image when interrupted?,docker,HQ,HQ,0.927,HQ,0.9596
+35316250,Tensorflow Dictionary lookup with String tensor,python dictionary lookup tensorflow,HQ,HQ,0.9607,HQ,0.9638
+35316412,"Is there a way to take the a label, convert it into an int, add 1 then return this value into a string to display it into a label?",c# winforms,LQ_CLOSE,LQ_EDIT,0.5334,LQ_EDIT,0.5682
+35316594,list index is out of range - cannot find why - Python,python,LQ_EDIT,LQ_CLOSE,0.6197,LQ_EDIT,0.5597
+35316655,How to format localised strings in Swift?,ios swift internationalization string-formatting,HQ,HQ,0.6069,LQ_CLOSE,0.5758
+35316664,Pthread_create function in C11,c pthreads,LQ_CLOSE,LQ_CLOSE,0.5079,HQ,0.5073
+35316889,"need your help to filter task_status as a seen, accepted, rejected. this is my json format.",objective-c json,LQ_EDIT,LQ_EDIT,0.9745,LQ_EDIT,0.9406
+35317623,How can i open web page in android activity?,android xml webview,LQ_CLOSE,LQ_EDIT,0.6903,LQ_CLOSE,0.889
+35319295,when hover on line from text or articles While reading chang background color,jquery html css,LQ_CLOSE,LQ_EDIT,0.5583,LQ_CLOSE,0.6712
+35319490,"I want to make alert when I press exit button, please help me",java android,LQ_EDIT,LQ_EDIT,0.9828,LQ_EDIT,0.9695
+35319942,Url rewrite does not install on windows 10 IIS 10,windows iis url-rewriting iis-10,HQ,LQ_EDIT,0.4906,LQ_CLOSE,0.4313
+35321617,How to change stroke of Ellipse when ListBox item is selected in Windows Phone 8?,c# windows-phone-8,HQ,LQ_EDIT,0.7312,HQ,0.4413
+35321744,Python - function as class attribute becomes a bound method,python methods class-attributes,HQ,LQ_CLOSE,0.6198,HQ,0.8239
+35321826,"Python binary search tree height function wont work, would appreciate any help/hints I can get",python python-3.x binary-search-tree,LQ_EDIT,LQ_EDIT,0.9541,LQ_EDIT,0.8253
+35322491,Are these php functions correct?,php html forms function,LQ_CLOSE,LQ_CLOSE,0.7278,LQ_CLOSE,0.8458
+35322509,Make a Web page only accessible from a specific program,php web,LQ_CLOSE,LQ_CLOSE,0.93,LQ_CLOSE,0.9476
+35322905,Looking for a mobile app looking css/JavaScript toolset,javascript css,LQ_CLOSE,LQ_CLOSE,0.9264,LQ_CLOSE,0.9434
+35324503,Opening a .ipynb.txt File,python,HQ,LQ_CLOSE,0.8566,LQ_CLOSE,0.9109
+35325856,Where to set system default environment variables in Alpine linux?,configuration environment-variables default alpine,HQ,HQ,0.9261,HQ,0.9286
+35326115,Laravel5 how to pass array to view,laravel,HQ,LQ_EDIT,0.9002,HQ,0.8648
+35328019,CSS: Display only the first two letters of a string,css,HQ,LQ_CLOSE,0.7048,LQ_CLOSE,0.8717
+35329498,How to return AJAX errors from a Laravel controller?,laravel laravel-5 laravel-5.2,HQ,HQ,0.9019,HQ,0.9626
+35333196,"Check Java String containing one alpha & numeric characters and one of these special characters(@, #,$)",java apache-commons,LQ_CLOSE,LQ_EDIT,0.6706,LQ_CLOSE,0.6908
+35336147,database table details,sql sql-server,LQ_EDIT,LQ_EDIT,0.8957,LQ_EDIT,0.9304
+35339248,"read file (docx, jpg) line by line java",java file-io,LQ_EDIT,LQ_EDIT,0.6479,LQ_EDIT,0.6059
+35341055,Need help choosing languague for this project,php windows,LQ_CLOSE,LQ_EDIT,0.9435,LQ_EDIT,0.6325
+35342604,Using JQuery to populate input field with first name and last name on button click,javascript jquery,LQ_CLOSE,LQ_CLOSE,0.6741,LQ_CLOSE,0.8526
+35343948,How can I start a bash login shell in jenkins pipeline (formerly known as workflow)?,jenkins jenkins-workflow,HQ,HQ,0.9524,HQ,0.9267
+35345899,Why is volatile keyword not needed for thread synchronisation?,c++ c multithreading volatile,HQ,LQ_CLOSE,0.5219,HQ,0.4985
+35346906,Face detection algorithms,algorithm image-processing face-detection face-recognition,LQ_CLOSE,LQ_CLOSE,0.8669,LQ_CLOSE,0.9102
+35347489,Difference between public static void main(String[] args) and public static void main(String args[])?,java string main void,LQ_CLOSE,LQ_CLOSE,0.944,LQ_CLOSE,0.8956
+35347533,Running shell script using .env file,linux shell unix command,HQ,LQ_CLOSE,0.5898,LQ_CLOSE,0.84
+35349485,Upload CSV stream from Ruby to S3,ruby-on-rails ruby csv heroku amazon-s3,HQ,HQ,0.6909,HQ,0.675
+35350463,"Angular uibModal, Resolve, Unknown Provider",javascript html angularjs,HQ,HQ,0.9708,HQ,0.9616
+35351142,angular2 - Navigate after observable is complete,angular observable,HQ,HQ,0.9517,HQ,0.9618
+35351677,"PHP Parse error: syntax error, unexpected '['",php web,LQ_CLOSE,LQ_CLOSE,0.9398,LQ_CLOSE,0.9369
+35351695,Build and Deploy a Web Application with TFS 2015 Build,asp.net-mvc deployment tfsbuild tfs-2015,HQ,HQ,0.9329,HQ,0.9474
+35351706,How to render a multi-line text string in React,reactjs,HQ,HQ,0.8499,HQ,0.9504
+35353760,Sorting algorithm when already in order,algorithm sorting,LQ_CLOSE,LQ_CLOSE,0.9258,LQ_CLOSE,0.9164
+35357257,Every time I open my VS solution I get “Projects have recently been added to this solution. Do you want to get them from source control?”,c# visual-studio tfs,HQ,LQ_CLOSE,0.9078,LQ_CLOSE,0.5143
+35358469,Rearrange method parameters in IntelliJ with keyboard shortcut,java intellij-idea,HQ,HQ,0.908,HQ,0.9683
+35359147,How can I host my own private conda repository?,python pip anaconda pypi conda,HQ,HQ,0.9557,HQ,0.8713
+35359659,How to achieve database independency when using jdbc,java,LQ_CLOSE,LQ_CLOSE,0.673,LQ_CLOSE,0.9254
+35360081,Naive Bayes vs. SVM for classifying text data,machine-learning scikit-learn theory supervised-learning,HQ,HQ,0.787,LQ_CLOSE,0.7902
+35360421,Firebase and backend logic,node.js firebase,HQ,HQ,0.9,HQ,0.5683
+35361225,JavaScript head and tail on array without mutation,javascript arrays,HQ,LQ_CLOSE,0.7525,LQ_CLOSE,0.7825
+35361361,How to turn off exception handling?,c++ performance exception-handling,HQ,LQ_CLOSE,0.5746,LQ_CLOSE,0.4813
+35362365,What are the pre-requisties that I need to run rspec for rails?,ruby-on-rails ruby unit-testing rspec rspec-rails,LQ_CLOSE,LQ_EDIT,0.4963,LQ_EDIT,0.8717
+35362811,Bind forward Unknown domains,dns bind named,LQ_CLOSE,HQ,0.9405,HQ,0.8876
+35363234,How to encrypt multiple files using RSA in C,c encryption cryptography rsa,LQ_CLOSE,LQ_EDIT,0.509,LQ_EDIT,0.658
+35365106,"Optimise data[x == 1 | y > -6, .SD[1:3], by = z]",r data.table,LQ_EDIT,LQ_CLOSE,0.7541,LQ_CLOSE,0.7744
+35366477,Setting CSS margin-top so that the content does not appear on screen in any device before scroll?,jquery html css,LQ_CLOSE,LQ_EDIT,0.5861,LQ_CLOSE,0.5887
+35367178,Read Key in Wpf,c# wpf,LQ_CLOSE,LQ_CLOSE,0.8617,LQ_CLOSE,0.8185
+35367496,Swift tableView Pagination,ios swift uitableview pagination,HQ,LQ_EDIT,0.9128,LQ_EDIT,0.7795
+35367676,php-fpm doesn't create .sock file,php centos php-7,HQ,LQ_CLOSE,0.8331,HQ,0.4622
+35368144,How do I find out what version of a bower package is actually installed?,json bower versioning semantic-versioning,HQ,HQ,0.9818,HQ,0.9711
+35368259,Is there a Set literal in JavaScript?,javascript set ecmascript-6,HQ,HQ,0.5538,LQ_CLOSE,0.5459
+35369691,How to add colored border on cardview?,android xml android-cardview,HQ,LQ_CLOSE,0.8186,LQ_CLOSE,0.5714
+35370119,post and get result whit jquery and php error,php jquery,LQ_EDIT,LQ_EDIT,0.8043,LQ_EDIT,0.8827
+35371385,How can I convert an int64 into a byte array in go?,go casting,HQ,LQ_CLOSE,0.7412,HQ,0.6623
+35373693,Allowing only my android apps to execute endpoint api in java,java android security google-app-engine google-cloud-endpoints,HQ,LQ_EDIT,0.5056,LQ_CLOSE,0.6043
+35374486,Implementing Arrays in a Java Class,java arrays class object intellij-idea,LQ_CLOSE,LQ_CLOSE,0.5894,LQ_EDIT,0.5984
+35375942,prevent extremely slow performance of codeigniter application,css twitter-bootstrap codeigniter,LQ_CLOSE,LQ_EDIT,0.6542,LQ_EDIT,0.5512
+35378635,why include a for loop inside a for loop,c,LQ_CLOSE,LQ_CLOSE,0.7118,LQ_CLOSE,0.8965
+35379389,Big-O notation runtime in c,c runtime big-o time-complexity,LQ_EDIT,LQ_CLOSE,0.6992,LQ_CLOSE,0.6527
+35381846,initialization makes pointer from integer without a cast [enabled by default] error in C,c,LQ_CLOSE,LQ_CLOSE,0.8985,LQ_CLOSE,0.8247
+35382539,Ruby Combinations based on Value,ruby,LQ_CLOSE,LQ_CLOSE,0.481,LQ_CLOSE,0.6249
+35382913,Not able to make xmpp connection between my app server and GCM's CCS using XMPPHP library,php android google-cloud-messaging xmpp xmpphp,HQ,LQ_EDIT,0.8374,HQ,0.7684
+35383648,"I can't checkout a specific branch, ""detached HEAD state""",git github,HQ,LQ_EDIT,0.3945,HQ,0.9041
+35383961,Need Help!!!... Can't get the display member function to print the modified values. Have included code snippets,c++,LQ_EDIT,LQ_EDIT,0.984,LQ_EDIT,0.97
+35385413,How build nested associative array based of a one-dimensional array,php arrays function,LQ_CLOSE,LQ_EDIT,0.8771,LQ_CLOSE,0.5026
+35386822,ChangeDetectionStrategy.OnPush and Observable.subscribe in Angular 2,javascript angular,HQ,HQ,0.9733,HQ,0.9683
+35387109,Validation and Test with TensorFlow,python neural-network tensorflow,HQ,HQ,0.9364,HQ,0.9568
+35391679,"How does printf(""Hello"" ""World""); work",c,LQ_CLOSE,LQ_CLOSE,0.7807,LQ_CLOSE,0.7342
+35393047,Can anyone tell me why cannot i get a list of cities from ggogle apis?,javascript google-maps,LQ_EDIT,LQ_EDIT,0.6773,LQ_EDIT,0.8983
+35393716,JQuery/Javascript/CSS icon shrinking when de-hovered,javascript jquery css hover,LQ_CLOSE,LQ_EDIT,0.6465,LQ_CLOSE,0.8297
+35397249,what is better to represent news in html,javascript php html,LQ_CLOSE,LQ_CLOSE,0.9807,LQ_CLOSE,0.6533
+35400248,Makefile with command line arguments,c makefile,LQ_CLOSE,LQ_CLOSE,0.8027,LQ_CLOSE,0.8092
+35401978,unexpected output is occurred,java arraylist,LQ_CLOSE,LQ_CLOSE,0.5352,LQ_CLOSE,0.7859
+35402455,How do I find the directory my R session is running in?,r filesystems,LQ_CLOSE,LQ_EDIT,0.6438,LQ_CLOSE,0.6756
+35404085,Is it absolutely essential to use viewport label to adapt a web to devices?,css responsive-design media-queries viewport,LQ_EDIT,HQ,0.56,LQ_CLOSE,0.6164
+35408574,quotient of binary Lisp in scheme,binary lisp,LQ_EDIT,LQ_CLOSE,0.6261,LQ_CLOSE,0.8459
+35409216,How to handle StackOverflowError,java exception-handling,LQ_CLOSE,LQ_CLOSE,0.7174,LQ_CLOSE,0.8662
+35416006,returning parameters to other functions,c++ function,LQ_EDIT,LQ_CLOSE,0.5946,LQ_CLOSE,0.8666
+35419041,How do you add custom HTTP headers to Chrome Custom Tabs?,java android chrome-custom-tabs,HQ,LQ_CLOSE,0.4782,HQ,0.9447
+35420449,Is JS best option for me if I want just webpage development?,javascript python,LQ_CLOSE,LQ_CLOSE,0.764,LQ_CLOSE,0.9131
+35420787,Elastic Beanstalk Environment stuck on grey health,amazon-web-services amazon-elastic-beanstalk,HQ,HQ,0.9812,HQ,0.9544
+35421000,Can't install/update heroku toolbelt - heroku-pipelines,node.js ubuntu heroku,HQ,HQ,0.9634,HQ,0.962
+35421088,Get error message from Laravel validation,php json laravel,HQ,HQ,0.8947,HQ,0.6773
+35422388,What is Bazel in TensorFlow? When do I need to build again?,tensorflow,HQ,HQ,0.9806,HQ,0.9629
+35424303,IntelliJ autocompletion replacing the subsequent word,java intellij-idea autocomplete jetbrains-ide,HQ,HQ,0.9536,HQ,0.9589
+35424367,How to navigate back to the last cursor position in Visual Studio Code?,visual-studio-code,HQ,HQ,0.8943,HQ,0.9556
+35425260,WebStorm becomes very slow for any typescript files,typescript webstorm tsd,HQ,HQ,0.9118,HQ,0.9488
+35425832,RxJava and parallel execution of observer code,java system.reactive rx-java,HQ,HQ,0.9543,HQ,0.9521
+35426651,Android Saving JSON response in Sharedprefrences,android json sharedpreferences,LQ_EDIT,LQ_EDIT,0.9569,LQ_CLOSE,0.5394
+35426907,Difference between Thisworkbook.name and Activeworkbook.name in VBA,vba excel,HQ,LQ_EDIT,0.6092,LQ_EDIT,0.507
+35426969,forEach javascript function not defined,javascript foreach,LQ_CLOSE,LQ_CLOSE,0.5702,LQ_CLOSE,0.4917
+35428640,How to use aws-cli with local dynamoDB ?,amazon-dynamodb,HQ,HQ,0.9369,HQ,0.9282
+35430336,Redirect users to iTunes app store or google play store?,android ios iphone facebook,HQ,LQ_CLOSE,0.9004,LQ_CLOSE,0.7605
+35431413,how use postgresql with javascript?,javascript jquery html sql postgresql,LQ_CLOSE,LQ_CLOSE,0.8564,LQ_CLOSE,0.8309
+35431453,Why wait() and notify() are not in special class?,java wait notify,HQ,HQ,0.8137,LQ_CLOSE,0.6467
+35432272,AWS Lambda: Unable to access SQS Queue from a Lambda function with VPC access,aws-lambda,HQ,HQ,0.9762,HQ,0.9478
+35432416,Segmentation fault Not happenign where it should,c arrays segmentation-fault,LQ_CLOSE,LQ_CLOSE,0.7785,LQ_EDIT,0.7054
+35435041,Run npm install only when needed and/or partially,visual-studio msbuild npm gulp,HQ,HQ,0.977,HQ,0.9602
+35436212,Python2.7. Override a method outside the class,python python-2.7,LQ_EDIT,LQ_CLOSE,0.6197,LQ_EDIT,0.6648
+35437681,kafka get partition count for a topic,java apache-kafka,HQ,HQ,0.9206,HQ,0.8779
+35438544,my stuck in #13 on codeabbey : list index out of range (it shouldn't be),python,LQ_EDIT,LQ_EDIT,0.9215,LQ_EDIT,0.8959
+35438851,Error creating target Swift AST context: (null) in REPL,xcode swift command-line-interface read-eval-print-loop,HQ,HQ,0.9708,HQ,0.9005
+35438924,How to install a MyGet package?,.net nuget myget,HQ,HQ,0.9588,HQ,0.9224
+35439488,import into Spark - how to use java import statement to import multiple classes?,java scala import apache-spark spark-dataframe,LQ_CLOSE,LQ_CLOSE,0.7481,LQ_EDIT,0.5137
+35440449,ignore whitespace and lines begining with # in php,php ignore,LQ_CLOSE,LQ_CLOSE,0.4552,LQ_CLOSE,0.88
+35441557,How to configure Swagger/Swashbuckle custom serializer IControllerConfiguration ASP.NET WebAPI,c# asp.net asp.net-web-api swagger swashbuckle,HQ,HQ,0.9787,HQ,0.9649
+35441820,"Moment.js - tomorrow, today and yesterday",javascript date momentjs,HQ,LQ_CLOSE,0.4812,HQ,0.8544
+35443794,Calculate mean of multiple rows using grouping variables,r plyr psych,LQ_CLOSE,LQ_CLOSE,0.9321,LQ_EDIT,0.852
+35445848,Can't build android app with crashlytics,android crashlytics twitter-fabric crashlytics-android,HQ,HQ,0.9741,HQ,0.9622
+35447443,"Windows EXE/DLL: what is a ""packed image""",c++ windows process,HQ,LQ_CLOSE,0.8847,HQ,0.8361
+35448118,{System.Byte[]} to System.Byte[] in C#,c# arrays object casting getvalue,LQ_EDIT,LQ_EDIT,0.7036,LQ_CLOSE,0.7615
+35450101,"hello,I want to take user birthday from facebook but i am unable to do that.. I am getting name,email,id bu not bday. what should i do?",android facebook,LQ_EDIT,LQ_EDIT,0.8249,LQ_EDIT,0.9387
+35450405,How to represent sum/union types in in json schema,json jsonschema,HQ,HQ,0.9719,HQ,0.9193
+35451343,Perl subroutine to return all files recursively in a directory,perl,LQ_CLOSE,LQ_EDIT,0.6223,LQ_CLOSE,0.6901
+35451407,Save a string on a server using javascript,javascript,LQ_EDIT,LQ_CLOSE,0.926,LQ_CLOSE,0.9012
+35451530,A dynamic html form placeholder,php html mysql placeholder,LQ_CLOSE,LQ_CLOSE,0.9306,LQ_CLOSE,0.7304
+35453198,How to convert current date and time in 2016-02-14T15:50:39Z format?,java,LQ_CLOSE,LQ_CLOSE,0.7635,LQ_CLOSE,0.9268
+35453730,Using a hashmap to store database table & column names,java arraylist hashmap resultset,LQ_EDIT,LQ_CLOSE,0.7671,LQ_CLOSE,0.8697
+35453744,How We Bold the Part of String in Oracle Sql,sql oracle oraclereports,LQ_EDIT,LQ_EDIT,0.9406,LQ_EDIT,0.8915
+35453953,How to change Options menu dots color?,android colors menu options,HQ,HQ,0.7166,LQ_CLOSE,0.5719
+35454421,Android: Espresso doesn't wait until fragment or activity is shown so every test failed,android testing automated-tests android-espresso android-uiautomator,HQ,HQ,0.961,HQ,0.9292
+35454633,Redux connect() with multiples actions / states,reactjs connect redux redux-framework,HQ,HQ,0.9687,HQ,0.9664
+35455480,Shortcut to map array to exactly same array in Ruby,ruby,LQ_EDIT,LQ_EDIT,0.4844,LQ_CLOSE,0.3906
+35455720,Proper explanation for NodeJS/Typescript Export / Import?,node.js import typescript tslint,HQ,HQ,0.9747,HQ,0.9571
+35456295,How can I delete part of a sentence R,regex r,LQ_EDIT,LQ_EDIT,0.5157,LQ_CLOSE,0.7864
+35456397,How do I remove an object from an array without leaving a hole in the array in Java?,java arrays,LQ_EDIT,LQ_CLOSE,0.6802,LQ_CLOSE,0.5911
+35457979,What is echo $? in linux terminal?,linux,HQ,LQ_CLOSE,0.886,LQ_CLOSE,0.7213
+35458788,Ruby - Extract data from string with regex,ruby regex,LQ_CLOSE,LQ_EDIT,0.5913,LQ_EDIT,0.8682
+35460127,Form submission,javascript php jquery forms,LQ_EDIT,LQ_CLOSE,0.5329,LQ_EDIT,0.6116
+35461310,How to avoid kotlin files with Findbugs,findbugs kotlin,HQ,HQ,0.9638,HQ,0.9618
+35462127,What control should i use to add text to it ?,c# .net winforms,LQ_CLOSE,LQ_EDIT,0.4966,LQ_EDIT,0.7401
+35463547,What is the quickest way to convert a React app to React Native?,reactjs react-native,HQ,HQ,0.8934,HQ,0.9325
+35464428,java.lang.ClassNotFoundException: org.hibernate.engine.transaction.spi.TransactionContext,java jpa-2.0 hibernate-4.x hibernate-5.x,HQ,LQ_EDIT,0.83,HQ,0.9137
+35464494,django-admin command error while project creation,django,HQ,HQ,0.9446,LQ_CLOSE,0.5987
+35465273,Jackson - De-Serialize json with dynamic key,java json jackson,HQ,LQ_EDIT,0.4629,HQ,0.8707
+35465502,Should Android libraries define targetSdkVersion?,android android-library,HQ,HQ,0.6233,HQ,0.9453
+35469814,Backends which allow api calls from iOS Android and Javascript,javascript android ios mbaas,LQ_CLOSE,LQ_EDIT,0.4628,LQ_CLOSE,0.6077
+35470875,Passing python dict to template,python flask jinja2,HQ,HQ,0.9714,HQ,0.5845
+35477597,"how to check tag and lineno in which contains special characters like @,<,>,&,*,$,# in text of xml file using c#",c# xml,LQ_EDIT,LQ_EDIT,0.7211,LQ_EDIT,0.9535
+35479682,Showing the step by step sorting method in C++,c++,LQ_EDIT,LQ_CLOSE,0.8523,LQ_CLOSE,0.7544
+35484115,What does this mean in python?,python,LQ_CLOSE,LQ_CLOSE,0.9027,LQ_CLOSE,0.8844
+35486173,Insert HTML data to SQL Server.,html asp.net sql-server tags,LQ_EDIT,LQ_EDIT,0.6923,LQ_EDIT,0.8176
+35489394,Software development plans,testing black-box-testing white-box-testing,LQ_EDIT,LQ_CLOSE,0.8082,LQ_CLOSE,0.8306
+35495071,What is the purpose of the this keyword in java?,java object keyword,LQ_CLOSE,LQ_CLOSE,0.6121,LQ_CLOSE,0.7256
+35496924,How may I arrange classes into packages,android application-design,LQ_EDIT,LQ_CLOSE,0.7737,LQ_EDIT,0.6555
+35496934,Get sender's address in Android,android,LQ_CLOSE,LQ_CLOSE,0.6898,LQ_CLOSE,0.8165
+35499232,how to get id to javascript function on click on link_to,javascript ruby-on-rails ruby-on-rails-3,LQ_EDIT,LQ_EDIT,0.9898,LQ_EDIT,0.8179
+35500289,How to create a .csv file on php?,php html csv,LQ_CLOSE,LQ_CLOSE,0.974,LQ_CLOSE,0.9085
+35502840,"RPN calculator (swift xcode) - sine, cosine, tangent, reciprocal (1/x), log (base) functions",swift math rpn,LQ_EDIT,LQ_EDIT,0.8902,LQ_EDIT,0.6601
+35503512,TSQL - Generating Quater output,tsql,LQ_EDIT,LQ_EDIT,0.9879,LQ_EDIT,0.9758
+35504603,first ocurrence in regex,ruby regex,LQ_EDIT,LQ_EDIT,0.9067,LQ_EDIT,0.9362
+35506158,One-to-One relationships in Entity Framework 7 Code First,entity-framework ef-code-first entity-framework-core ef-fluent-api,HQ,LQ_EDIT,0.5788,HQ,0.9117
+35506275,Reading and Writing from files in python,python file,LQ_CLOSE,LQ_CLOSE,0.7182,LQ_CLOSE,0.9148
+35506461,Is JWT Token Revocation worth it?,security authentication jwt,HQ,HQ,0.975,HQ,0.9527
+35507136,"I think im doing void wrong, can someone review this?",c++ void,LQ_EDIT,LQ_EDIT,0.6319,LQ_CLOSE,0.6074
+35507272,java : multiplying 2 doubles,java math numbers,LQ_CLOSE,LQ_CLOSE,0.7855,LQ_CLOSE,0.6485
+35509141,Activator.CreateInstance to be stored in a Dictionary,.net,LQ_CLOSE,LQ_CLOSE,0.6953,HQ,0.87
+35509406,iam setting permisions in mainfiest still it have to enabled manually in marshmellow,android android-studio permissions android-permissions,LQ_EDIT,LQ_EDIT,0.73,LQ_EDIT,0.9683
+35511607,print each letter after '.' for example if I enter a..bcde..fg..h the program will print bfg,c arrays pointers,LQ_EDIT,LQ_EDIT,0.924,LQ_EDIT,0.6826
+35511791,Adding drawable resource using Cordova,android cordova ionic-framework phonegap-plugins,HQ,HQ,0.9624,HQ,0.9499
+35512306,R: Maps with Time Slider?,r time mapping leaflet motion,HQ,LQ_CLOSE,0.7628,LQ_CLOSE,0.6696
+35513934,Mobile First - Not getting GCM Notification but get .onMessage Alert,android mobile google-cloud-messaging ibm-mobilefirst,LQ_EDIT,LQ_EDIT,0.916,LQ_EDIT,0.9674
+35514397,Reverse string without StringBuilder in java,java arrays string,LQ_CLOSE,LQ_CLOSE,0.8258,LQ_CLOSE,0.6917
+35515128,Android Studio - Bloc in XML,android xml android-layout android-studio autolayout,LQ_EDIT,LQ_EDIT,0.9789,LQ_EDIT,0.9729
+35516611,How to rewrite the following code to make it more testable,c++ testing refactoring,LQ_EDIT,LQ_EDIT,0.5291,LQ_CLOSE,0.752
+35517986,How do i stop the infinity loop for the if and elif part?,python loops if-statement,LQ_EDIT,LQ_EDIT,0.5003,LQ_CLOSE,0.6737
+35518997,Action on clicking a button 10 times in a webpage,javascript html css,LQ_CLOSE,LQ_CLOSE,0.7649,LQ_CLOSE,0.8313
+35519389,Vagrant cannot find box,ubuntu vagrant windows-10,HQ,LQ_CLOSE,0.701,HQ,0.8426
+35520767,IntelliJ Idea groovy.lang.GroovyRuntimeException: Conflicting module versions,intellij-idea groovy spring-boot,HQ,HQ,0.9598,HQ,0.9605
+35522166,Remove curly braces and content between,php regex,LQ_CLOSE,LQ_CLOSE,0.8759,LQ_CLOSE,0.8796
+35523182,Python: Write to new file line,windows python,LQ_CLOSE,LQ_CLOSE,0.7928,LQ_CLOSE,0.7834
+35523421,AWS Elastic Load Balancing: Seeing extremely long initial connection time,google-chrome amazon-web-services amazon-elb,HQ,HQ,0.9802,HQ,0.9565
+35523682,Python - Get specifiek lines from file,python,LQ_EDIT,LQ_EDIT,0.7122,LQ_CLOSE,0.62
+35528090,"Write a BASH shell script (program) named ""zodiac""",bash shell unix,LQ_CLOSE,LQ_EDIT,0.7318,LQ_CLOSE,0.7552
+35528702,"Why does this code crash at ""temp[2]='X'?",c,LQ_CLOSE,LQ_CLOSE,0.6794,LQ_CLOSE,0.9027
+35529186,how can I use a switch statement with only one print line for java?,java switch-statement,LQ_CLOSE,LQ_CLOSE,0.6968,LQ_CLOSE,0.7783
+35529308,Problems reloading fields in a form,php jquery html,LQ_CLOSE,LQ_CLOSE,0.7906,LQ_CLOSE,0.8057
+35530545,overlaping divs within flex child,css flexbox,LQ_EDIT,HQ,0.6315,HQ,0.6754
+35530558,How to fix unsafe implementation of X509TrustManager in Android app,android-security trustmanager,HQ,HQ,0.7804,HQ,0.9531
+35530640,"Pandas Use Value if Not Null, Else Use Value From Next Column",python-3.x pandas,HQ,HQ,0.7326,HQ,0.9257
+35530911,C# How do I write a variable to a file?,c# .net serialization,LQ_CLOSE,LQ_CLOSE,0.9147,LQ_CLOSE,0.9174
+35534120,JavaScript Key Press,javascript jquery,LQ_CLOSE,LQ_CLOSE,0.9305,LQ_CLOSE,0.8513
+35534445,Can you do html form pagination based on screen size? if so how?,javascript jquery html ajax twitter-bootstrap,LQ_CLOSE,LQ_CLOSE,0.6974,LQ_EDIT,0.6412
+35535641,Error display when installation of bitnami-gitlab,gitlab bitnami,LQ_EDIT,LQ_EDIT,0.8954,LQ_EDIT,0.4526
+35536088,"what exactly is ""call""/""apply"" doing here?",javascript jquery,LQ_CLOSE,LQ_CLOSE,0.901,LQ_CLOSE,0.844
+35537619,Why are ES6 classes not hoisted?,javascript ecmascript-6,HQ,LQ_EDIT,0.7888,HQ,0.8632
+35541831,Highlight div corners for cropping tool,javascript jquery html css,LQ_CLOSE,LQ_CLOSE,0.9497,LQ_CLOSE,0.7834
+35545598,Custom events in React Native Android native UI component,javascript java android react-native,HQ,HQ,0.9812,HQ,0.9644
+35546207,javasript - Search imagetoken tag from variable,javascript jquery,LQ_EDIT,LQ_EDIT,0.7326,LQ_CLOSE,0.6658
+35546236,does an ip address have multiple ports?,networking,LQ_CLOSE,LQ_CLOSE,0.9214,LQ_CLOSE,0.8897
+35546421,How to get a variable type in Typescript?,typescript,HQ,HQ,0.9093,HQ,0.9484
+35546513,Django application 504 error after saving model,python django amazon-web-services amazon-elastic-beanstalk,HQ,HQ,0.9482,HQ,0.885
+35547868,Laravel 5.1 How do you create a MySQL stored procedure with migration,php mysql stored-procedures laravel-5.1 laravel-migrations,HQ,LQ_EDIT,0.825,HQ,0.9498
+35550000,How to extract date in R from the name of the CSV file,r date extract filenames,LQ_EDIT,LQ_CLOSE,0.7874,LQ_CLOSE,0.7259
+35551916,Can someone help me with this code please,android video android-videoview playback,LQ_EDIT,LQ_EDIT,0.9402,LQ_EDIT,0.9198
+35554599,Javascript roundup decimal values,javascript jquery,LQ_EDIT,LQ_EDIT,0.5197,LQ_EDIT,0.5762
+35555427,How to extract url from GET http request,python http,LQ_CLOSE,HQ,0.8301,LQ_CLOSE,0.6208
+35558899,Moq Async Callback Fails with multiple parameters,c# asynchronous tdd nunit moq,HQ,LQ_EDIT,0.3699,HQ,0.6113
+35559763,OWIN app.use vs app.run vs app.map,c# asp.net owin katana,HQ,HQ,0.9627,HQ,0.8999
+35559769,LARAVEL: Get an array of scheduled tasks for output in admin dashboard,php laravel laravel-5,HQ,HQ,0.9758,HQ,0.9599
+35562682,Rebuild Android Studio project from phone app?,android,LQ_CLOSE,LQ_CLOSE,0.7126,LQ_CLOSE,0.7598
+35562745,Ionic application open link in system browser,angularjs ionic-framework,HQ,HQ,0.6315,LQ_EDIT,0.4769
+35566472,Object.keys equivalent lodash method,javascript lodash,HQ,HQ,0.8075,LQ_EDIT,0.4437
+35568006,string pattern matching using perl regex,regex perl,LQ_CLOSE,LQ_CLOSE,0.8687,LQ_CLOSE,0.9088
+35569100,[VBA]Some issues about manually filter range,vba excel,LQ_EDIT,LQ_EDIT,0.8757,LQ_EDIT,0.9547
+35577092,find max value in column and print its row pandas,python pandas max dataframe,LQ_EDIT,HQ,0.8599,HQ,0.8632
+35578405,Python: How to read line by line in array?,python arrays numpy,LQ_EDIT,LQ_CLOSE,0.5811,LQ_CLOSE,0.505
+35578599,Div Background dissappear,html css,LQ_EDIT,LQ_EDIT,0.6902,LQ_EDIT,0.8439
+35581050,Stopping program from crashing when entering not-numbers in a menu with numbered options,haskell,LQ_EDIT,LQ_EDIT,0.6506,LQ_CLOSE,0.8308
+35583004,What is the best practice to persist data in Angular JS?,javascript angularjs,LQ_EDIT,LQ_CLOSE,0.6063,LQ_CLOSE,0.7707
+35587459,Pandas dataframe: Group by two columns and then average over another column,python pandas group-by average,HQ,HQ,0.9678,HQ,0.9627
+35588474,What does allocs/op and B/op mean in go benchmark?,go benchmarking,HQ,HQ,0.7879,HQ,0.9039
+35592095,Hey guys ! Can ya help me in my code? Expected outcome...To write a function that converts all the vowels within a string to white-spaces.,python,LQ_EDIT,LQ_EDIT,0.8948,LQ_EDIT,0.9529
+35593460,"here i am getting ""NaN"" to the text box after calculation please help me",javascript,LQ_EDIT,LQ_EDIT,0.9606,LQ_EDIT,0.9089
+35593521,PHP 7 simpleXML,php simplexml php-7,HQ,HQ,0.6706,HQ,0.9535
+35594211,sql server table view issue,.net sql-server,LQ_EDIT,LQ_EDIT,0.9843,LQ_EDIT,0.978
+35594783,How do I display an animated gif in React Native?,react-native,HQ,HQ,0.9442,HQ,0.9658
+35596611,Complex for loop,javascript arrays loops for-loop initialization,LQ_EDIT,LQ_EDIT,0.9755,LQ_EDIT,0.9748
+35598876,Why is TSD deprecated?,typescript definitelytyped tsd,HQ,HQ,0.9652,HQ,0.8703
+35599580,redesign XamTreeGrid ColumnHeader,wpf infragistics,LQ_EDIT,LQ_EDIT,0.9821,LQ_EDIT,0.9724
+35600107,How can we make a exe for swing application using ant script,java swing,LQ_CLOSE,LQ_EDIT,0.8757,LQ_CLOSE,0.8509
+35607387,How can I hide command prompt when running a batch file?,batch-file cmd,LQ_CLOSE,LQ_CLOSE,0.9126,LQ_CLOSE,0.8072
+35608039,PHP: multidimensional array print,php arrays multidimensional-array,LQ_EDIT,LQ_CLOSE,0.5593,LQ_CLOSE,0.5961
+35609728,Is it possible to detect when a browser is using a fallback font instead of the primary one specified in the CSS?,javascript css fonts webfonts,HQ,LQ_CLOSE,0.4669,LQ_CLOSE,0.8934
+35611765,"react-native run-ios command fails (PCH issues), but build succeeds in xcode",ios react-native,HQ,HQ,0.9573,HQ,0.9559
+35613341,Removing zeros from number,sql oracle,HQ,LQ_EDIT,0.4759,LQ_CLOSE,0.6854
+35616434,How can I get the base of a URL in Python?,python python-3.x,HQ,LQ_CLOSE,0.8545,LQ_CLOSE,0.7644
+35616898,Regex match all characters up to number if there is one,regex,LQ_CLOSE,LQ_EDIT,0.7926,LQ_CLOSE,0.7157
+35619521,How to COPY/ADD file into current WORKDIR in Dockerfile,docker dockerfile,HQ,HQ,0.9451,HQ,0.9687
+35620108,how to Print Hello Message in wordpress using shortcode?,wordpress,LQ_EDIT,LQ_EDIT,0.7925,LQ_EDIT,0.7431
+35620877,Using android support library 23.2 in build.gradle crashes app (XmlPullParserException: XmlPullParserException: invalid drawable tag vector),android svg custom-controls android-support-library,HQ,HQ,0.9701,HQ,0.9667
+35621582,Sum if in access,ms-access ms-access-2007,LQ_EDIT,LQ_EDIT,0.5237,LQ_EDIT,0.8441
+35624726,Seaeching for multiple values at the same time,vba excel,LQ_EDIT,LQ_EDIT,0.9764,LQ_EDIT,0.9661
+35625488,"""InvalidRequirement: Invalid requirement, parse error"" error after updating a python package",python pip setuptools,HQ,HQ,0.891,HQ,0.9632
+35627350,Need to understand when parameters passed as (className& arg) in c++,c++ class,LQ_CLOSE,LQ_CLOSE,0.7145,LQ_CLOSE,0.6972
+35630168,Tribonacci function in Clojure,clojure,LQ_CLOSE,HQ,0.9281,HQ,0.88
+35630276,conda how do I activate environments,python macos anaconda,HQ,HQ,0.9834,HQ,0.9509
+35630402,"Append data within a class using Javascript, not jQuery",javascript html,LQ_EDIT,LQ_EDIT,0.66,LQ_CLOSE,0.8315
+35631325,can i devloper windows 10 modern apps with visual studio 2012?,c# visual-studio-2012 visual-studio-2015 win-universal-app,LQ_EDIT,LQ_EDIT,0.5428,LQ_EDIT,0.6221
+35633107,Ruby 1.8.7 calculator- NoMethodError with .to_sym,ruby,LQ_CLOSE,LQ_EDIT,0.5557,LQ_CLOSE,0.5088
+35635369,mysql-server installing linux raspberry fail (no space left),php python mysql r linux,LQ_CLOSE,LQ_CLOSE,0.6897,LQ_CLOSE,0.689
+35636091,JavaScript Parsing Date in Format of Dec/31st/2019,javascript,LQ_CLOSE,LQ_CLOSE,0.7196,LQ_CLOSE,0.8578
+35640927,How to access object property with a string?,javascript object,LQ_CLOSE,LQ_CLOSE,0.6343,LQ_CLOSE,0.7309
+35642413,Why does C hold a large string in a tiny char array?,c,LQ_CLOSE,LQ_CLOSE,0.8508,LQ_CLOSE,0.9128
+35643774,How to Concatenate a PHP variable and a string,php wordpress,LQ_CLOSE,LQ_CLOSE,0.8445,LQ_CLOSE,0.8793
+35648490,Why is this Metgod not working here I want it to display the heading message this way but why is it not displaying it?,c#,LQ_EDIT,LQ_EDIT,0.7166,LQ_EDIT,0.9043
+35648826,Program does not print required characters.,c,LQ_EDIT,LQ_CLOSE,0.7641,LQ_EDIT,0.8118
+35650263,R: abc<-c(1:15) vs abcd<-1:15,r list vector combiners,LQ_CLOSE,LQ_CLOSE,0.6051,LQ_CLOSE,0.4361
+35659363,Database in server for Android application,android database,LQ_CLOSE,LQ_CLOSE,0.7378,LQ_CLOSE,0.9281
+35659865,network layers TCP IP protcol,networking tcp udp,LQ_EDIT,LQ_CLOSE,0.6192,LQ_EDIT,0.908
+35666560,HTML and Python : How to make variables in a html code written in a python script,python html python-2.7 beautifulsoup,LQ_CLOSE,LQ_EDIT,0.5135,LQ_CLOSE,0.5292
+35666667,What does %*c do when getting input from stdin?,c pointers input stdin format-specifiers,LQ_CLOSE,LQ_CLOSE,0.7909,LQ_CLOSE,0.5076
+35666970,Using 5 Design Patterns in JavaFX at once in one program/game?,java javafx,LQ_CLOSE,LQ_CLOSE,0.6202,LQ_CLOSE,0.8609
+35667260,How an app can upload data to a online database,java php android mysql amazon-web-services,LQ_CLOSE,LQ_CLOSE,0.8308,LQ_CLOSE,0.8192
+35668857,Use Javascript to remove a div from DOM without jQuery,javascript html dom,LQ_CLOSE,LQ_CLOSE,0.7787,LQ_CLOSE,0.8533
+35670474,How to read multiple csv files with different formats in java,java spring-boot,LQ_CLOSE,LQ_CLOSE,0.5845,LQ_CLOSE,0.6678
+35674486,"Java program keep running, no compiler's error",java jdk1.6,LQ_CLOSE,LQ_EDIT,0.5133,LQ_CLOSE,0.7058
+35674616,Toast message using Swift,ios swift toast,LQ_CLOSE,LQ_CLOSE,0.8961,LQ_CLOSE,0.4945
+35682571,support vector machines and Lagrange multiplier,machine-learning svm libsvm,LQ_CLOSE,LQ_CLOSE,0.6303,LQ_CLOSE,0.7057
+35682728,SOAP in .NET Core?,c# .net web-services soap .net-core,HQ,HQ,0.7742,HQ,0.9099
+35683379,Programmatically set TextInputLayout Hint Text Color and Floating Label Color,android android-textinputlayout,HQ,HQ,0.9694,HQ,0.9437
+35684139,please help to slove this error,javascript angularjs html,LQ_EDIT,LQ_EDIT,0.966,LQ_EDIT,0.9424
+35686202,Alternative to TransactionScope of System.Transaction assembly in .net core framework,transactions asp.net-core asp.net-core-mvc,HQ,HQ,0.9438,HQ,0.961
+35687470,C# mongodb driver 2.0 - How to upsert in a bulk operation?,c# mongodb batch-processing mongodb-.net-driver bulk,HQ,HQ,0.8289,HQ,0.9437
+35688548,using FontIcon Glyph from code (C#),c# icons win-universal-app,HQ,LQ_EDIT,0.4753,HQ,0.4047
+35689336,pdo mysql BETWEEN clause breaking,mysql pdo prepared-statement between,LQ_EDIT,LQ_CLOSE,0.4531,LQ_CLOSE,0.6307
+35691698,Setting tokens in Spotify iOS app disables login callback,ios swift spotify,HQ,HQ,0.9469,HQ,0.7679
+35692522,How to implement RingtonePreference in PreferenceFragmentCompat?,android android-fragments android-preferences,HQ,HQ,0.8393,HQ,0.893
+35692719,How to get the length of a cursor from mongodb using python?,python mongodb python-2.7 pymongo,HQ,LQ_CLOSE,0.5206,LQ_CLOSE,0.5585
+35692932,How to remove first and last character from each record in a delimited file in Windows with PowerShell?,regex string windows batch-file,LQ_EDIT,LQ_EDIT,0.5356,LQ_CLOSE,0.5054
+35693239,asp.net mvc core - equivalent of User.IsSignedIn(),asp.net-core,HQ,HQ,0.9727,HQ,0.955
+35694525,How can I work with command line on synology?,synology,HQ,LQ_CLOSE,0.4464,LQ_CLOSE,0.4481
+35695535,Javascript: Adding a search ability in an internal site,javascript html search search-engine,LQ_CLOSE,LQ_CLOSE,0.8658,LQ_CLOSE,0.8499
+35696067,How to set HttpOnly and Secure flags on GA cookies which managed by Google Tag Manager?,cookies httponly,HQ,HQ,0.9286,HQ,0.9525
+35697353,How to run only one test in tox?,python tox,HQ,HQ,0.8124,HQ,0.5194
+35698666,"how to implement data tables in cucumber ruby ,i need an example to use both data tables and examples together from a feature file",ruby cucumber gherkin,LQ_CLOSE,LQ_EDIT,0.7439,LQ_EDIT,0.5997
+35700168,pressing div and making another one disappear,jquery,LQ_EDIT,LQ_EDIT,0.9466,LQ_EDIT,0.7467
+35700191,Failed to render instance of ClassName: The agent threw an exception loading nib in bundle,interface-builder ibdesignable,HQ,HQ,0.9531,HQ,0.9453
+35700344,Rest API and DDD,api rest domain-driven-design,HQ,HQ,0.8262,LQ_EDIT,0.5396
+35701263,"Using Jquery, why is this function being called when I only click one of the two keys?",jquery keydown,HQ,LQ_CLOSE,0.5994,LQ_CLOSE,0.6479
+35701501,"Throwing OutOfMemoryError ""pthread_create (1040KB stack) failed: Try again"" when doing asynchronous posts using Volley",android mobile android-volley,HQ,HQ,0.8998,HQ,0.9016
+35701538,How to always append attributes to Laravel Eloquent model?,php api laravel laravel-5 restful-architecture,HQ,LQ_EDIT,0.6722,HQ,0.436
+35702063,C# access main thread instance without holding a reference,c# multithreading reference instance,LQ_CLOSE,LQ_CLOSE,0.8538,LQ_CLOSE,0.8913
+35703201,speed benchmark for testing tensorflow install,tensorflow,HQ,HQ,0.9701,HQ,0.9632
+35703312,Debugging nosetest test in Pycharm doesn't show output,debugging pycharm nose,HQ,HQ,0.9694,HQ,0.9646
+35706164,Typescript import/as vs import/require?,javascript node.js express typescript,HQ,HQ,0.9577,HQ,0.9673
+35706356,AttributeError: 'function' object has no attribute 'confirmed' with sqlalchemy,python flask sqlalchemy flask-sqlalchemy,LQ_CLOSE,HQ,0.9191,HQ,0.9567
+35707687,How to group and concatenate results from multiple records?,sql database oracle,LQ_CLOSE,LQ_EDIT,0.7267,LQ_EDIT,0.5221
+35708263,Test Artifact selector missing/gone from Build Variants in Android Studio 2 Beta 5,android-studio android-gradle-plugin android-studio-2.0-beta5,HQ,HQ,0.9608,HQ,0.9627
+35709699,C: Understanding multidimensional arrays,c arrays multidimensional-array types,LQ_CLOSE,LQ_CLOSE,0.7521,LQ_CLOSE,0.709
+35710179,can a Javascrpt varile function gets its own declared anem within the function?,javascript,LQ_EDIT,LQ_EDIT,0.6936,LQ_EDIT,0.6861
+35710995,Query Kafka topic for specific record,apache-kafka,HQ,HQ,0.9467,HQ,0.9626
+35711216,UIWebView slow loading using NSUrlProtocol Xamarin.Forms,ios xamarin uiwebview xamarin.forms nsurlprotocol,HQ,HQ,0.9227,HQ,0.9505
+35711789,case statement giving an error,sql database sql-server-2008,LQ_EDIT,LQ_EDIT,0.9677,LQ_EDIT,0.9533
+35714683,Kotlin: Tail recursion for mutually recursive functions,recursion kotlin tail-recursion,HQ,HQ,0.9678,HQ,0.9637
+35715400,Laravel 5.2 could not open laravel.log,php laravel laravel-5 chmod,HQ,HQ,0.9454,HQ,0.8969
+35716275,How to tell if a promise is resolved?,javascript promise,HQ,HQ,0.953,HQ,0.9578
+35716556,Java 8 uses lamdba and Stram information extraction,java java-8 java-stream,LQ_EDIT,LQ_EDIT,0.9008,LQ_EDIT,0.8507
+35717465,Count of Occurrences Horizontally,r,LQ_EDIT,LQ_CLOSE,0.7336,LQ_EDIT,0.6552
+35717706,Python: How to turn a dictionary of Dataframes into one big dataframe with column names being the key of the previous dict?,python python-2.7 dictionary pandas dataframe,HQ,LQ_EDIT,0.6586,LQ_EDIT,0.6518
+35718811,Count number of click on ngClick and apply proper function,angularjs angularjs-ng-click,LQ_EDIT,LQ_CLOSE,0.495,LQ_EDIT,0.5063
+35721160,Phone number to allow only numbers and +,regex,LQ_EDIT,LQ_EDIT,0.6362,LQ_CLOSE,0.6555
+35721628,Extract a part of a data frame by selecting specific observations of a column in R,r dataframe,LQ_CLOSE,LQ_CLOSE,0.8591,LQ_CLOSE,0.7697
+35721694,Android Support Library 23.2.0 causing Toolbar arrow to be black,android android-support-library android-toolbar,HQ,HQ,0.9786,HQ,0.9571
+35721897,Conda remove all environments (except root),python anaconda conda,HQ,HQ,0.9645,HQ,0.9601
+35723823,Android Data Binding: visibility on include tag,android android-databinding,HQ,HQ,0.9146,HQ,0.9703
+35724922,Python repeated list index out of range,python python-3.x,LQ_CLOSE,LQ_EDIT,0.6281,LQ_EDIT,0.6409
+35726374,How to prevent Poweshell not showing script processing data,powershell backend,LQ_EDIT,LQ_EDIT,0.6592,LQ_EDIT,0.7243
+35726616,paste grid -- expand.grid for string concatenation,r combinations string-concatenation,HQ,HQ,0.8261,HQ,0.9698
+35726738,How to do a one-liner while loop in Ruby using curly braces,ruby,HQ,HQ,0.5668,LQ_EDIT,0.5592
+35726813,my website in iexpoler and edge not correct,css internet-explorer joomla microsoft-edge,LQ_EDIT,LQ_EDIT,0.8992,LQ_EDIT,0.7022
+35727093,Rails app have not exist,ruby-on-rails ruby cpanel host,LQ_CLOSE,LQ_CLOSE,0.5539,LQ_CLOSE,0.5122
+35728632,React i18next and correct way of changing language,javascript reactjs translation i18next,HQ,HQ,0.9543,HQ,0.9562
+35729108,How to pipe to a file (NodeJS),javascript node.js image file,HQ,LQ_CLOSE,0.713,HQ,0.9486
+35729197,magento us postcode validation in magento,javascript jquery regex magento,LQ_EDIT,LQ_CLOSE,0.7913,LQ_EDIT,0.8046
+35729755,what would be time complexity of this recursive function,c algorithm time-complexity,LQ_CLOSE,LQ_CLOSE,0.8193,LQ_CLOSE,0.4995
+35731477,Wrong date with angular material's date picker,javascript angularjs datepicker angular-material,HQ,LQ_CLOSE,0.6078,HQ,0.4346
+35732766,"Is it "" RTSi6+yxLwIW7KsnoehVDA== "" md5? or How to get original string?",php database,LQ_CLOSE,LQ_CLOSE,0.6059,LQ_CLOSE,0.7152
+35734474,Connect to docker container as user other than root,docker containers root,HQ,HQ,0.8324,HQ,0.9533
+35738199,Matplotlib.pyplot.hist() very slow,python matplotlib histogram,HQ,LQ_CLOSE,0.6729,HQ,0.7506

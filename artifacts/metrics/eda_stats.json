@@ -1,0 +1,151 @@
+{
+  "dataset_name": "60k Stack Overflow Questions with Quality Rating",
+  "kaggle_slug": "imoore/60k-stack-overflow-questions-with-quality-rate",
+  "kaggle_url": "https://www.kaggle.com/datasets/imoore/60k-stack-overflow-questions-with-quality-rate",
+  "total_rows": 60000,
+  "splits": {
+    "train": 40500,
+    "validation": 4500,
+    "test": 15000
+  },
+  "class_counts_total": {
+    "LQ_CLOSE": 20000,
+    "LQ_EDIT": 20000,
+    "HQ": 20000
+  },
+  "class_counts_train": {
+    "LQ_CLOSE": 13500,
+    "LQ_EDIT": 13500,
+    "HQ": 13500
+  },
+  "class_counts_val": {
+    "LQ_CLOSE": 1500,
+    "LQ_EDIT": 1500,
+    "HQ": 1500
+  },
+  "class_counts_test": {
+    "LQ_CLOSE": 5000,
+    "LQ_EDIT": 5000,
+    "HQ": 5000
+  },
+  "html_leakage_audit_pct": {
+    "before_cleaning": {
+      "LQ_CLOSE": 100.0,
+      "LQ_EDIT": 8.05,
+      "HQ": 100.0
+    },
+    "after_cleaning": {
+      "LQ_CLOSE": 4.75,
+      "LQ_EDIT": 0.18,
+      "HQ": 4.32
+    }
+  },
+  "word_count_stats": {
+    "LQ_CLOSE": {
+      "mean": 110.18,
+      "median": 81.0,
+      "p90": 194.0,
+      "max": 3645
+    },
+    "LQ_EDIT": {
+      "mean": 126.51,
+      "median": 91.0,
+      "p90": 231.1,
+      "max": 5430
+    },
+    "HQ": {
+      "mean": 139.53,
+      "median": 111.0,
+      "p90": 250.0,
+      "max": 3035
+    }
+  },
+  "overall_word_count_percentiles": {
+    "p50": 94.0,
+    "p75": 146.0,
+    "p90": 228.0,
+    "p95": 308.0
+  },
+  "top_20_tags": [
+    {
+      "tag": "javascript",
+      "count": 7106
+    },
+    {
+      "tag": "python",
+      "count": 6800
+    },
+    {
+      "tag": "java",
+      "count": 6242
+    },
+    {
+      "tag": "android",
+      "count": 4838
+    },
+    {
+      "tag": "php",
+      "count": 4161
+    },
+    {
+      "tag": "c#",
+      "count": 4154
+    },
+    {
+      "tag": "html",
+      "count": 3376
+    },
+    {
+      "tag": "c++",
+      "count": 3003
+    },
+    {
+      "tag": "css",
+      "count": 2104
+    },
+    {
+      "tag": "c",
+      "count": 1845
+    },
+    {
+      "tag": "arrays",
+      "count": 1835
+    },
+    {
+      "tag": "jquery",
+      "count": 1831
+    },
+    {
+      "tag": "ios",
+      "count": 1809
+    },
+    {
+      "tag": "sql",
+      "count": 1670
+    },
+    {
+      "tag": "mysql",
+      "count": 1582
+    },
+    {
+      "tag": "swift",
+      "count": 1562
+    },
+    {
+      "tag": "angular",
+      "count": 1510
+    },
+    {
+      "tag": "python-3.x",
+      "count": 1339
+    },
+    {
+      "tag": "reactjs",
+      "count": 1169
+    },
+    {
+      "tag": "r",
+      "count": 1145
+    }
+  ]
+}
