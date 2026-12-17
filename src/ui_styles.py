@@ -144,12 +144,14 @@ code, pre {
 }
 
 header[data-testid="stHeader"] {
-    background: rgba(54, 90, 105, 0.72);
-    backdrop-filter: blur(8px);
+    background: #365A69 !important;
+    backdrop-filter: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
 }
 
-.block-container {
-    padding-top: 1.05rem;
+.block-container,
+div[data-testid="stMainBlockContainer"] {
+    padding-top: 4.5rem !important;
     padding-bottom: 3rem;
     max-width: 1220px;
 }
