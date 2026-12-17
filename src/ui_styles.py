@@ -1,4 +1,4 @@
-"""Slate-blue atmospheric editorial design system matching the framed crosshair reference (zero neon)."""
+"""Monochrome Black & White Editorial Design System with Color-on-Click Interactive States (Zero Neon)."""
 
 from __future__ import annotations
 
@@ -67,45 +67,47 @@ PRESET_QUESTIONS = {
     },
 }
 
-# Restrained coastal slate + warm ochre + botanical sage semantic palette (ZERO neon)
+# Color-on-Result semantic badges (subtle, refined ink tones — zero neon)
 QUALITY_META = {
     "HQ": {
         "badge": "HQ · Berkualitas Tinggi",
         "short_id": "Berkualitas Tinggi",
-        "color": "#1E513B",
-        "bg": "#EFF6F2",
-        "border": "#C9DFD2",
-        "bar": "#346F52",
+        "color": "#1B5E3A",
+        "bg": "#F2F8F4",
+        "border": "#C5DFCE",
+        "bar": "#2D7A50",
         "summary": "Pertanyaan terstruktur, spesifik, memuat konteks teknis yang jelas, dan siap dijawab.",
     },
     "LQ_EDIT": {
         "badge": "LQ_EDIT · Perlu Perbaikan",
         "short_id": "Perlu Perbaikan",
-        "color": "#7D521B",
-        "bg": "#FBF6EC",
-        "border": "#E8D7B8",
-        "bar": "#B88438",
+        "color": "#855213",
+        "bg": "#FCF8F0",
+        "border": "#E8D6B5",
+        "bar": "#B87A2B",
         "summary": "Inti pertanyaan dapat dipahami, tetapi masih memerlukan penyuntingan struktur, kode, atau kejelasan detail.",
     },
     "LQ_CLOSE": {
         "badge": "LQ_CLOSE · Berisiko Ditutup",
         "short_id": "Berisiko Ditutup",
-        "color": "#80332F",
-        "bg": "#FBF2F1",
-        "border": "#E5C6C3",
-        "bar": "#B04E49",
+        "color": "#8E2D2A",
+        "bg": "#FCF3F2",
+        "border": "#E6C4C2",
+        "bar": "#B54540",
         "summary": "Pertanyaan terlalu umum, minim pesan error/kode reproduksi, atau belum menunjukkan usaha mandiri.",
     },
 }
 
+# Monochrome-first Plotly palette with restrained royal-ink accent
 CHART_COLORS = {
-    "bilstm": "#5C8396",       # Coastal dusty slate-blue
-    "distilbert": "#2E5B6B",   # Deep petrol slate
-    "ochre": "#C99A45",        # Warm academic ochre-gold
-    "sage": "#346F52",         # Muted botanical sage
-    "brick": "#B04E49",        # Muted terracotta
-    "ink": "#1C2D36",
-    "grid": "#E7ECEF",
+    "bilstm": "#8A8D94",       # Cool graphite gray
+    "distilbert": "#111113",   # Deep matte ink black
+    "active_accent": "#1D4ED8",# Refined royal ink blue (active highlight)
+    "ochre": "#B87A2B",        # Warm ochre
+    "sage": "#2D7A50",         # Deep sage
+    "brick": "#B54540",        # Muted brick
+    "ink": "#111113",
+    "grid": "#EAEAEF",
 }
 
 CUSTOM_CSS = """
@@ -113,42 +115,43 @@ CUSTOM_CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-    --slate-deep: #365A69;
-    --slate-mid: #4B798C;
-    --slate-soft: #6392A3;
-    --ochre-gold: #E4C35C;
-    --ochre-hover: #D4B248;
-    --ochre-glow: rgba(212, 165, 68, 0.50);
-    --paper: #F7F9FA;
-    --surface: #FFFFFF;
-    --ink-dark: #182830;
-    --ink-mid: #475B66;
-    --ink-muted: #6A7E8A;
-    --hairline-light: rgba(255, 255, 255, 0.24);
-    --hairline-frame: rgba(255, 255, 255, 0.72);
-    --hairline-dark: #DCE4E8;
+    --bg-white: #FFFFFF;
+    --bg-paper: #F7F7F8;
+    --bg-ink: #111113;
+    --bg-ink-soft: #1B1B1F;
+    --ink: #111113;
+    --ink-2: #52525B;
+    --ink-3: #71717A;
+    --border-light: #E4E4E7;
+    --border-dark: #27272A;
+    --active-blue: #1D4ED8;
+    --active-blue-dark: #1E40AF;
+    --active-tint: #EFF4FF;
+    --active-border: #BFDBFE;
 }
 
 html, body, [class*="css"] {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
 }
 
 code, pre {
     font-family: 'JetBrains Mono', monospace !important;
 }
 
-/* Outer atmospheric muted slate-teal canvas */
 .stApp {
-    background: linear-gradient(180deg, #365A69 0%, #315260 100%);
-    color: #F4F8FA;
+    background-color: var(--bg-white);
+    color: var(--ink);
 }
 
+/* Crisp white Streamlit header that never blurs or covers navbar */
 header[data-testid="stHeader"] {
-    background: #365A69 !important;
+    background: #FFFFFF !important;
     backdrop-filter: none !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    border-bottom: 1px solid #EFEFF2;
 }
 
+/* Generous top offset so navbar sits cleanly below Streamlit Cloud's fixed bar */
 .block-container,
 div[data-testid="stMainBlockContainer"] {
     padding-top: 4.5rem !important;
@@ -156,99 +159,105 @@ div[data-testid="stMainBlockContainer"] {
     max-width: 1220px;
 }
 
-/* Make Markdown headings & text legible on slate backdrop */
 .stApp h1, .stApp h2, .stApp h3, .stApp h4 {
-    color: #F8FAFC;
+    color: var(--ink);
 }
 
 .stApp p, .stApp li, .stApp label {
-    color: #E6EFF3;
+    color: var(--ink-2);
 }
 
 /* ==========================================================================
-   TOP NAVIGATION BAR (Clean editorial links + outlined pill CTA)
+   TOP NAVIGATION BAR (Monochrome Default -> Color on Active / Click / Hover)
    ========================================================================== */
 .top-brand-serif {
     font-family: 'Fraunces', Georgia, serif;
-    font-size: 1.18rem;
-    font-weight: 600;
+    font-size: 1.2rem;
+    font-weight: 700;
     letter-spacing: 0.04em;
-    color: #FFFFFF;
+    color: #111113;
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
     padding: 0.35rem 0.1rem;
 }
 
-.top-brand-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--ochre-gold);
-    display: inline-block;
-}
-
-/* Streamlit Buttons harmonized to the reference (Warm Butter-Gold Pill & Translucent Glass Outlined Pill) */
+/* Inactive / Default Buttons: Pure Black & White Monochrome */
 .stButton > button {
     border-radius: 999px !important;
     font-weight: 600 !important;
     font-size: 0.84rem !important;
-    transition: all 0.16s ease !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease !important;
     box-shadow: none !important;
 }
 
+.stButton > button[kind="secondary"] {
+    background-color: #FFFFFF !important;
+    border: 1px solid #D4D4D8 !important;
+    color: #111113 !important;
+}
+
+.stButton > button[kind="secondary"]:hover {
+    background-color: var(--active-tint) !important;
+    border-color: var(--active-blue) !important;
+    color: var(--active-blue) !important;
+}
+
+.stButton > button[kind="secondary"]:active,
+.stButton > button[kind="secondary"]:focus {
+    background-color: var(--active-blue) !important;
+    border-color: var(--active-blue) !important;
+    color: #FFFFFF !important;
+    transform: scale(0.98);
+}
+
+/* Active / Clicked Feature State (type="primary"): Lights Up in Editorial Royal Ink Blue */
 .stButton > button[kind="primary"],
 div[data-testid="stFormSubmitButton"] > button {
-    background-color: var(--ochre-gold) !important;
-    border: 1px solid var(--ochre-gold) !important;
-    color: #1A2B34 !important;
+    background-color: var(--active-blue) !important;
+    border: 1px solid var(--active-blue) !important;
+    color: #FFFFFF !important;
     border-radius: 999px !important;
-    font-weight: 700 !important;
-    padding: 0.52rem 1.25rem !important;
+    font-weight: 600 !important;
+    padding: 0.52rem 1.2rem !important;
+    box-shadow: 0 6px 18px rgba(29, 78, 216, 0.22) !important;
 }
 
 .stButton > button[kind="primary"]:hover,
 div[data-testid="stFormSubmitButton"] > button:hover {
-    background-color: var(--ochre-hover) !important;
-    border-color: var(--ochre-hover) !important;
+    background-color: var(--active-blue-dark) !important;
+    border-color: var(--active-blue-dark) !important;
 }
 
-.stButton > button[kind="secondary"] {
-    background-color: rgba(255, 255, 255, 0.09) !important;
-    border: 1px solid rgba(255, 255, 255, 0.38) !important;
-    color: #FFFFFF !important;
-}
-
-.stButton > button[kind="secondary"]:hover {
-    background-color: rgba(255, 255, 255, 0.18) !important;
-    border-color: rgba(255, 255, 255, 0.68) !important;
+.stButton > button[kind="primary"]:active,
+div[data-testid="stFormSubmitButton"] > button:active {
+    transform: scale(0.98);
 }
 
 /* ==========================================================================
-   FRAMED EDITORIAL HERO STAGE (Direct Homage to Reference Image)
+   FRAMED MONOCHROME EDITORIAL HERO STAGE (Inspired by Reference Composition)
    ========================================================================== */
 .hero-stage {
     position: relative;
-    border: 1.5px solid var(--hairline-frame);
+    border: 1.5px solid #111113;
     border-radius: 26px;
     overflow: hidden;
     background:
-        radial-gradient(circle at 67% 58%, rgba(214, 166, 68, 0.62) 0%, rgba(196, 148, 58, 0.24) 28%, rgba(54, 90, 105, 0) 56%),
-        radial-gradient(circle at 18% 18%, rgba(124, 169, 184, 0.42) 0%, rgba(54, 90, 105, 0) 52%),
-        linear-gradient(135deg, #477487 0%, #58889A 46%, #3D6B82 100%);
-    padding: clamp(1.4rem, 2.8vw, 2.4rem) clamp(1.4rem, 3vw, 2.6rem);
-    margin: 0.4rem 0 1.35rem 0;
-    box-shadow: 0 24px 60px rgba(17, 36, 44, 0.28);
+        radial-gradient(circle at 72% 48%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 34%, rgba(17, 17, 19, 0) 60%),
+        linear-gradient(135deg, #111113 0%, #1C1C20 55%, #121215 100%);
+    padding: clamp(1.5rem, 2.8vw, 2.45rem) clamp(1.45rem, 3vw, 2.65rem);
+    margin: 0.45rem 0 1.35rem 0;
+    box-shadow: 0 22px 52px rgba(17, 17, 19, 0.14);
 }
 
-/* Subtle architectural blueprint hairlines */
+/* Architectural monochrome blueprint lines */
 .hero-grid-v1 {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 44.5%;
+    left: 45%;
     width: 1px;
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.11);
     pointer-events: none;
 }
 
@@ -256,9 +265,9 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     position: absolute;
     top: 0;
     bottom: 0;
-    right: 19%;
+    right: 18%;
     width: 1px;
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.08);
     pointer-events: none;
 }
 
@@ -266,9 +275,9 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     position: absolute;
     left: 0;
     right: 0;
-    top: 26%;
+    top: 25%;
     height: 1px;
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.09);
     pointer-events: none;
 }
 
@@ -290,13 +299,12 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     }
 }
 
-/* Expressive Editorial Serif Headline (Matches Reference Typographic Rhythm) */
 .hero-kicker {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(255, 255, 255, 0.62);
     margin-bottom: 0.75rem;
 }
 
@@ -306,8 +314,8 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     font-weight: 600;
     line-height: 0.96;
     letter-spacing: -0.025em;
-    color: #FFFFFF;
-    margin: 0 0 1.2rem 0;
+    color: #FFFFFF !important;
+    margin: 0 0 1.15rem 0;
 }
 
 .hero-serif-display .line-indent {
@@ -318,24 +326,29 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 .hero-serif-display em {
     font-style: italic;
     font-weight: 500;
-    color: #F6E6B2;
+    color: #D4D4D8;
 }
 
 .hero-lead {
     font-size: 0.94rem;
     line-height: 1.6;
-    color: rgba(244, 249, 251, 0.88);
+    color: rgba(244, 244, 245, 0.80) !important;
     max-width: 44ch;
     margin: 0;
 }
 
-/* Crosshair-Framed Academic Artwork Window */
+/* Crosshair-Framed Monochrome Fountain Pen Artwork */
 .artwork-frame-wrap {
     position: relative;
-    padding: 0;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    background: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 22px 48px rgba(18, 38, 48, 0.26);
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    background: #FFFFFF;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.artwork-frame-wrap:hover {
+    border-color: #60A5FA;
+    transform: translateY(-2px);
 }
 
 .artwork-frame-wrap img {
@@ -344,6 +357,12 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     height: auto;
     aspect-ratio: 16 / 10;
     object-fit: cover;
+    filter: grayscale(100%) contrast(1.06);
+    transition: filter 0.3s ease;
+}
+
+.artwork-frame-wrap:hover img {
+    filter: grayscale(0%) contrast(1.04);
 }
 
 .crosshair {
@@ -357,22 +376,11 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 .crosshair::before, .crosshair::after {
     content: "";
     position: absolute;
-    background: rgba(255, 255, 255, 0.92);
+    background: #FFFFFF;
 }
 
-.crosshair::before {
-    top: 5px;
-    left: 0;
-    width: 11px;
-    height: 1px;
-}
-
-.crosshair::after {
-    left: 5px;
-    top: 0;
-    width: 1px;
-    height: 11px;
-}
+.crosshair::before { top: 5px; left: 0; width: 11px; height: 1px; }
+.crosshair::after { left: 5px; top: 0; width: 1px; height: 11px; }
 
 .ch-tl { top: -6px; left: -6px; }
 .ch-tr { top: -6px; right: -6px; }
@@ -383,17 +391,17 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     position: absolute;
     bottom: 10px;
     left: 12px;
-    background: rgba(24, 40, 48, 0.66);
+    background: rgba(17, 17, 19, 0.80);
     backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #F4F8FA;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    color: #FFFFFF;
     font-size: 0.71rem;
     font-weight: 500;
-    padding: 3px 9px;
+    padding: 3px 10px;
     border-radius: 999px;
 }
 
-/* Hero Bottom Row: Frosted Glass Stat Cards (Exact Homage to 180+ & 2.4B+) */
+/* Hero Bottom Row: Monochrome Frosted Glass Cards (Color Shift on Hover/Click) */
 .hero-footer-row {
     position: relative;
     z-index: 2;
@@ -420,17 +428,22 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 }
 
 .glass-stat-card {
-    background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 16px;
     padding: 1rem 1.15rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 0.45rem;
     min-width: 0;
+    transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.glass-stat-card:hover {
+    background: rgba(29, 78, 216, 0.24);
+    border-color: rgba(147, 197, 253, 0.65);
 }
 
 .glass-stat-val {
@@ -448,11 +461,11 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     align-items: center;
     gap: 0.5rem;
     font-size: 0.78rem;
-    color: rgba(244, 249, 251, 0.85);
+    color: rgba(244, 244, 245, 0.80);
 }
 
 /* ==========================================================================
-   ADAPTIVE FROSTED KPI STRIP & LUMINOUS ACADEMIC PANELS (All Pages)
+   ADAPTIVE MONOCHROME CARDS WITH COLOR-ON-HOVER / COLOR-ON-ACTIVE
    ========================================================================== */
 .section-bar {
     display: flex;
@@ -460,25 +473,25 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     align-items: baseline;
     flex-wrap: wrap;
     gap: 0.45rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    border-bottom: 1px solid var(--border-light);
     padding-bottom: 0.5rem;
-    margin: 1.5rem 0 1rem 0;
+    margin: 1.55rem 0 1rem 0;
 }
 
 .section-bar h2 {
     font-family: 'Fraunces', Georgia, serif;
-    font-size: clamp(1.25rem, 1.8vw, 1.58rem);
+    font-size: clamp(1.25rem, 1.8vw, 1.55rem);
     font-weight: 600;
-    color: #FFFFFF;
+    color: var(--ink) !important;
     margin: 0;
 }
 
 .section-bar span {
     font-size: 0.8rem;
-    color: rgba(230, 240, 244, 0.78);
+    color: var(--ink-3);
 }
 
-.adaptive-glass-grid {
+.adaptive-mono-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
     gap: 14px;
@@ -486,93 +499,73 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     align-items: stretch;
 }
 
-.adaptive-glass-card {
-    background: rgba(255, 255, 255, 0.11);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 18px;
+.mono-card {
+    background: var(--bg-paper);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
     padding: 1.05rem 1.2rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 0.38rem;
     min-width: 0;
-    transition: border-color 0.16s ease, background 0.16s ease;
+    transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
 }
 
-.adaptive-glass-card:hover {
-    border-color: rgba(255, 255, 255, 0.42);
-    background: rgba(255, 255, 255, 0.15);
+.mono-card:hover {
+    background: var(--active-tint);
+    border-color: var(--active-blue);
 }
 
-.agc-label {
+.mono-card:hover .mc-val {
+    color: var(--active-blue);
+}
+
+.mono-card-dark {
+    background: var(--bg-ink);
+    border-color: var(--bg-ink);
+    color: #FFFFFF;
+}
+
+.mono-card-dark .mc-label { color: rgba(255, 255, 255, 0.64); }
+.mono-card-dark .mc-val { color: #FFFFFF; }
+.mono-card-dark .mc-sub { color: rgba(255, 255, 255, 0.78); }
+
+.mono-card-dark:hover {
+    background: #172554;
+    border-color: var(--active-blue);
+}
+
+.mono-card-dark:hover .mc-val {
+    color: #BFDBFE;
+}
+
+.mc-label {
     font-size: 0.71rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: rgba(235, 244, 248, 0.78);
+    color: var(--ink-3);
 }
 
-.agc-val {
+.mc-val {
     font-family: 'Fraunces', Georgia, serif;
     font-style: italic;
     font-size: clamp(1.42rem, 2vw, 1.82rem);
     font-weight: 600;
-    color: #FFFFFF;
+    color: var(--ink);
     line-height: 1.12;
     overflow-wrap: anywhere;
+    transition: color 0.2s ease;
 }
 
-.agc-val-gold {
-    color: #F4DC8A !important;
-}
-
-.agc-sub {
+.mc-sub {
     font-size: 0.79rem;
-    color: rgba(235, 244, 248, 0.85);
-    line-height: 1.42;
+    color: var(--ink-2);
+    line-height: 1.45;
 }
 
-/* Academic Feature Split Card (Image + Model Overview) */
-.academic-split {
-    display: grid;
-    grid-template-columns: minmax(260px, 1fr) minmax(300px, 1.25fr);
-    gap: 16px;
-    align-items: stretch;
-    margin: 0.8rem 0 1.4rem 0;
-}
-
-@media (max-width: 880px) {
-    .academic-split {
-        grid-template-columns: 1fr;
-    }
-}
-
-.academic-photo-card {
-    position: relative;
-    border-radius: 20px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    min-height: 250px;
-    background: #2C4A57;
-}
-
-.academic-photo-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.academic-photo-overlay {
-    position: absolute;
-    inset: auto 0 0 0;
-    background: linear-gradient(180deg, rgba(24, 40, 48, 0) 0%, rgba(24, 40, 48, 0.84) 100%);
-    padding: 1.4rem 1.25rem 1.05rem 1.25rem;
-    color: #FFFFFF;
-}
-
-/* Luminous High-Legibility Paper Panels for Verdicts, Coaching, Cases, & Forms */
+/* Verdict, Coach, & Case Grids */
 .paper-verdict-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -584,13 +577,13 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 .paper-verdict {
     border-radius: 18px;
     padding: 1.2rem 1.3rem;
-    border: 1px solid var(--hairline-dark);
+    border: 1px solid var(--border-light);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 0.55rem;
     min-width: 0;
-    color: var(--ink-dark);
+    color: var(--ink);
 }
 
 .verdict-top {
@@ -606,15 +599,15 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--ink-mid);
+    color: var(--ink-2);
 }
 
 .verdict-latency {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
     background: #FFFFFF;
-    color: var(--ink-mid);
-    border: 1px solid #D8E2E7;
+    color: var(--ink-2);
+    border: 1px solid var(--border-light);
     border-radius: 999px;
     padding: 2px 9px;
 }
@@ -627,7 +620,7 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 }
 
 .progress-track {
-    background: rgba(24, 40, 48, 0.10);
+    background: rgba(17, 17, 19, 0.10);
     border-radius: 999px;
     height: 7px;
     width: 100%;
@@ -640,12 +633,12 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 }
 
 .coach-summary {
-    background: var(--paper);
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: var(--bg-paper);
+    border: 1px solid var(--border-light);
     border-radius: 18px;
     padding: 1.15rem 1.3rem;
     margin-bottom: 0.85rem;
-    color: var(--ink-dark);
+    color: var(--ink);
 }
 
 .coach-grid {
@@ -656,15 +649,20 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 }
 
 .coach-tile {
-    background: var(--surface);
-    border: 1px solid var(--hairline-dark);
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
     border-radius: 15px;
     padding: 0.9rem 1.05rem;
     display: flex;
     flex-direction: column;
     gap: 0.38rem;
     min-width: 0;
-    color: var(--ink-dark);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.coach-tile:hover {
+    border-color: var(--active-blue);
+    background: var(--active-tint);
 }
 
 .coach-tile-head {
@@ -677,7 +675,7 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 .coach-tile-title {
     font-size: 0.85rem;
     font-weight: 700;
-    color: var(--ink-dark);
+    color: var(--ink);
 }
 
 .status-pill {
@@ -689,9 +687,9 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     white-space: nowrap;
 }
 
-.pill-pass { background: #E4F0E8; color: #1E513B; }
-.pill-warn { background: #F7ECDA; color: #7D521B; }
-.pill-fail { background: #F5E2E0; color: #80332F; }
+.pill-pass { background: #E6F4EC; color: #1B5E3A; }
+.pill-warn { background: #FBF0DF; color: #855213; }
+.pill-fail { background: #FAE7E6; color: #8E2D2A; }
 
 .case-grid {
     display: grid;
@@ -702,79 +700,99 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 }
 
 .case-tile {
-    background: var(--paper);
-    border: 1px solid var(--hairline-dark);
+    background: var(--bg-paper);
+    border: 1px solid var(--border-light);
     border-radius: 16px;
     padding: 1.05rem 1.15rem;
     display: flex;
     flex-direction: column;
     gap: 0.45rem;
     min-width: 0;
-    color: var(--ink-dark);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.glass-callout {
-    background: rgba(255, 255, 255, 0.11);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    border-left: 3px solid var(--ochre-gold);
-    border-radius: 14px;
+.case-tile:hover {
+    border-color: var(--active-blue);
+    background: var(--active-tint);
+}
+
+.mono-callout {
+    background: var(--bg-paper);
+    border: 1px solid var(--border-light);
+    border-left: 3px solid var(--ink);
+    border-radius: 12px;
     padding: 0.85rem 1.05rem;
     font-size: 0.86rem;
-    color: #F2F7FA;
+    color: var(--ink-2);
     line-height: 1.55;
     margin: 0.55rem 0 0.95rem 0;
 }
 
-/* Clean Paper Form Container so text inputs stay razor-sharp & readable */
+/* ==========================================================================
+   INTERACTIVE STREAMLIT WIDGETS: MONOCHROME -> COLOR WHEN CLICKED / FOCUSED
+   ========================================================================== */
 div[data-testid="stForm"] {
-    background: #F7F9FA;
-    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: var(--bg-paper);
+    border: 1px solid var(--border-light);
     border-radius: 20px;
     padding: 1.25rem 1.35rem;
-}
-
-div[data-testid="stForm"] label,
-div[data-testid="stForm"] p,
-div[data-testid="stForm"] span {
-    color: #182830 !important;
 }
 
 div[data-testid="stForm"] input,
 div[data-testid="stForm"] textarea {
     background-color: #FFFFFF !important;
-    color: #182830 !important;
-    border: 1px solid #CBD8DF !important;
+    color: #111113 !important;
+    border: 1px solid #D4D4D8 !important;
     border-radius: 10px !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
 }
 
-/* Selectbox & Inputs outside forms */
-div[data-baseweb="select"] > div {
-    background-color: rgba(255, 255, 255, 0.94) !important;
-    color: #182830 !important;
-    border-radius: 12px !important;
+div[data-testid="stForm"] input:focus,
+div[data-testid="stForm"] textarea:focus {
+    border-color: var(--active-blue) !important;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14) !important;
 }
 
-div[data-baseweb="select"] span {
-    color: #182830 !important;
+/* Radio pills & checkboxes turn royal blue when selected */
+div[role="radiogroup"] label[data-baseweb="radio"] {
+    background: #FFFFFF;
+    border: 1px solid #D4D4D8;
+    border-radius: 999px;
+    padding: 0.28rem 0.78rem;
+    margin-right: 0.35rem;
+    transition: all 0.18s ease;
 }
 
-/* Expander styled as clean frosted glass */
-div[data-testid="stExpander"] {
-    background: rgba(255, 255, 255, 0.09);
-    border: 1px solid rgba(255, 255, 255, 0.22) !important;
-    border-radius: 16px !important;
+div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) {
+    background: var(--active-tint) !important;
+    border-color: var(--active-blue) !important;
 }
 
-div[data-testid="stExpander"] summary,
-div[data-testid="stExpander"] summary p {
-    color: #FFFFFF !important;
+div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) p {
+    color: var(--active-blue) !important;
     font-weight: 600 !important;
 }
 
-/* Sidebar harmonized with deep coastal slate */
+/* Expanders: Monochrome when closed -> Active Blue accent border/header when clicked open */
+div[data-testid="stExpander"] {
+    background: #FFFFFF;
+    border: 1px solid var(--border-light) !important;
+    border-radius: 14px !important;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+div[data-testid="stExpander"]:has(details[open]) {
+    border-color: var(--active-blue) !important;
+    box-shadow: 0 6px 20px rgba(29, 78, 216, 0.08);
+}
+
+div[data-testid="stExpander"]:has(details[open]) summary p {
+    color: var(--active-blue) !important;
+}
+
 div[data-testid="stSidebar"] {
-    background: #2C4B58;
-    border-right: 1px solid rgba(255, 255, 255, 0.16);
+    background: var(--bg-paper);
+    border-right: 1px solid var(--border-light);
 }
 
 .sb-status-row {
@@ -782,13 +800,13 @@ div[data-testid="stSidebar"] {
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    background: rgba(255, 255, 255, 0.10);
-    border: 1px solid rgba(255, 255, 255, 0.20);
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
     border-radius: 12px;
     padding: 0.55rem 0.78rem;
     margin-bottom: 0.45rem;
     font-size: 0.8rem;
-    color: #FFFFFF;
+    color: var(--ink);
 }
 
 .sb-dot {

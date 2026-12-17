@@ -91,8 +91,8 @@ def render_highlighted_text_html(text: str, features: List[Dict[str, Any]]) -> s
         )
 
     return (
-        '<div style="background:#F7F9FA; border:1px solid #DCE4E8; border-radius:14px; '
-        'padding:15px 17px; line-height:1.85; font-size:0.92rem; color:#182830; '
+        '<div style="background:#F7F7F8; border:1px solid #E4E4E7; border-radius:14px; '
+        'padding:15px 17px; line-height:1.85; font-size:0.92rem; color:#111113; '
         'word-wrap:break-word; overflow-wrap:anywhere;">'
         + "".join(rendered)
         + "</div>"

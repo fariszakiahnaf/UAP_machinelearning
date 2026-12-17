@@ -173,7 +173,7 @@ LIME (*Local Interpretable Model-agnostic Explanations*) digunakan untuk menjela
 ├── pyproject.toml                                   # Manajemen dependensi PDM
 ├── requirements.txt                                 # Dependensi deployment Streamlit Community Cloud
 ├── assets/
-│   └── hero_education.jpg                           # Visual akademik kustom untuk Hero Stage
+│   └── hero_pen.jpg                                 # Visual pena & coretan tinta monokrom untuk Hero Stage
 ├── .streamlit/
 │   ├── config.toml                                  # Tema kustom aplikasi web
 │   └── secrets.toml.example                         # Contoh konfigurasi Hugging Face Hub Repo
