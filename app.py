@@ -2,8 +2,11 @@
 EduAsk — Klasifikasi Tingkat Kualitas Pertanyaan Pemrograman bagi Pelajar
 Menggunakan Perbandingan Bi-LSTM dan DistilBERT Berbasis LIME.
 
-UI/UX Architecture follows Minimalism & Swiss Style + Academic Journal Publishing
-design system (Crimson Pro + Atkinson Hyperlegible + JetBrains Mono, WCAG 2.2 AA/AAA).
+Redesigned with ui-ux-pro-max:
+- Style: Minimalism & Swiss Style (Light Mode, sharp 1.5px architectural grids)
+- Pattern: Feature-Rich Showcase + Split Academic Writing Studio
+- Palette: Monochrome Black & White resting state -> Scholarly Navy (#1E3A5F) & Citation Amber (#B45309) when clicked/active
+- Typography: Crimson Pro + Atkinson Hyperlegible + JetBrains Mono
 """
 
 from __future__ import annotations
@@ -45,7 +48,7 @@ from src.xai_lime import (
 # PAGE CONFIG & DESIGN SYSTEM
 # ============================================================================
 st.set_page_config(
-    page_title="EDUASK — Klasifikasi Kualitas Pertanyaan Pemrograman (Bi-LSTM vs DistilBERT + LIME)",
+    page_title="EDUASK — Studio Analisis Kualitas Pertanyaan Pemrograman (Bi-LSTM vs DistilBERT + LIME)",
     page_icon=None,
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -63,36 +66,19 @@ PLOTLY_BASE_LAYOUT = dict(
 
 NAV_PAGES = [
     ("overview", "Overview"),
-    ("analyzer", "Analyzer"),
+    ("analyzer", "Analyzer Studio"),
     ("benchmark", "Benchmark"),
-    ("dataset", "Dataset"),
+    ("dataset", "Dataset 60k"),
     ("xai", "XAI & Q&A"),
 ]
 
-# Decorative SVGs strictly hidden from screen readers (aria-hidden="true")
 PEN_NIB_SVG = (
-    '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.9" '
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.9" '
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
     '<path d="M12 19l7-7 3 3-7 7-3-3z"/>'
     '<path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>'
     '<path d="M2 2l7.586 7.586"/>'
     '<circle cx="11" cy="11" r="2"/>'
-    '</svg>'
-)
-
-ICON_BOOK_SVG = (
-    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E2E8F0" stroke-width="1.8" '
-    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
-    '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>'
-    '<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'
-    '</svg>'
-)
-
-ICON_CLOCK_SVG = (
-    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E2E8F0" stroke-width="1.8" '
-    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
-    '<circle cx="12" cy="12" r="9"/>'
-    '<path d="M12 7v5l3 2"/>'
     '</svg>'
 )
 
@@ -155,33 +141,29 @@ def go_to_page(page_key: str) -> None:
 
 
 # ============================================================================
-# REUSABLE SWISS ACADEMIC COMPONENTS (Monochrome Default -> Navy on Active)
+# SHARED SWISS ACADEMIC COMPONENTS
 # ============================================================================
 def render_top_navbar(bilstm_ok: bool, distilbert_ok: bool) -> None:
     active = st.session_state.get("active_page", "overview")
-    c_brand, c_n1, c_n2, c_n3, c_n4, c_n5, c_cta = st.columns(
-        [1.55, 0.92, 0.94, 1.04, 0.92, 1.04, 1.32],
-        gap="small",
+    model_tag = "BI-LSTM + DISTILBERT AKTIF" if (bilstm_ok and distilbert_ok) else ("BI-LSTM LIVE AKTIF" if bilstm_ok else "MODEL OFFLINE")
+    st.markdown(
+        f'<div class="masthead-rule">'
+        f'<span>VOL. 01 &middot; UAP PEMBELAJARAN MESIN &middot; LABORATORIUM INFORMATIKA UMM</span>'
+        f'<span>TEMA: EDUCATION &middot; {model_tag}</span>'
+        f'</div>',
+        unsafe_allow_html=True,
     )
+
+    c_brand, c_n1, c_n2, c_n3, c_n4, c_n5 = st.columns([1.6, 0.95, 1.15, 1.0, 1.05, 1.0], gap="small")
     with c_brand:
-        st.markdown(
-            f'<div class="top-brand-serif" role="banner">EDUASK {PEN_NIB_SVG}</div>',
-            unsafe_allow_html=True,
-        )
+        st.markdown(f'<div class="brand-mark" role="banner">{PEN_NIB_SVG}<span>EDUASK</span></div>', unsafe_allow_html=True)
 
     for col, (key, label) in zip([c_n1, c_n2, c_n3, c_n4, c_n5], NAV_PAGES):
         with col:
-            # Strict single-active highlight: only selected feature tab turns Scholarly Navy
             btn_type = "primary" if active == key else "secondary"
             if st.button(label, key=f"nav_{key}", type=btn_type, use_container_width=True):
                 go_to_page(key)
                 st.rerun()
-
-    with c_cta:
-        status_lbl = "2 Model Siap" if (bilstm_ok and distilbert_ok) else ("Bi-LSTM Siap" if bilstm_ok else "Status Model")
-        if st.button(status_lbl, key="nav_cta_demo", type="secondary", use_container_width=True):
-            go_to_page("analyzer")
-            st.rerun()
 
 
 def render_section_bar(title: str, subtitle: str = "") -> None:
@@ -191,8 +173,8 @@ def render_section_bar(title: str, subtitle: str = "") -> None:
 
 def render_mono_kpis(items: List[Tuple[str, str, str, bool]]) -> None:
     cards = []
-    for label, value, sub, is_dark in items:
-        cls = "mono-card mono-card-dark" if is_dark else "mono-card"
+    for label, value, sub, is_inverted in items:
+        cls = "mono-card mono-card-inverted" if is_inverted else "mono-card"
         cards.append(
             f'<article class="{cls}">'
             f'<div class="mc-label">{html.escape(label)}</div>'
@@ -210,7 +192,7 @@ def render_verdict_cards(results: List[Dict[str, Any]]) -> None:
         meta = QUALITY_META[lbl]
         conf_pct = res["confidence"] * 100
         cards.append(
-            f'<article class="paper-verdict" style="background:{meta["bg"]}; border-color:{meta["border"]};">'
+            f'<article class="paper-verdict" style="background:{meta["bg"]}; border-color:{meta["color"]};">'
             f'<div class="verdict-top">'
             f'<span class="verdict-model">{html.escape(res["model_name"])} &middot; <strong>{meta["code"]}</strong></span>'
             f'<span class="verdict-latency">{res["latency_ms"]:.1f} ms</span></div>'
@@ -219,7 +201,7 @@ def render_verdict_cards(results: List[Dict[str, Any]]) -> None:
             f'<span>Keyakinan Prediksi</span><strong style="color:{meta["color"]}; font-family:JetBrains Mono,monospace; font-variant-numeric:tabular-nums;">{conf_pct:.2f}%</strong></div>'
             f'<div class="progress-track" role="progressbar" aria-valuenow="{conf_pct:.0f}" aria-valuemin="0" aria-valuemax="100">'
             f'<div class="progress-fill" style="width:{min(100.0, conf_pct):.1f}%; background:{meta["bar"]};"></div></div></div>'
-            f'<div style="font-size:0.88rem; color:#334155; line-height:1.55;">{html.escape(meta["summary"])}</div>'
+            f'<div style="font-size:0.86rem; color:#334155; line-height:1.55;">{html.escape(meta["summary"])}</div>'
             f'</article>'
         )
     st.markdown(f'<div class="paper-verdict-grid">{"".join(cards)}</div>', unsafe_allow_html=True)
@@ -249,21 +231,21 @@ def render_coaching_panel(rubric: Dict[str, Any]) -> None:
             f'<article class="coach-tile">'
             f'<div class="coach-tile-head"><span class="coach-tile-title">{html.escape(chk["criterion"])}</span>'
             f'<span class="status-pill {pill_cls}">{pill_txt}</span></div>'
-            f'<div style="font-size:0.86rem; color:#334155; line-height:1.5;">{html.escape(chk["advice"])}</div>'
+            f'<div style="font-size:0.85rem; color:#334155; line-height:1.5;">{html.escape(chk["advice"])}</div>'
             f'</article>'
         )
     st.markdown(f'<div class="coach-grid">{"".join(tiles)}</div>', unsafe_allow_html=True)
 
 
 def style_plotly_axes(fig: go.Figure) -> go.Figure:
-    fig.update_xaxes(showgrid=False, linecolor="#CBD5E1", tickfont=dict(color="#334155"))
-    fig.update_yaxes(gridcolor="#E2E8F0", zerolinecolor="#CBD5E1", tickfont=dict(color="#334155"))
+    fig.update_xaxes(showgrid=False, linecolor="#0F172A", tickfont=dict(color="#334155"))
+    fig.update_yaxes(gridcolor="#E5E7EB", zerolinecolor="#CBD5E1", tickfont=dict(color="#334155"))
     return fig
 
 
 def make_probability_chart(results: List[Dict[str, Any]]) -> go.Figure:
     fig = go.Figure()
-    for i, res in enumerate(results):
+    for res in results:
         probs = [res["probabilities"][c] * 100 for c in LABEL_LIST]
         is_bilstm = "Bi-LSTM" in res["model_name"]
         marker_cfg = (
@@ -287,14 +269,13 @@ def make_probability_chart(results: List[Dict[str, Any]]) -> go.Figure:
         title="Distribusi Probabilitas Kelas (%)",
         yaxis=dict(title="Probabilitas (%)", range=[0, 114]),
         xaxis=dict(title="Kelas Kualitas"),
-        height=330,
+        height=315,
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
     )
     return style_plotly_axes(fig)
 
 
 def make_lime_bar_chart(features: List[Dict[str, Any]], title: str) -> go.Figure:
-    """Colorblind-safe LIME chart: Scholarly Navy (+) solid vs Citation Amber (-) hatched."""
     ordered = list(reversed(features))
     words = [f["word"] for f in ordered]
     weights = [f["weight"] for f in ordered]
@@ -310,21 +291,21 @@ def make_lime_bar_chart(features: List[Dict[str, Any]], title: str) -> go.Figure
             textposition="outside",
         )
     )
-    fig.add_vline(x=0, line_width=1.4, line_color="#334155")
+    fig.add_vline(x=0, line_width=1.4, line_color="#0F172A")
     fig.update_layout(
         **PLOTLY_BASE_LAYOUT,
         title=title,
         xaxis_title="Bobot LIME (+ Mendukung [Biru] / - Menolak [Amber Bergaris])",
         yaxis_title="",
-        height=335,
+        height=330,
     )
-    fig.update_xaxes(gridcolor="#E2E8F0", zeroline=False, tickfont=dict(color="#334155"))
+    fig.update_xaxes(gridcolor="#E5E7EB", zeroline=False, tickfont=dict(color="#334155"))
     fig.update_yaxes(showgrid=False, tickfont=dict(color="#0F172A"))
     return fig
 
 
 # ============================================================================
-# PAGE 1: SWISS ACADEMIC MONOCHROME HERO OVERVIEW
+# PAGE 1: LIGHT-MODE SWISS ACADEMIC SHOWCASE (Feature-Rich Showcase Pattern)
 # ============================================================================
 def page_overview(artifacts: Dict[str, Any]) -> None:
     res = artifacts["results"]
@@ -333,102 +314,108 @@ def page_overview(artifacts: Dict[str, Any]) -> None:
 
     hero_img_uri = load_image_data_uri("hero_pen.jpg")
     if hero_img_uri:
-        img_tag = f'<img src="{hero_img_uri}" alt="Foto makro pena tinta hitam-putih dengan goresan sketsa akademik di atas kertas katun"/>'
+        img_tag = f'<img src="{hero_img_uri}" alt="Pena tinta hitam-putih dengan goresan sketsa akademik di atas kertas katun"/>'
     else:
-        img_tag = '<div style="aspect-ratio:16/10; display:flex; align-items:center; justify-content:center; color:#0F172A;">Ilustrasi Pena Akademik</div>'
+        img_tag = '<div style="aspect-ratio:16/10; display:flex; align-items:center; justify-content:center;">Ilustrasi Pena</div>'
 
-    hero_stage_html = (
-        '<section class="hero-stage" aria-label="Pengantar EduAsk AI">'
-        '<div class="hero-grid-v1" aria-hidden="true"></div>'
-        '<div class="hero-grid-v2" aria-hidden="true"></div>'
-        '<div class="hero-grid-h1" aria-hidden="true"></div>'
-        '<div class="hero-inner-grid">'
+    # 1. Bright Swiss Editorial Split Hero
+    st.markdown(
+        '<section class="swiss-hero" aria-label="Pengantar EduAsk">'
         '<div>'
-        '<div class="hero-kicker">UAP Pembelajaran Mesin &middot; Tema Education &middot; UMM</div>'
-        '<h1 class="hero-serif-display">'
-        'ASK'
-        '<span class="line-indent">SM<em>A</em>RTER</span>'
-        'QUESTI<em>O</em>NS'
-        '</h1>'
-        '<p class="hero-lead">Klasifikasi tingkat kualitas pertanyaan pemrograman bagi pelajar menggunakan perbandingan '
-        '<strong>Bi-LSTM</strong> dan <strong>DistilBERT</strong> berbasis <strong>Explainable AI (LIME)</strong>.</p>'
+        '<div class="swiss-eyebrow">Education &middot; Explainable NLP Studio</div>'
+        '<h1 class="swiss-hero-title">Klasifikasi Kualitas Pertanyaan <em>Pemrograman</em> Pelajar.</h1>'
+        '<p class="swiss-hero-lead">Evaluasi kualitas pertanyaan koding secara objektif menggunakan perbandingan '
+        '<strong>Bi-LSTM + Attention</strong> dan <strong>Fine-Tuned DistilBERT</strong>, disertai atribusi kata '
+        '<strong>LIME</strong> dan rubrik bimbingan <strong>MCVE</strong> agar pelajar menulis pertanyaan lebih tajam.</p>'
+        '<div class="swiss-meta-strip">'
+        '<div><div class="swiss-meta-val">60,000</div><div class="swiss-meta-lbl">DATA STACK OVERFLOW</div></div>'
+        f'<div><div class="swiss-meta-val">{dt["roc_auc_macro"]*100:.2f}%</div><div class="swiss-meta-lbl">DISTILBERT ROC-AUC</div></div>'
+        f'<div><div class="swiss-meta-val">{bi["cpu_latency_ms"]} ms</div><div class="swiss-meta-lbl">LATENSI CPU BI-LSTM</div></div>'
         '</div>'
-        '<figure class="artwork-frame-wrap" style="margin:0;">'
-        '<span class="crosshair ch-tl" aria-hidden="true"></span>'
-        '<span class="crosshair ch-tr" aria-hidden="true"></span>'
-        '<span class="crosshair ch-bl" aria-hidden="true"></span>'
-        '<span class="crosshair ch-br" aria-hidden="true"></span>'
-        f'{img_tag}'
-        '<figcaption class="artwork-caption">Academic Ink &middot; 60k Stack Overflow</figcaption>'
+        '</div>'
+        '<figure class="pen-gallery-frame" style="margin:0;">'
+        f'<div class="pen-gallery-img-wrap">{img_tag}</div>'
+        '<figcaption class="pen-gallery-caption">'
+        '<span>FIG. 01 &mdash; ACADEMIC INK &amp; CLARITY</span>'
+        '<span>0% AUGMENTASI &middot; ANTI-LEAKAGE</span>'
+        '</figcaption>'
         '</figure>'
-        '</div>'
-        '<div class="hero-footer-row">'
-        '<div>'
-        '<div style="font-size:0.9rem; color:#E2E8F0; line-height:1.65; max-width:46ch;">'
-        'Dirancang bebas <em>data leakage</em> HTML/Markdown agar penilaian kualitas pertanyaan teks polos pelajar '
-        'akurat, transparan per kata kunci, dan mudah dipelajari.'
-        '</div>'
-        '</div>'
-        '<div class="glass-stat-grid">'
-        '<div class="glass-stat-card">'
-        '<div class="glass-stat-val">60,000</div>'
-        f'<div class="glass-stat-foot"><span>Pertanyaan Stack Overflow</span>{ICON_BOOK_SVG}</div>'
-        '</div>'
-        '<div class="glass-stat-card">'
-        f'<div class="glass-stat-val">{dt["roc_auc_macro"]*100:.1f}%</div>'
-        f'<div class="glass-stat-foot"><span>DistilBERT ROC-AUC</span>{ICON_CLOCK_SVG}</div>'
-        '</div>'
-        '</div>'
-        '</div>'
-        '</section>'
+        '</section>',
+        unsafe_allow_html=True,
     )
-    st.markdown(hero_stage_html, unsafe_allow_html=True)
 
-    # Single clear Primary CTA + subordinate monochrome actions (ui-ux-pro-max primary-action rule)
-    b1, b2, b3, b4 = st.columns([1.25, 1.25, 1.15, 1.15], gap="small")
-    with b1:
-        if st.button("Mulai Analisis & LIME", key="hero_btn_analyze", type="primary", use_container_width=True):
+    # Clear Single Primary CTA + Subordinate Monochrome Actions
+    c_cta1, c_cta2, c_cta3, c_cta4 = st.columns([1.4, 1.1, 1.1, 1.1], gap="small")
+    with c_cta1:
+        if st.button("Buka Analyzer Studio & LIME", key="cta_open_studio", type="primary", use_container_width=True):
             go_to_page("analyzer")
             st.rerun()
-    with b2:
-        if st.button("Perbandingan Model", key="hero_btn_bench", type="secondary", use_container_width=True):
+    with c_cta2:
+        if st.button("Lihat Benchmark Model", key="cta_open_bench", type="secondary", use_container_width=True):
             go_to_page("benchmark")
             st.rerun()
-    with b3:
-        if st.button("Eksplorasi Dataset 60k", key="hero_btn_eda", type="secondary", use_container_width=True):
+    with c_cta3:
+        if st.button("Audit Dataset 60k", key="cta_open_data", type="secondary", use_container_width=True):
             go_to_page("dataset")
             st.rerun()
-    with b4:
-        if st.button("Galeri LIME & Q&A", key="hero_btn_xai", type="secondary", use_container_width=True):
+    with c_cta4:
+        if st.button("Galeri LIME & Q&A", key="cta_open_xai", type="secondary", use_container_width=True):
             go_to_page("xai")
             st.rerun()
 
-    render_section_bar("Ringkasan Hasil Eksperimen", "Dievaluasi pada 15.000 data hold-out Test Set (valid.csv)")
-    render_mono_kpis([
-        ("Accuracy DistilBERT", f"{dt['accuracy']*100:.2f}%", f"+{(dt['accuracy']-bi['accuracy'])*100:.2f}% vs Bi-LSTM ({bi['accuracy']*100:.2f}%)", True),
-        ("Macro F1-Score", f"{dt['f1_macro']*100:.2f}%", f"Bi-LSTM: {bi['f1_macro']*100:.2f}% · McNemar p < 0.001", False),
-        ("HQ Class ROC-AUC", "96.68%", "DistilBERT F1 kelas HQ 87.51% (Recall 88.32%)", False),
-        ("Latensi CPU Bi-LSTM", f"{bi['cpu_latency_ms']} ms", f"11.9× lebih cepat dari DistilBERT ({dt['cpu_latency_ms']} ms)", True),
-    ])
-
-    render_section_bar("Dua Arsitektur Deep Learning yang Dibandingkan", "Recurrent Attention dari nol vs Pretrained Transformer")
+    # 2. Swiss 4-Column Numbered Feature Grid (ui-ux-pro-max Feature-Rich Showcase)
+    render_section_bar("Arsitektur Fitur Utama", "Empat pilar sistem evaluasi pertanyaan pemrograman")
     st.markdown(
-        '<div class="adaptive-mono-grid" style="grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));">'
-        '<article class="mono-card" style="gap:10px;">'
-        '<div class="mc-label">Model 01 &middot; Recurrent Deep Learning</div>'
-        '<div style="font-family:Crimson Pro,Georgia,serif; font-size:1.4rem; font-weight:700;">Bi-LSTM + Masked Self-Attention</div>'
-        '<div class="mc-sub" style="line-height:1.65;">'
-        '<strong>Backbone:</strong> Embedding (35k vocab Train-only) &rarr; SpatialDropout1D &rarr; 2-Layer Packed Bi-LSTM (hidden 128&times;2).<br>'
-        '<strong>Pooling:</strong> Masked Additive Self-Attention + Masked Global Max Pooling (512-d) &rarr; LayerNorm &rarr; GELU.<br>'
-        '<strong>Profil:</strong> 5,24M parameter &middot; 20.67 MB &middot; <strong>17.79 ms CPU</strong> &middot; Accuracy 71.54% &middot; ROC-AUC 88.09%.</div>'
+        '<div class="swiss-feature-grid">'
+        '<article class="swiss-feature-cell">'
+        '<div><div class="sf-num">01 / DUAL DEEP LEARNING</div>'
+        '<div class="sf-title">Bi-LSTM vs DistilBERT</div>'
+        '<p class="sf-desc">Membandingkan jaringan rekuren 2-layer Packed Bi-LSTM + Attention dari nol melawan Pretrained Transformer DistilBERT pada 15.000 data uji.</p></div>'
+        f'<div class="sf-foot">DistilBERT {dt["accuracy"]*100:.2f}% Acc &middot; McNemar p &lt; 0.001</div>'
         '</article>'
-        '<article class="mono-card mono-card-dark" style="gap:10px;">'
-        '<div class="mc-label">Model 02 &middot; Pretrained Transformer (Akurasi Terbaik)</div>'
-        '<div style="font-family:Crimson Pro,Georgia,serif; font-size:1.4rem; font-weight:700; color:#FFFFFF;">Fine-Tuned DistilBERT (distilbert-base-uncased)</div>'
-        '<div class="mc-sub" style="line-height:1.65;">'
-        '<strong>Backbone:</strong> 6 Transformer Encoder layers hasil knowledge distillation BERT, 12 heads, WordPiece subword.<br>'
-        '<strong>Optimasi:</strong> Dynamic Batch Padding, AdamW, Cosine Warmup 10%, Label Smoothing 0.05, FP16 Safetensors.<br>'
-        '<strong>Profil:</strong> 66,96M parameter &middot; 128.40 MB &middot; <strong>Accuracy 75.34%</strong> &middot; <strong>ROC-AUC 90.45%</strong>.</div>'
+        '<article class="swiss-feature-cell">'
+        '<div><div class="sf-num">02 / EXPLAINABLE AI</div>'
+        '<div class="sf-title">Transparansi LIME</div>'
+        '<p class="sf-desc">Menyorot bobot kontribusi kata secara lokal (+ mendukung biru solid / &minus; melemahkan amber garis putus) sehingga keputusan model dapat diaudit.</p></div>'
+        '<div class="sf-foot">Colorblind-Safe &middot; Live + 6 Studi Kasus</div>'
+        '</article>'
+        '<article class="swiss-feature-cell">'
+        '<div><div class="sf-num">03 / EDUCATION COACH</div>'
+        '<div class="sf-title">Rubrik MCVE Pelajar</div>'
+        '<p class="sf-desc">Menilai otomatis 6 kriteria bertanya efektif: kejelasan judul, potongan kode minimal, pesan error, konteks usaha, tag tepat, dan bahasa teknis.</p></div>'
+        '<div class="sf-foot">Skor 0&ndash;100 &middot; Saran Revisi Instan</div>'
+        '</article>'
+        '<article class="swiss-feature-cell">'
+        '<div><div class="sf-num">04 / DATA INTEGRITY</div>'
+        '<div class="sf-title">Audit Anti-Leakage</div>'
+        '<p class="sf-desc">Normalisasi simetris HTML + Markdown menghilangkan kebocoran tag <code>&lt;p&gt;</code> (100% vs 8%) sambil menjaga sintaks <code>std::vector&lt;int&gt;</code>.</p></div>'
+        '<div class="sf-foot">60.000 Data &middot; 0% Augmentasi</div>'
+        '</article>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+
+    # 3. 3-Tier Educational Quality Guide (Monochrome at Rest -> Semantic Color on Hover)
+    render_section_bar("Panduan 3 Tingkat Kualitas Pertanyaan", "Arahkan kursor pada tiap tingkat untuk melihat klasifikasi warna")
+    st.markdown(
+        '<div class="tier-grid">'
+        '<article class="tier-card tier-card-hq">'
+        '<div><span class="tier-tag">HQ &middot; GRADE A</span>'
+        '<div class="tier-title" style="margin-top:8px;">High Quality</div>'
+        '<p style="font-size:0.86rem; color:#334155; margin:6px 0 10px 0;">Judul spesifik, potongan kode minimal dapat direproduksi, pesan error/traceback lengkap, dan menjelaskan langkah yang telah dicoba.</p></div>'
+        '<div class="tier-example">"Pandas read_html raises ImportError: html5lib not found despite pip install..." &rarr; DistilBERT F1 87.51%</div>'
+        '</article>'
+        '<article class="tier-card tier-card-edit">'
+        '<div><span class="tier-tag">LQ_EDIT &middot; REVISI</span>'
+        '<div class="tier-title" style="margin-top:8px;">Low Quality &mdash; Needs Edit</div>'
+        '<p style="font-size:0.86rem; color:#334155; margin:6px 0 10px 0;">Masalah pemrograman nyata, tetapi struktur kalimat berantakan, banyak typo, tidak menyertakan skema data, atau belum menuliskan percobaan kode.</p></div>'
+        '<div class="tier-example">"I am having 4 tables... when i give SystemId retrieve all records in single storedprocedure."</div>'
+        '</article>'
+        '<article class="tier-card tier-card-close">'
+        '<div><span class="tier-tag">LQ_CLOSE &middot; RISIKO TUTUP</span>'
+        '<div class="tier-title" style="margin-top:8px;">Low Quality &mdash; Likely Closed</div>'
+        '<p style="font-size:0.86rem; color:#334155; margin:6px 0 10px 0;">Terlalu singkat atau umum, tanpa pesan error maupun usaha mandiri, sering memakai frasa memohon kode tugas secara instan.</p></div>'
+        '<div class="tier-example">"How can I proceed to print list content like this? urgent homework plz give me code"</div>'
         '</article>'
         '</div>',
         unsafe_allow_html=True,
@@ -439,7 +426,7 @@ def page_overview(artifacts: Dict[str, Any]) -> None:
             {"Kriteria Modul UAP": "Tipe Data Teks (min. 50.000 data)", "Implementasi Proyek": "60.000 pertanyaan Stack Overflow (train 45k + valid 15k) — 0% augmentasi", "Status": "Terpenuhi"},
             {"Kriteria Modul UAP": "Minimal 2 Model Deep Learning", "Implementasi Proyek": "Bi-LSTM + Masked Self-Attention vs Fine-Tuned DistilBERT", "Status": "Terpenuhi"},
             {"Kriteria Modul UAP": "Perbandingan & Analisis Metrik", "Implementasi Proyek": "Accuracy, Macro/Weighted F1, Precision, Recall, ROC-AUC, Confusion Matrix, McNemar Test, Latensi CPU", "Status": "Terpenuhi"},
-            {"Kriteria Modul UAP": "Creative Web AI + XAI (LIME)", "Implementasi Proyek": "Web EduAsk (Swiss Academic UI) + Live LIME + Rubrik Edukasi MCVE + Batch CSV", "Status": "Terpenuhi"},
+            {"Kriteria Modul UAP": "Creative Web AI + XAI (LIME)", "Implementasi Proyek": "Swiss Academic Studio + Live LIME + Rubrik Edukasi MCVE + Batch CSV", "Status": "Terpenuhi"},
             {"Kriteria Modul UAP": "Accuracy Improvement & Anti-Leakage", "Implementasi Proyek": "Unified HTML+MD Cleaning, OneCycleLR, Cosine Warmup, Label Smoothing, Dynamic Padding", "Status": "Terpenuhi"},
             {"Kriteria Modul UAP": "Dokumentasi, PDM & GitHub", "Implementasi Proyek": "README.md 5 bagian wajib, pyproject.toml (PDM), requirements.txt, Live Streamlit Cloud", "Status": "Terpenuhi"},
         ])
@@ -447,7 +434,7 @@ def page_overview(artifacts: Dict[str, Any]) -> None:
 
 
 # ============================================================================
-# PAGE 2: LIVE QUESTION ANALYZER + LIME XAI + EDUCATIONAL COACH
+# PAGE 2: SPLIT ACADEMIC WRITING STUDIO (Analyzer + Live LIME + MCVE Coach)
 # ============================================================================
 def page_analyzer(
     bilstm: Optional[BiLSTMPredictor],
@@ -457,64 +444,62 @@ def page_analyzer(
     lime_num_samples_bert: int,
 ) -> None:
     render_section_bar(
-        "Uji & Analisis Pertanyaan Pemrograman",
-        "Prediksi langsung Bi-LSTM vs DistilBERT dengan penjelasan LIME dan rubrik edukasi MCVE",
+        "Analyzer Studio & Live LIME",
+        "Tulis atau muat pertanyaan pemrograman di kiri, lihat diagnosis AI & rubrik MCVE secara langsung",
     )
 
     for k, default in [("input_title", ""), ("input_tags", ""), ("input_body", ""), ("analysis_history", [])]:
         if k not in st.session_state:
             st.session_state[k] = default
 
-    pcol1, pcol2 = st.columns([3.5, 1.0])
-    with pcol1:
-        selected_preset = st.selectbox(
-            "Contoh Pertanyaan Siap Uji (Opsional)",
-            options=list(PRESET_QUESTIONS.keys()),
-            key="preset_dropdown",
-        )
-    with pcol2:
-        st.markdown('<div style="height:28px;"></div>', unsafe_allow_html=True)
-        if st.button("Muat Contoh", type="secondary", use_container_width=True):
-            preset = PRESET_QUESTIONS[selected_preset]
-            st.session_state["input_title"] = preset["title"]
-            st.session_state["input_tags"] = preset["tags"]
-            st.session_state["input_body"] = preset["body"]
-            st.session_state["preset_hint"] = preset["hint"]
-            st.rerun()
+    # Split 2-Column Academic Studio Layout
+    col_compose, col_result = st.columns([1.15, 1.0], gap="large")
 
-    if st.session_state.get("preset_hint"):
-        st.markdown(
-            f'<div class="mono-callout"><strong>Catatan Sampel:</strong> {html.escape(st.session_state["preset_hint"])}</div>',
-            unsafe_allow_html=True,
-        )
+    submitted = False
+    with col_compose:
+        p1, p2 = st.columns([2.8, 1.0], gap="small")
+        with p1:
+            selected_preset = st.selectbox(
+                "Muat Contoh Pertanyaan Siap Uji",
+                options=list(PRESET_QUESTIONS.keys()),
+                key="preset_dropdown",
+            )
+        with p2:
+            st.markdown('<div style="height:28px;"></div>', unsafe_allow_html=True)
+            if st.button("Muat", type="secondary", use_container_width=True):
+                preset = PRESET_QUESTIONS[selected_preset]
+                st.session_state["input_title"] = preset["title"]
+                st.session_state["input_tags"] = preset["tags"]
+                st.session_state["input_body"] = preset["body"]
+                st.session_state["preset_hint"] = preset["hint"]
+                st.rerun()
 
-    with st.form("question_analyzer_form", clear_on_submit=False):
-        c1, c2 = st.columns([2.2, 1.0])
-        with c1:
+        if st.session_state.get("preset_hint"):
+            st.markdown(
+                f'<div class="mono-callout"><strong>Catatan Sampel:</strong> {html.escape(st.session_state["preset_hint"])}</div>',
+                unsafe_allow_html=True,
+            )
+
+        with st.form("question_analyzer_form", clear_on_submit=False):
             title_in = st.text_input(
                 "Judul Pertanyaan (Title) *",
                 value=st.session_state["input_title"],
                 placeholder="Contoh: KeyError when merging two Pandas DataFrames on datetime column",
-                help="Wajib diisi (atau isi Body). Ringkas inti masalah dan teknologi yang digunakan dalam 4–20 kata.",
+                help="Ringkas inti masalah dan teknologi utama dalam 4–20 kata.",
             )
-        with c2:
             tags_in = st.text_input(
                 "Tag Pemrograman (Tags)",
                 value=st.session_state["input_tags"],
                 placeholder="python, pandas, dataframe",
-                help="Pisahkan dengan koma atau spasi (1–5 tag relevan).",
+                help="Pisahkan dengan koma atau spasi (disarankan 1–5 tag relevan).",
             )
-
-        body_in = st.text_area(
-            "Isi Pertanyaan, Potongan Kode & Pesan Error (Body) *",
-            value=st.session_state["input_body"],
-            height=180,
-            placeholder="Jelaskan inti masalah, sertakan potongan kode minimal (MCVE), pesan error/traceback, dan langkah yang sudah dicoba...",
-            help="Mendukung teks polos, Markdown (```kode```), maupun HTML—akan dinormalisasi otomatis secara simetris.",
-        )
-
-        opt1, opt2 = st.columns([1.9, 1.1])
-        with opt1:
+            body_in = st.text_area(
+                "Isi Pertanyaan, Potongan Kode & Pesan Error (Body) *",
+                value=st.session_state["input_body"],
+                height=195,
+                placeholder="Sertakan potongan kode minimal (MCVE), pesan error/traceback, dan langkah pemecahan yang sudah dicoba...",
+                help="Mendukung teks polos, Markdown, maupun HTML (dinormalisasi otomatis secara simetris).",
+            )
             model_choice = st.radio(
                 "Mode Model",
                 options=[
@@ -522,106 +507,125 @@ def page_analyzer(
                     "Bi-LSTM + Attention (Cepat)",
                     "DistilBERT (Fine-Tuned)",
                 ],
-                horizontal=True,
+                horizontal=False,
             )
-        with opt2:
-            st.markdown('<div style="height:26px;"></div>', unsafe_allow_html=True)
-            enable_lime = st.checkbox("Aktifkan Explainable AI (LIME)", value=True)
+            enable_lime = st.checkbox("Aktifkan Explainable AI (LIME — sorot kata berpengaruh)", value=True)
+            submitted = st.form_submit_button("Analisis Kualitas Pertanyaan", type="primary", use_container_width=True)
 
-        submitted = st.form_submit_button("Analisis Kualitas Pertanyaan", type="primary", use_container_width=True)
+    # Right Studio Column: Live Result or Guided Empty State
+    lime_outputs: Dict[str, Dict[str, Any]] = {}
+    combined_clean = ""
+    results: List[Dict[str, Any]] = []
 
-    if submitted:
-        st.session_state["input_title"] = title_in
-        st.session_state["input_tags"] = tags_in
-        st.session_state["input_body"] = body_in
-
-        if not title_in.strip() and not body_in.strip():
+    with col_result:
+        if not submitted:
             st.markdown(
-                '<div class="error-alert-box" role="alert"><strong>Input belum lengkap:</strong> '
-                'Mohon isi minimal <strong>Judul Pertanyaan</strong> atau <strong>Isi Pertanyaan</strong> terlebih dahulu, '
-                'atau pilih contoh pertanyaan di bagian atas lalu klik <em>Muat Contoh</em>.</div>',
+                '<div class="coach-summary">'
+                '<div class="mc-label">STATUS STUDIO &middot; SIAP ANALISIS</div>'
+                '<div style="font-family:Crimson Pro,Georgia,serif; font-size:1.4rem; font-weight:700; margin:4px 0 8px 0;">Menunggu Pertanyaan Pemrograman</div>'
+                '<p style="font-size:0.9rem; color:#334155; line-height:1.6; margin:0 0 12px 0;">'
+                'Tulis pertanyaan Anda di panel kiri atau pilih salah satu dari 4 contoh uji di dropdown <strong>Muat Contoh</strong>, '
+                'lalu klik <strong>Analisis Kualitas Pertanyaan</strong> untuk melihat:</p>'
+                '<ul style="font-size:0.88rem; color:#334155; padding-left:18px; line-height:1.7; margin:0;">'
+                '<li>Prediksi kelas <strong>HQ / LQ_EDIT / LQ_CLOSE</strong> &amp; distribusi probabilitas.</li>'
+                '<li>Sorotan kata kunci <strong>Explainable AI (LIME)</strong> ramah buta warna.</li>'
+                '<li>Skor kesiapan bertanya <strong>0&ndash;100 (Rubrik MCVE)</strong> dengan saran revisi.</li>'
+                '</ul>'
+                '</div>',
                 unsafe_allow_html=True,
             )
-            return
+            # Live MCVE quick checklist preview if user already loaded a preset
+            if st.session_state["input_title"] or st.session_state["input_body"]:
+                preview_rubric = evaluate_question_rubric(
+                    st.session_state["input_title"],
+                    st.session_state["input_body"],
+                    st.session_state["input_tags"],
+                )
+                render_coaching_panel(preview_rubric)
+        else:
+            st.session_state["input_title"] = title_in
+            st.session_state["input_tags"] = tags_in
+            st.session_state["input_body"] = body_in
 
-        run_bilstm = model_choice in ("Bandingkan Keduanya (Bi-LSTM vs DistilBERT)", "Bi-LSTM + Attention (Cepat)")
-        run_bert = model_choice in ("Bandingkan Keduanya (Bi-LSTM vs DistilBERT)", "DistilBERT (Fine-Tuned)")
-
-        results: List[Dict[str, Any]] = []
-        lime_outputs: Dict[str, Dict[str, Any]] = {}
-        combined_clean = build_combined_text(title_in, body_in, tags_in)
-
-        if run_bilstm:
-            if bilstm is None:
-                st.error("Model Bi-LSTM tidak ditemukan di `artifacts/bilstm_model/`.")
+            if not title_in.strip() and not body_in.strip():
+                st.markdown(
+                    '<div class="error-alert-box" role="alert"><strong>Input belum lengkap:</strong> '
+                    'Mohon isi minimal <strong>Judul Pertanyaan</strong> atau <strong>Isi Pertanyaan</strong> di panel kiri, '
+                    'atau klik <em>Muat</em> pada contoh pertanyaan.</div>',
+                    unsafe_allow_html=True,
+                )
             else:
-                res_bi = bilstm.predict_single(title_in, body_in, tags_in)
-                results.append(res_bi)
-                if enable_lime:
-                    with st.spinner(f"Menghitung atribusi LIME untuk Bi-LSTM ({lime_num_samples_bilstm} sampel)..."):
-                        lime_outputs["Bi-LSTM + Attention"] = explain_with_lime(
-                            combined_clean,
-                            bilstm.predict_proba,
-                            res_bi["predicted_id"],
-                            num_features=lime_num_features,
-                            num_samples=lime_num_samples_bilstm,
+                run_bilstm = model_choice in ("Bandingkan Keduanya (Bi-LSTM vs DistilBERT)", "Bi-LSTM + Attention (Cepat)")
+                run_bert = model_choice in ("Bandingkan Keduanya (Bi-LSTM vs DistilBERT)", "DistilBERT (Fine-Tuned)")
+                combined_clean = build_combined_text(title_in, body_in, tags_in)
+
+                if run_bilstm:
+                    if bilstm is None:
+                        st.error("Model Bi-LSTM tidak ditemukan di `artifacts/bilstm_model/`.")
+                    else:
+                        res_bi = bilstm.predict_single(title_in, body_in, tags_in)
+                        results.append(res_bi)
+                        if enable_lime:
+                            with st.spinner(f"Menghitung LIME Bi-LSTM ({lime_num_samples_bilstm} sampel)..."):
+                                lime_outputs["Bi-LSTM + Attention"] = explain_with_lime(
+                                    combined_clean,
+                                    bilstm.predict_proba,
+                                    res_bi["predicted_id"],
+                                    num_features=lime_num_features,
+                                    num_samples=lime_num_samples_bilstm,
+                                )
+
+                if run_bert:
+                    if distilbert is None:
+                        st.markdown(
+                            '<div class="mono-callout" role="status"><strong>DistilBERT Live Belum Aktif:</strong> letakkan '
+                            '<code>uap_distilbert_model.zip</code> di root proyek atau isi Hugging Face Repo ID di Sidebar (<code>&gt;</code> kiri atas). '
+                            'Hasil lengkap DistilBERT Colab tetap tersedia pada menu <strong>Benchmark</strong> &amp; <strong>XAI &amp; Q&amp;A</strong>.</div>',
+                            unsafe_allow_html=True,
                         )
+                    else:
+                        res_dt = distilbert.predict_single(title_in, body_in, tags_in)
+                        results.append(res_dt)
+                        if enable_lime:
+                            with st.spinner(f"Menghitung LIME DistilBERT ({lime_num_samples_bert} sampel)..."):
+                                lime_outputs["DistilBERT (Fine-Tuned)"] = explain_with_lime(
+                                    combined_clean,
+                                    distilbert.predict_proba,
+                                    res_dt["predicted_id"],
+                                    num_features=lime_num_features,
+                                    num_samples=lime_num_samples_bert,
+                                )
 
-        if run_bert:
-            if distilbert is None:
-                st.markdown(
-                    '<div class="mono-callout" role="status"><strong>Inferensi Live DistilBERT Belum Aktif:</strong> letakkan <code>uap_distilbert_model.zip</code> '
-                    'di folder root proyek atau buka Sidebar (ikon <code>&gt;</code> kiri atas) untuk mengisi Hugging Face Repo ID. '
-                    'Seluruh metrik &amp; galeri LIME DistilBERT dari Colab tetap tersedia di menu Benchmark &amp; XAI.</div>',
-                    unsafe_allow_html=True,
-                )
-            else:
-                res_dt = distilbert.predict_single(title_in, body_in, tags_in)
-                results.append(res_dt)
-                if enable_lime:
-                    with st.spinner(f"Menghitung atribusi LIME untuk DistilBERT ({lime_num_samples_bert} sampel)..."):
-                        lime_outputs["DistilBERT (Fine-Tuned)"] = explain_with_lime(
-                            combined_clean,
-                            distilbert.predict_proba,
-                            res_dt["predicted_id"],
-                            num_features=lime_num_features,
-                            num_samples=lime_num_samples_bert,
-                        )
+                if results:
+                    hist_entry = {"Judul": title_in[:64] + ("..." if len(title_in) > 64 else ""), "Tag": tags_in or "-"}
+                    for r in results:
+                        short_key = "Bi-LSTM" if "Bi-LSTM" in r["model_name"] else "DistilBERT"
+                        hist_entry[short_key] = f"{r['predicted_label']} ({r['confidence']*100:.1f}%)"
+                    st.session_state["analysis_history"].insert(0, hist_entry)
+                    st.session_state["analysis_history"] = st.session_state["analysis_history"][:10]
 
-        if not results:
-            return
+                    if len(results) == 2:
+                        if results[0]["predicted_label"] == results[1]["predicted_label"]:
+                            lbl = results[0]["predicted_label"]
+                            st.markdown(
+                                f'<div class="mono-callout" role="status" style="border-left-color:#166534; background:#F0FDF4; color:#14532D;">'
+                                f'<strong>Konsensus Model:</strong> Keduanya sepakat memprediksi <strong>{lbl}</strong> ({QUALITY_META[lbl]["short_id"]}).</div>',
+                                unsafe_allow_html=True,
+                            )
+                        else:
+                            st.markdown(
+                                f'<div class="mono-callout" role="status" style="border-left-color:#B45309; background:#FFFBEB; color:#78350F;">'
+                                f'<strong>Perbedaan Prediksi:</strong> Bi-LSTM <strong>{results[0]["predicted_label"]}</strong> vs DistilBERT <strong>{results[1]["predicted_label"]}</strong>.</div>',
+                                unsafe_allow_html=True,
+                            )
 
-        hist_entry = {"Judul": title_in[:64] + ("..." if len(title_in) > 64 else ""), "Tag": tags_in or "-"}
-        for r in results:
-            short_key = "Bi-LSTM" if "Bi-LSTM" in r["model_name"] else "DistilBERT"
-            hist_entry[short_key] = f"{r['predicted_label']} ({r['confidence']*100:.1f}%)"
-        st.session_state["analysis_history"].insert(0, hist_entry)
-        st.session_state["analysis_history"] = st.session_state["analysis_history"][:10]
+                    render_verdict_cards(results)
+                    st.plotly_chart(make_probability_chart(results), use_container_width=True)
+                    with st.expander("Pratinjau Teks Unified Preprocessing"):
+                        st.code(combined_clean, language="text")
 
-        render_section_bar("Hasil Klasifikasi", "Prediksi kelas kualitas dan tingkat keyakinan model")
-
-        if len(results) == 2:
-            if results[0]["predicted_label"] == results[1]["predicted_label"]:
-                lbl = results[0]["predicted_label"]
-                st.markdown(
-                    f'<div class="mono-callout" role="status" style="border-left-color:#166534; background:#F0FDF4; color:#14532D;">'
-                    f'<strong>Konsensus Model:</strong> Bi-LSTM dan DistilBERT sepakat memprediksi kelas <strong>{lbl}</strong> ({QUALITY_META[lbl]["short_id"]}).</div>',
-                    unsafe_allow_html=True,
-                )
-            else:
-                st.markdown(
-                    f'<div class="mono-callout" role="status" style="border-left-color:#B45309; background:#FFFBEB; color:#78350F;">'
-                    f'<strong>Perbedaan Prediksi:</strong> Bi-LSTM memprediksi <strong>{results[0]["predicted_label"]}</strong> ({results[0]["confidence"]*100:.1f}%), '
-                    f'sedangkan DistilBERT memprediksi <strong>{results[1]["predicted_label"]}</strong> ({results[1]["confidence"]*100:.1f}%).</div>',
-                    unsafe_allow_html=True,
-                )
-
-        render_verdict_cards(results)
-        st.plotly_chart(make_probability_chart(results), use_container_width=True)
-
-        with st.expander("Pratinjau Teks Hasil Unified Preprocessing (HTML + Markdown Simetris)"):
-            st.code(combined_clean, language="text")
-
+    # Full-width Deep Diagnostics below the split studio after Submit
+    if submitted and results:
         if enable_lime and lime_outputs:
             render_section_bar(
                 "Penjelasan Explainable AI (LIME)",
@@ -641,6 +645,7 @@ def page_analyzer(
         render_section_bar("Umpan Balik Edukasi Pertanyaan", "Evaluasi 6 kriteria pertanyaan pemrograman efektif (MCVE)")
         render_coaching_panel(evaluate_question_rubric(title_in, body_in, tags_in))
 
+    st.markdown('<div style="height:12px;"></div>', unsafe_allow_html=True)
     if st.session_state["analysis_history"]:
         with st.expander(f"Riwayat Analisis Sesi Ini ({len(st.session_state['analysis_history'])} pertanyaan)"):
             st.dataframe(pd.DataFrame(st.session_state["analysis_history"]), use_container_width=True, hide_index=True)
@@ -684,7 +689,7 @@ def page_analyzer(
 
 
 # ============================================================================
-# PAGE 3: BENCHMARK COMPARISON (Accessible Pattern + Color Charts)
+# PAGE 3: BENCHMARK COMPARISON
 # ============================================================================
 def page_benchmark(artifacts: Dict[str, Any]) -> None:
     render_section_bar(
@@ -731,7 +736,7 @@ def page_benchmark(artifacts: Dict[str, Any]) -> None:
 
     hist_bi, hist_dt = artifacts["bilstm_history"], artifacts["distilbert_history"]
     if hist_bi and hist_dt:
-        render_section_bar("Kurva Pembelajaran", "Konvergensi Train (garis solid) vs Validation (garis putus-putus) Macro-F1")
+        render_section_bar("Kurva Pembelajaran", "Train (solid, lingkaran) vs Validation (putus-putus, belah ketupat) Macro-F1")
         lc1, lc2 = st.columns(2)
         df_bi, df_dt = pd.DataFrame(hist_bi), pd.DataFrame(hist_dt)
         with lc1:
@@ -861,7 +866,7 @@ def page_dataset(artifacts: Dict[str, Any]) -> None:
             marker_color=CHART_COLORS["distilbert"],
         ))
         fig_tags.update_layout(**PLOTLY_BASE_LAYOUT, title="Top 15 Tag Pemrograman pada Dataset 60k", xaxis_title="Frekuensi", yaxis_title="", height=410)
-        fig_tags.update_xaxes(gridcolor="#E2E8F0", range=[0, max(tags_df["count"]) * 1.16])
+        fig_tags.update_xaxes(gridcolor="#E5E7EB", range=[0, max(tags_df["count"]) * 1.16])
         fig_tags.update_yaxes(showgrid=False)
         st.plotly_chart(fig_tags, use_container_width=True)
 
@@ -929,7 +934,7 @@ def page_xai_and_qa(artifacts: Dict[str, Any]) -> None:
             f'Stack Overflow <strong>#{sample["id"]}</strong> &middot; True Label: '
             f'<strong style="color:{QUALITY_META[sample["true_label"]]["color"]};">{sample["true_label"]}</strong> &middot; '
             f'Tags: <code>{html.escape(sample["tags"])}</code></div>'
-            f'<div style="font-family:Crimson Pro,Georgia,serif; font-size:1.3rem; font-weight:700; color:#0F172A; margin-bottom:6px;">{html.escape(sample["title"])}</div>'
+            f'<div style="font-family:Crimson Pro,Georgia,serif; font-size:1.35rem; font-weight:700; color:#0F172A; margin-bottom:6px;">{html.escape(sample["title"])}</div>'
             f'<div style="font-size:0.88rem; color:#334155; line-height:1.55;">{html.escape(sample["body"][:460])}{"..." if len(sample["body"]) > 460 else ""}</div>'
             f'</div>',
             unsafe_allow_html=True,
@@ -1016,7 +1021,7 @@ def main() -> None:
     bilstm = get_bilstm_predictor()
 
     with st.sidebar:
-        st.markdown(f'<div class="top-brand-serif" style="margin-bottom:6px;">EDUASK {PEN_NIB_SVG}</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="brand-mark" style="margin-bottom:6px;">{PEN_NIB_SVG}<span>EDUASK</span></div>', unsafe_allow_html=True)
         st.caption("Konfigurasi bobot live & presisi LIME")
 
         bi_dot = "#166534" if bilstm is not None else "#B91C1C"

@@ -1,12 +1,13 @@
 """
-Swiss Minimalist Academic Design System (derived via ui-ux-pro-max skill).
+Light-Mode Swiss Editorial Academic Studio Design System (ui-ux-pro-max).
 
-- Style: Minimalism & Swiss Style (Monochrome Black & White at rest)
-- Active / Clicked Feature Palette: Academic Journal / Scholarly Publishing
-  (--color-primary: #1E3A5F Scholarly Navy, --color-accent: #B45309 Citation Gold)
-- Typography: Academic/Research pairing (Crimson Pro + Atkinson Hyperlegible + JetBrains Mono)
-- Accessibility: WCAG 2.2 AA/AAA contrast (>= 7:1 body), 44px targets, visible focus rings,
-  prefers-reduced-motion support, tabular-nums, non-color-only status indicators.
+Directly implements the skill's verified output:
+- Pattern: Feature-Rich Showcase (Hero > 4-Column Numbered Swiss Feature Grid > 3-Tier Quality Guide > Model Showcase > CTA)
+- Style: Minimalism & Swiss Style — Light Mode (Avoid: Dark modes), crisp 1px architectural hairline grids
+- Monochrome Black & White resting state -> Academic Journal colors on click/active
+  (--color-primary: #1E3A5F Scholarly Navy, --color-accent: #B45309 Citation Amber)
+- Typography: Academic/Research (Crimson Pro + Atkinson Hyperlegible + JetBrains Mono, tabular-nums)
+- Accessibility: WCAG 2.2 AA/AAA contrast, 44px targets, visible focus rings, reduced-motion support.
 """
 
 from __future__ import annotations
@@ -76,7 +77,6 @@ PRESET_QUESTIONS = {
     },
 }
 
-# WCAG AA/AAA semantic tokens for prediction outcomes (non-color-only via explicit status code)
 QUALITY_META = {
     "HQ": {
         "code": "GRADE A",
@@ -110,12 +110,11 @@ QUALITY_META = {
     },
 }
 
-# Colorblind-safe Swiss Academic chart palette (Navy + Graphite + Citation Amber)
 CHART_COLORS = {
-    "bilstm": "#64748B",        # Slate graphite (paired with diagonal hatch pattern)
-    "distilbert": "#0F172A",    # Deep academic ink black
-    "primary_navy": "#1E3A5F",  # Scholarly Navy (active accent / positive LIME)
-    "citation_gold": "#B45309", # Citation Amber (contrast accent / negative LIME)
+    "bilstm": "#64748B",
+    "distilbert": "#0F172A",
+    "primary_navy": "#1E3A5F",
+    "citation_gold": "#B45309",
     "muted_slate": "#94A3B8",
     "grid": "#E2E8F0",
 }
@@ -125,47 +124,34 @@ CUSTOM_CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-    /* Semantic Tokens — ui-ux-pro-max (Minimalism & Swiss + Academic Journal) */
-    --color-background: #FFFFFF;
-    --color-surface: #F8FAFC;
-    --color-surface-ink: #0F172A;
-    --color-foreground: #0F172A;
-    --color-muted-foreground: #475569;
-    --color-border: #CBD5E1;
-    --color-border-subtle: #E2E8F0;
+    --color-paper: #FBFBF9;
+    --color-surface: #FFFFFF;
+    --color-subtle: #F3F4F6;
+    --color-ink: #0F172A;
+    --color-ink-2: #334155;
+    --color-muted: #475569;
+    --color-rule: #0F172A;
+    --color-border: #D5DBE3;
+    --color-border-soft: #E5E7EB;
 
-    /* Color-on-Click / Active Academic Accents (WCAG AAA contrast >= 7:1 on white) */
+    /* Color-on-Click / Active Academic Accents */
     --color-primary: #1E3A5F;
-    --color-primary-hover: #152B47;
+    --color-primary-hover: #142945;
     --color-primary-tint: #EEF4FA;
-    --color-on-primary: #FFFFFF;
     --color-accent: #B45309;
     --color-accent-tint: #FEF7EC;
-    --color-destructive: #B91C1C;
-    --color-ring: #1E3A5F;
 
-    /* Typography Tokens */
     --font-heading: 'Crimson Pro', Georgia, serif;
     --font-body: 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 
-    /* 8px Spacing Scale */
-    --space-1: 4px;
-    --space-2: 8px;
-    --space-3: 16px;
-    --space-4: 24px;
-    --space-5: 32px;
-    --space-6: 48px;
-
-    /* Shared Motion Tokens (150-240ms, zero layout-shift transforms) */
-    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-    --dur-fast: 160ms;
-    --dur-med: 220ms;
+    --ease: cubic-bezier(0.2, 0, 0, 1);
+    --dur: 180ms;
 }
 
 html, body, [class*="css"] {
     font-family: var(--font-body);
-    color: var(--color-foreground);
+    color: var(--color-ink);
     font-size: 16px;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
@@ -175,84 +161,98 @@ code, pre {
     font-family: var(--font-mono) !important;
 }
 
+/* Crisp Editorial Paper Canvas (Light Mode per ui-ux-pro-max Minimalism & Swiss Style) */
 .stApp {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
 }
 
-/* Fixed Streamlit Cloud Header Clearance */
 header[data-testid="stHeader"] {
-    background: #FFFFFF !important;
+    background: #FBFBF9 !important;
     backdrop-filter: none !important;
-    border-bottom: 1px solid var(--color-border-subtle);
+    border-bottom: 1px solid var(--color-border-soft);
 }
 
 .block-container,
 div[data-testid="stMainBlockContainer"] {
-    padding-top: 4.5rem !important;
-    padding-bottom: var(--space-6);
-    max-width: 1200px;
+    padding-top: 4.4rem !important;
+    padding-bottom: 3.5rem;
+    max-width: 1220px;
 }
 
-/* Accessible Heading Hierarchy & Balanced Wrapping */
 .stApp h1, .stApp h2, .stApp h3 {
     font-family: var(--font-heading);
-    color: var(--color-foreground);
+    color: var(--color-ink);
     text-wrap: balance;
 }
 
 .stApp p, .stApp li, .stApp label {
-    color: #334155;
-    line-height: 1.6;
+    color: var(--color-ink-2);
 }
 
-/* WCAG 2.2 AAA Visible Focus Ring on Every Interactive Control */
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
-summary:focus-visible,
-[tabindex]:focus-visible {
-    outline: 2px solid var(--color-ring) !important;
+summary:focus-visible {
+    outline: 2px solid var(--color-primary) !important;
     outline-offset: 2px !important;
 }
 
 /* ==========================================================================
-   TOP NAVIGATION BAR (Monochrome Default -> Scholarly Navy When Active/Clicked)
+   SWISS EDITORIAL MASTHEAD NAVBAR (Monochrome Tabs -> Colored When Clicked)
    ========================================================================== */
-.top-brand-serif {
+.masthead-rule {
+    border-top: 2px solid var(--color-ink);
+    border-bottom: 1px solid var(--color-border);
+    padding: 6px 0;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-muted);
+}
+
+.brand-mark {
     font-family: var(--font-heading);
-    font-size: 1.38rem;
+    font-size: 1.55rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--color-foreground);
+    letter-spacing: 0.03em;
+    color: var(--color-ink);
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: 8px;
     min-height: 44px;
 }
 
+/* Sharp Architectural Swiss Buttons (Square/Subtle 6px radius — distinct from generic pills!) */
 .stButton > button {
     min-height: 44px !important;
-    border-radius: 999px !important;
+    border-radius: 6px !important;
     font-family: var(--font-body) !important;
     font-weight: 700 !important;
-    font-size: 0.875rem !important;
+    font-size: 0.86rem !important;
+    letter-spacing: 0.01em !important;
     cursor: pointer !important;
     touch-action: manipulation !important;
     box-shadow: none !important;
-    transition: background-color var(--dur-fast) var(--ease-standard),
-                border-color var(--dur-fast) var(--ease-standard),
-                color var(--dur-fast) var(--ease-standard),
-                box-shadow var(--dur-fast) var(--ease-standard) !important;
+    transition: background-color var(--dur) var(--ease),
+                border-color var(--dur) var(--ease),
+                color var(--dur) var(--ease) !important;
 }
 
-/* Resting Monochrome Buttons */
+/* Resting Monochrome Black & White */
 .stButton > button[kind="secondary"] {
     background-color: #FFFFFF !important;
-    border: 1.5px solid var(--color-border) !important;
-    color: var(--color-foreground) !important;
+    border: 1.5px solid var(--color-ink) !important;
+    color: var(--color-ink) !important;
 }
 
 .stButton > button[kind="secondary"]:hover {
@@ -264,20 +264,19 @@ summary:focus-visible,
 .stButton > button[kind="secondary"]:active {
     background-color: var(--color-primary) !important;
     border-color: var(--color-primary) !important;
-    color: var(--color-on-primary) !important;
+    color: #FFFFFF !important;
 }
 
-/* Active / Clicked Feature State (Scholarly Navy — 11.4:1 AAA contrast) */
+/* Active / Clicked Feature State -> Scholarly Navy */
 .stButton > button[kind="primary"],
 div[data-testid="stFormSubmitButton"] > button {
     min-height: 44px !important;
     background-color: var(--color-primary) !important;
     border: 1.5px solid var(--color-primary) !important;
-    color: var(--color-on-primary) !important;
-    border-radius: 999px !important;
+    color: #FFFFFF !important;
+    border-radius: 6px !important;
     font-weight: 700 !important;
     padding: 0.5rem 1.25rem !important;
-    box-shadow: 0 4px 14px rgba(30, 58, 95, 0.22) !important;
 }
 
 .stButton > button[kind="primary"]:hover,
@@ -287,279 +286,308 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 }
 
 /* ==========================================================================
-   FRAMED MONOCHROME SWISS ACADEMIC HERO STAGE (Fountain Pen & Ink Artwork)
+   LIGHT-MODE SWISS ACADEMIC HERO (Bright Paper + Framed Fountain Pen Gallery)
    ========================================================================== */
-.hero-stage {
-    position: relative;
-    border: 1.5px solid #0F172A;
-    border-radius: 24px;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 72% 45%, rgba(255, 255, 255, 0.10) 0%, rgba(15, 23, 42, 0) 58%),
-        linear-gradient(135deg, #0D1117 0%, #161B22 55%, #0F141B 100%);
-    padding: clamp(24px, 3vw, 40px) clamp(24px, 3.2vw, 44px);
-    margin: var(--space-2) 0 var(--space-4) 0;
-}
-
-.hero-grid-v1 {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 46%;
-    width: 1px;
-    background: rgba(255, 255, 255, 0.11);
-    pointer-events: none;
-}
-
-.hero-grid-v2 {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    right: 17%;
-    width: 1px;
-    background: rgba(255, 255, 255, 0.08);
-    pointer-events: none;
-}
-
-.hero-grid-h1 {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 24%;
-    height: 1px;
-    background: rgba(255, 255, 255, 0.09);
-    pointer-events: none;
-}
-
-.hero-inner-grid {
-    position: relative;
-    z-index: 2;
+.swiss-hero {
     display: grid;
-    grid-template-columns: minmax(280px, 1.05fr) minmax(290px, 1fr);
-    gap: clamp(20px, 3vw, 40px);
+    grid-template-columns: minmax(300px, 1.15fr) minmax(300px, 0.95fr);
+    gap: clamp(24px, 3.5vw, 48px);
     align-items: center;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-ink);
+    padding: clamp(24px, 3.2vw, 44px);
+    margin: 8px 0 24px 0;
 }
 
 @media (max-width: 900px) {
-    .hero-inner-grid {
+    .swiss-hero {
         grid-template-columns: 1fr;
     }
-    .hero-grid-v1, .hero-grid-v2 {
-        display: none;
+}
+
+.swiss-eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--color-ink);
+    border: 1px solid var(--color-ink);
+    padding: 3px 10px;
+    margin-bottom: 16px;
+}
+
+.swiss-hero-title {
+    font-family: var(--font-heading) !important;
+    font-size: clamp(2.15rem, 3.9vw, 3.35rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: var(--color-ink) !important;
+    margin: 0 0 16px 0;
+}
+
+.swiss-hero-title em {
+    font-style: italic;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+}
+
+.swiss-hero-lead {
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: var(--color-ink-2);
+    max-width: 56ch;
+    margin: 0 0 22px 0;
+}
+
+.swiss-meta-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1.5px solid var(--color-ink);
+    padding-top: 14px;
+    gap: 12px;
+}
+
+@media (max-width: 540px) {
+    .swiss-meta-strip {
+        grid-template-columns: 1fr;
     }
 }
 
-.hero-kicker {
+.swiss-meta-val {
+    font-family: var(--font-heading);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--color-ink);
+}
+
+.swiss-meta-lbl {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.10em;
-    color: #CBD5E1;
-    margin-bottom: var(--space-3);
+    font-size: 0.72rem;
+    color: var(--color-muted);
+    margin-top: 2px;
 }
 
-.hero-serif-display {
-    font-family: var(--font-heading) !important;
-    font-size: clamp(2.5rem, 5vw, 4.35rem);
-    font-weight: 600;
-    line-height: 0.94;
-    letter-spacing: -0.02em;
-    color: #FFFFFF !important;
-    margin: 0 0 var(--space-3) 0;
+/* Gallery Mat Frame for Monochrome Fountain Pen & Ink Strokes */
+.pen-gallery-frame {
+    background: var(--color-paper);
+    border: 1.5px solid var(--color-ink);
+    padding: 14px;
+    transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 
-.hero-serif-display .line-indent {
-    display: block;
-    padding-left: clamp(12px, 2.2vw, 36px);
+.pen-gallery-frame:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary-tint);
 }
 
-.hero-serif-display em {
-    font-style: italic;
-    font-weight: 500;
-    color: #E2E8F0;
-}
-
-.hero-lead {
-    font-size: 1rem;
-    line-height: 1.65;
-    color: #E2E8F0 !important;
-    max-width: 48ch;
-    margin: 0;
-}
-
-/* Crosshair-Framed Pen Artwork (Reserved Aspect Ratio => CLS = 0) */
-.artwork-frame-wrap {
+.pen-gallery-img-wrap {
     position: relative;
-    border: 1px solid rgba(255, 255, 255, 0.45);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
     background: #FFFFFF;
-    transition: border-color var(--dur-med) var(--ease-standard);
 }
 
-.artwork-frame-wrap:hover {
-    border-color: #93C5FD;
-}
-
-.artwork-frame-wrap img {
+.pen-gallery-img-wrap img {
     display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 10;
     object-fit: cover;
-    filter: grayscale(100%) contrast(1.06);
-    transition: filter var(--dur-med) var(--ease-standard);
+    filter: grayscale(100%) contrast(1.08);
+    transition: filter 240ms var(--ease);
 }
 
-.artwork-frame-wrap:hover img {
-    filter: grayscale(20%) contrast(1.04);
+.pen-gallery-frame:hover .pen-gallery-img-wrap img {
+    filter: grayscale(0%) contrast(1.04);
 }
 
-.crosshair {
-    position: absolute;
-    width: 11px;
-    height: 11px;
-    pointer-events: none;
-    z-index: 4;
-}
-
-.crosshair::before, .crosshair::after {
-    content: "";
-    position: absolute;
-    background: #FFFFFF;
-}
-
-.crosshair::before { top: 5px; left: 0; width: 11px; height: 1px; }
-.crosshair::after { left: 5px; top: 0; width: 1px; height: 11px; }
-
-.ch-tl { top: -6px; left: -6px; }
-.ch-tr { top: -6px; right: -6px; }
-.ch-bl { bottom: -6px; left: -6px; }
-.ch-br { bottom: -6px; right: -6px; }
-
-.artwork-caption {
-    position: absolute;
-    bottom: 10px;
-    left: 12px;
-    background: rgba(15, 23, 42, 0.86);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    color: #FFFFFF;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    padding: 4px 10px;
-    border-radius: 999px;
-}
-
-/* Hero Footer Row + Monochrome Frosted Metric Cards (Tabular Nums) */
-.hero-footer-row {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: minmax(250px, 1fr) minmax(300px, 1.05fr);
-    gap: var(--space-4);
-    align-items: end;
-    margin-top: var(--space-5);
-    padding-top: var(--space-3);
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-@media (max-width: 900px) {
-    .hero-footer-row {
-        grid-template-columns: 1fr;
-    }
-}
-
-.glass-stat-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
-    gap: var(--space-3);
-    align-items: stretch;
-}
-
-.glass-stat-card {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 14px;
-    padding: var(--space-3);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: var(--space-2);
-    min-width: 0;
-    transition: background-color var(--dur-med) var(--ease-standard),
-                border-color var(--dur-med) var(--ease-standard);
-}
-
-.glass-stat-card:hover {
-    background: rgba(30, 58, 95, 0.65);
-    border-color: rgba(147, 197, 253, 0.70);
-}
-
-.glass-stat-val {
-    font-family: var(--font-heading);
-    font-style: italic;
-    font-variant-numeric: tabular-nums;
-    font-size: clamp(1.65rem, 2.4vw, 2.15rem);
-    font-weight: 600;
-    line-height: 1.05;
-    color: #FFFFFF;
-}
-
-.glass-stat-foot {
+.pen-gallery-caption {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: var(--space-2);
-    font-size: 0.82rem;
-    color: #E2E8F0;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-muted);
 }
 
 /* ==========================================================================
-   SECTION BAR & ADAPTIVE SWISS MONOCHROME CARDS (Color-on-Interact)
+   SWISS 4-COLUMN FEATURE GRID (ui-ux-pro-max Feature-Rich Showcase Pattern)
+   ========================================================================== */
+.swiss-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    border-top: 1.5px solid var(--color-ink);
+    border-left: 1.5px solid var(--color-ink);
+    margin: 16px 0 28px 0;
+}
+
+.swiss-feature-cell {
+    background: var(--color-surface);
+    border-right: 1.5px solid var(--color-ink);
+    border-bottom: 1.5px solid var(--color-ink);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: background-color var(--dur) var(--ease);
+}
+
+.swiss-feature-cell:hover {
+    background: var(--color-primary-tint);
+}
+
+.swiss-feature-cell:hover .sf-num {
+    color: var(--color-accent);
+}
+
+.swiss-feature-cell:hover .sf-title {
+    color: var(--color-primary);
+}
+
+.sf-num {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--color-muted);
+    letter-spacing: 0.06em;
+    transition: color var(--dur) var(--ease);
+}
+
+.sf-title {
+    font-family: var(--font-heading);
+    font-size: 1.28rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-ink);
+    transition: color var(--dur) var(--ease);
+}
+
+.sf-desc {
+    font-size: 0.87rem;
+    color: var(--color-ink-2);
+    line-height: 1.55;
+}
+
+.sf-foot {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    padding-top: 8px;
+    border-top: 1px solid var(--color-border-soft);
+}
+
+/* ==========================================================================
+   3-TIER QUALITY GUIDE CARDS (Monochrome at Rest -> Semantic Color on Hover)
+   ========================================================================== */
+.tier-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 12px 0 28px 0;
+    align-items: stretch;
+}
+
+.tier-card {
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-ink);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.tier-card-hq:hover { background: #F0FDF4; border-color: #166534; }
+.tier-card-edit:hover { background: #FFFBEB; border-color: #B45309; }
+.tier-card-close:hover { background: #FEF2F2; border-color: #B91C1C; }
+
+.tier-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border: 1px solid var(--color-ink);
+    color: var(--color-ink);
+}
+
+.tier-title {
+    font-family: var(--font-heading);
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: var(--color-ink);
+}
+
+.tier-example {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    background: var(--color-paper);
+    border-left: 2px solid var(--color-ink);
+    padding: 8px 10px;
+    color: var(--color-ink-2);
+    line-height: 1.45;
+}
+
+/* ==========================================================================
+   SECTION HEADER & SHARED SWISS CARDS (Benchmark, Dataset, Analyzer, XAI)
    ========================================================================== */
 .section-bar {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: var(--space-2);
-    border-bottom: 1.5px solid var(--color-border-subtle);
-    padding-bottom: var(--space-2);
-    margin: var(--space-5) 0 var(--space-3) 0;
+    gap: 8px;
+    border-bottom: 2px solid var(--color-ink);
+    padding-bottom: 8px;
+    margin: 32px 0 16px 0;
 }
 
 .section-bar h2 {
     font-family: var(--font-heading) !important;
-    font-size: clamp(1.38rem, 2vw, 1.75rem);
+    font-size: clamp(1.4rem, 2vw, 1.8rem);
     font-weight: 700;
-    color: var(--color-foreground) !important;
+    color: var(--color-ink) !important;
     margin: 0;
 }
 
 .section-bar span {
-    font-size: 0.85rem;
-    color: var(--color-muted-foreground);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--color-muted);
 }
 
 .adaptive-mono-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: var(--space-3);
-    margin: var(--space-2) 0 var(--space-4) 0;
+    gap: 16px;
+    margin: 8px 0 24px 0;
     align-items: stretch;
 }
 
 .mono-card {
     background: var(--color-surface);
-    border: 1.5px solid var(--color-border-subtle);
-    border-radius: 14px;
+    border: 1.5px solid var(--color-ink);
     padding: 18px 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: var(--space-2);
+    gap: 8px;
     min-width: 0;
-    transition: background-color var(--dur-med) var(--ease-standard),
-                border-color var(--dur-med) var(--ease-standard);
+    transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 
 .mono-card:hover {
@@ -571,71 +599,68 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     color: var(--color-primary);
 }
 
-.mono-card-dark {
-    background: var(--color-surface-ink);
-    border-color: var(--color-surface-ink);
+.mono-card-inverted {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
     color: #FFFFFF;
 }
 
-.mono-card-dark .mc-label { color: #CBD5E1; }
-.mono-card-dark .mc-val { color: #FFFFFF; }
-.mono-card-dark .mc-sub { color: #E2E8F0; }
+.mono-card-inverted .mc-label { color: #CBD5E1; }
+.mono-card-inverted .mc-val { color: #FFFFFF; }
+.mono-card-inverted .mc-sub { color: #E2E8F0; }
 
-.mono-card-dark:hover {
+.mono-card-inverted:hover {
     background: var(--color-primary);
     border-color: var(--color-primary);
 }
 
-.mono-card-dark:hover .mc-val {
+.mono-card-inverted:hover .mc-val {
     color: #FDE68A;
 }
 
 .mc-label {
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-muted-foreground);
+    letter-spacing: 0.06em;
+    color: var(--color-muted);
 }
 
 .mc-val {
     font-family: var(--font-heading);
-    font-style: italic;
     font-variant-numeric: tabular-nums;
-    font-size: clamp(1.55rem, 2.2vw, 2rem);
+    font-size: clamp(1.6rem, 2.2vw, 2.05rem);
     font-weight: 700;
-    color: var(--color-foreground);
-    line-height: 1.12;
+    color: var(--color-ink);
+    line-height: 1.1;
     overflow-wrap: anywhere;
-    transition: color var(--dur-fast) var(--ease-standard);
+    transition: color var(--dur) var(--ease);
 }
 
 .mc-sub {
     font-size: 0.85rem;
-    color: #334155;
+    color: var(--color-ink-2);
     line-height: 1.5;
 }
 
-/* Verdict, Coach, & Case Grids */
+/* Verdict, Coach, & Error Analysis Cards */
 .paper-verdict-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: var(--space-3);
-    margin: var(--space-2) 0 var(--space-4) 0;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 8px 0 20px 0;
     align-items: stretch;
 }
 
 .paper-verdict {
-    border-radius: 16px;
     padding: 20px 22px;
-    border: 1.5px solid var(--color-border);
+    border: 1.5px solid var(--color-ink);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 10px;
     min-width: 0;
-    color: var(--color-foreground);
 }
 
 .verdict-top {
@@ -643,27 +668,26 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: var(--space-2);
+    gap: 8px;
 }
 
 .verdict-model {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #334155;
+    color: var(--color-ink-2);
 }
 
 .verdict-latency {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     background: #FFFFFF;
-    color: #334155;
+    color: var(--color-ink);
     border: 1px solid var(--color-border);
-    border-radius: 999px;
-    padding: 2px 10px;
+    padding: 2px 8px;
 }
 
 .verdict-badge {
@@ -675,44 +699,38 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 
 .progress-track {
     background: rgba(15, 23, 42, 0.12);
-    border-radius: 999px;
-    height: 8px;
+    height: 7px;
     width: 100%;
     overflow: hidden;
 }
 
 .progress-fill {
     height: 100%;
-    border-radius: 999px;
 }
 
 .coach-summary {
     background: var(--color-surface);
-    border: 1.5px solid var(--color-border-subtle);
-    border-radius: 16px;
-    padding: 20px 22px;
-    margin-bottom: var(--space-3);
-    color: var(--color-foreground);
+    border: 1.5px solid var(--color-ink);
+    padding: 18px 20px;
+    margin-bottom: 14px;
 }
 
 .coach-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 12px;
     align-items: stretch;
 }
 
 .coach-tile {
-    background: #FFFFFF;
-    border: 1.5px solid var(--color-border-subtle);
-    border-radius: 14px;
-    padding: 16px 18px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: 15px 16px;
     display: flex;
     flex-direction: column;
     gap: 6px;
     min-width: 0;
-    transition: border-color var(--dur-fast) var(--ease-standard),
-                background-color var(--dur-fast) var(--ease-standard);
+    transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 
 .coach-tile:hover {
@@ -724,22 +742,21 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: var(--space-2);
+    gap: 8px;
 }
 
 .coach-tile-title {
     font-size: 0.9rem;
     font-weight: 700;
-    color: var(--color-foreground);
+    color: var(--color-ink);
 }
 
 .status-pill {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
-    font-size: 0.72rem;
+    font-size: 0.71rem;
     font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 999px;
+    padding: 2px 8px;
     white-space: nowrap;
 }
 
@@ -750,22 +767,21 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 .case-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: var(--space-3);
+    gap: 16px;
     align-items: stretch;
-    margin-top: var(--space-2);
+    margin-top: 10px;
 }
 
 .case-tile {
     background: var(--color-surface);
-    border: 1.5px solid var(--color-border-subtle);
-    border-radius: 14px;
-    padding: 18px 20px;
+    border: 1px solid var(--color-border);
+    border-top: 2px solid var(--color-ink);
+    padding: 16px 18px;
     display: flex;
     flex-direction: column;
     gap: 8px;
     min-width: 0;
-    transition: border-color var(--dur-fast) var(--ease-standard),
-                background-color var(--dur-fast) var(--ease-standard);
+    transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 
 .case-tile:hover {
@@ -776,54 +792,51 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 .mono-callout {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-left: 4px solid var(--color-foreground);
-    border-radius: 10px;
-    padding: 14px 18px;
-    font-size: 0.92rem;
-    color: #1E293B;
+    border-left: 4px solid var(--color-ink);
+    padding: 13px 16px;
+    font-size: 0.9rem;
+    color: var(--color-ink-2);
     line-height: 1.6;
-    margin: var(--space-2) 0 var(--space-3) 0;
+    margin: 8px 0 16px 0;
 }
 
 .error-alert-box {
     background: #FEF2F2;
     border: 1.5px solid #FECACA;
     border-left: 4px solid #B91C1C;
-    border-radius: 10px;
     padding: 14px 18px;
     color: #7F1D1D;
     font-size: 0.92rem;
-    margin-bottom: var(--space-3);
+    margin-bottom: 16px;
 }
 
 /* ==========================================================================
-   INTERACTIVE STREAMLIT WIDGETS (Monochrome -> Scholarly Navy on Click/Focus)
+   INTERACTIVE STREAMLIT WIDGETS (Monochrome at Rest -> Scholarly Navy Active)
    ========================================================================== */
 div[data-testid="stForm"] {
     background: var(--color-surface);
-    border: 1.5px solid var(--color-border-subtle);
-    border-radius: 18px;
-    padding: 22px 24px;
+    border: 1.5px solid var(--color-ink);
+    border-radius: 4px;
+    padding: 20px 22px;
 }
 
 div[data-testid="stForm"] input,
 div[data-testid="stForm"] textarea {
-    background-color: #FFFFFF !important;
-    color: var(--color-foreground) !important;
+    background-color: var(--color-paper) !important;
+    color: var(--color-ink) !important;
     border: 1.5px solid var(--color-border) !important;
-    border-radius: 10px !important;
-    font-size: 0.95rem !important;
-    transition: border-color var(--dur-fast) var(--ease-standard),
-                box-shadow var(--dur-fast) var(--ease-standard) !important;
+    border-radius: 4px !important;
+    font-size: 0.94rem !important;
+    transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease) !important;
 }
 
 div[data-testid="stForm"] input:focus,
 div[data-testid="stForm"] textarea:focus {
+    background-color: #FFFFFF !important;
     border-color: var(--color-primary) !important;
     box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.16) !important;
 }
 
-/* Radio Pills: Monochrome at rest -> Scholarly Navy when selected */
 div[role="radiogroup"] {
     gap: 8px !important;
 }
@@ -831,17 +844,16 @@ div[role="radiogroup"] {
 div[role="radiogroup"] label[data-baseweb="radio"] {
     min-height: 44px;
     background: #FFFFFF;
-    border: 1.5px solid var(--color-border);
-    border-radius: 999px;
+    border: 1.5px solid var(--color-ink);
+    border-radius: 4px;
     padding: 6px 14px;
     cursor: pointer;
-    transition: background-color var(--dur-fast) var(--ease-standard),
-                border-color var(--dur-fast) var(--ease-standard);
+    transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 
 div[role="radiogroup"] label[data-baseweb="radio"]:hover {
-    border-color: var(--color-primary);
     background: var(--color-primary-tint);
+    border-color: var(--color-primary);
 }
 
 div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) {
@@ -854,13 +866,11 @@ div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) p {
     font-weight: 700 !important;
 }
 
-/* Expanders: Monochrome closed -> Scholarly Navy when clicked open */
 div[data-testid="stExpander"] {
-    background: #FFFFFF;
-    border: 1.5px solid var(--color-border-subtle) !important;
-    border-radius: 14px !important;
-    transition: border-color var(--dur-fast) var(--ease-standard),
-                box-shadow var(--dur-fast) var(--ease-standard);
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-border) !important;
+    border-radius: 4px !important;
+    transition: border-color var(--dur) var(--ease);
 }
 
 div[data-testid="stExpander"] summary {
@@ -870,7 +880,6 @@ div[data-testid="stExpander"] summary {
 
 div[data-testid="stExpander"]:has(details[open]) {
     border-color: var(--color-primary) !important;
-    box-shadow: 0 6px 20px rgba(30, 58, 95, 0.08);
 }
 
 div[data-testid="stExpander"]:has(details[open]) summary p {
@@ -878,24 +887,22 @@ div[data-testid="stExpander"]:has(details[open]) summary p {
     font-weight: 700 !important;
 }
 
-/* Sidebar */
 div[data-testid="stSidebar"] {
     background: var(--color-surface);
-    border-right: 1px solid var(--color-border-subtle);
+    border-right: 1.5px solid var(--color-ink);
 }
 
 .sb-status-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-2);
-    background: #FFFFFF;
+    gap: 8px;
+    background: var(--color-paper);
     border: 1px solid var(--color-border);
-    border-radius: 10px;
     padding: 10px 12px;
-    margin-bottom: var(--space-2);
+    margin-bottom: 8px;
     font-size: 0.84rem;
-    color: var(--color-foreground);
+    color: var(--color-ink);
 }
 
 .sb-dot {
@@ -906,7 +913,6 @@ div[data-testid="stSidebar"] {
     margin-right: 6px;
 }
 
-/* WCAG Reduced Motion Compliance */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
