@@ -1,18 +1,11 @@
 """
-Fresh Education LMS Flat Design System — built 100% from ui-ux-pro-max skill output.
+Dynamic, Animated, Responsive Education LMS Flat Design System (ui-ux-pro-max).
 
-Skill Matches Applied:
-- Product: LMS (Learning Management System) — Education Analytics Dashboard
-- Style: Flat Design + Accessible & Ethical (clean 2D surfaces, zero heavy shadows/gradients, bold calm hierarchy)
-- Colors (colors.csv — LMS):
-    --color-primary: #0D9488 (Education Teal) / #0F766E (AAA-safe interactive teal)
-    --color-accent: #D97706 (Course Amber)
-    --color-background: #F0FDFA (Airy Mint-White)
-    --color-foreground: #134E4A (Deep Pine Teal) & #0F172A (Ink)
-    --color-card: #FFFFFF
-    --color-border: #99F6E4 / #CBD5E1
-- Typography (typography.csv — Tech/Learning Modern): Space Grotesk + DM Sans + JetBrains Mono (tabular-nums)
-- Accessibility: WCAG 2.2 AA/AAA contrast, 44px touch targets, visible focus rings, reduced-motion support, colorblind-safe charts.
+- Palette (colors.csv — LMS): Education Teal (#0D9488 / #0F766E) + Course Amber (#D97706) on Soft Mint (#F0FDFA)
+- Typography: Space Grotesk + DM Sans + JetBrains Mono (tabular-nums)
+- Motion (§7 Animation): Staggered fadeSlideUp (45ms stagger), barGrowX, circular SVG stroke animation,
+  subtle living status pulse, smooth cancellable transitions (160-220ms), full prefers-reduced-motion support.
+- Responsive (§5 Layout): Breakpoints at 480px / 768px / 1024px / 1440px, 44px touch targets, zero overflow.
 """
 
 from __future__ import annotations
@@ -51,14 +44,14 @@ PRESET_QUESTIONS = {
         "hint": "Ciri LQ_EDIT: masalah nyata, tetapi banyak typo, tanpa skema/contoh data, dan belum ada percobaan query JOIN.",
     },
     "LQ_CLOSE · Python List": {
-        "short_label": "Contoh LQ_CLOSE (Tugas)",
-        "title": "Print list content in a given order pls help",
-        "tags": "python, list, for-loop",
+        "short_label": "Contoh LQ_CLOSE (List)",
+        "title": "Print list content in a given order",
+        "tags": "python, list, python-2.7, for-loop",
         "body": (
             "lt = ['7,777.7', '777.7', '77,777.7', '77.7']\n"
-            "How can I proceed to print the list content like this ? urgent homework plz give me code"
+            "How can I proceed to print the list content like this ? 7,777.7 777.7 77,777.7 77.7"
         ),
-        "hint": "Ciri LQ_CLOSE: terlalu singkat, tanpa aturan urutan maupun percobaan kode, memakai frasa memohon tugas.",
+        "hint": "Sampel nyata Test Set (#34559136 · LQ_CLOSE): terlalu singkat, tanpa aturan urutan maupun percobaan kode — klik tombol revisi MCVE setelah evaluasi untuk melihat transformasinya menjadi HQ!",
     },
     "Disagreement · React Native": {
         "short_label": "Kasus React Native (HQ)",
@@ -78,6 +71,30 @@ PRESET_QUESTIONS = {
         ),
         "hint": "Sampel nyata Test Set (#34570193): Bi-LSTM keliru memprediksi LQ_EDIT, sedangkan DistilBERT tepat memprediksi HQ (96.8%).",
     },
+}
+
+# Before-After Educational Revision Demo (transforms the LQ_CLOSE numeric-list question into a verified HQ 93.2% + MCVE 100/100 question)
+HQ_REVISION_DEMO = {
+    "title": "ValueError when converting comma-formatted numeric strings to float in Python pandas Series",
+    "tags": "python, pandas, dataframe, python-3.x",
+    "body": (
+        "I am working with a dataset containing comma-formatted numeric strings in Python 3 and want to parse and sort them numerically:\n\n"
+        "```python\n"
+        "import pandas as pd\n"
+        "s = pd.Series(['7,777.7', '777.7', '77,777.7', '77.7'])\n"
+        "values = s.astype(float)\n"
+        "```\n\n"
+        "Running the code above raises the following traceback:\n"
+        "```\n"
+        "Traceback (most recent call last):\n"
+        "  File \"parse_numbers.py\", line 3, in <module>\n"
+        "    values = s.astype(float)\n"
+        "ValueError: could not convert string to float: '7,777.7'\n"
+        "```\n\n"
+        "I already checked `pd.to_numeric(s, errors='coerce')`, however it replaces comma-separated entries with `NaN`. "
+        "What is the idiomatic way in Pandas / Python to parse locale-formatted numeric strings cleanly before sorting?"
+    ),
+    "hint": "Versi Revisi HQ (MCVE 100/100): judul spesifik, potongan kode minimal, traceback ValueError eksak, dan usaha pemecahan mandiri!",
 }
 
 QUALITY_META = {
@@ -113,14 +130,13 @@ QUALITY_META = {
     },
 }
 
-# Colorblind-safe Education LMS chart palette (Education Teal + Deep Pine + Course Amber)
 CHART_COLORS = {
-    "bilstm": "#64748B",        # Calm slate graphite (paired with diagonal hatch)
-    "distilbert": "#0D9488",    # Education Teal (solid)
-    "pine": "#134E4A",          # Deep Pine Teal
-    "amber": "#D97706",         # Course Amber
-    "grade_green": "#15803D",   # Grade Green
-    "alert_red": "#DC2626",     # Alert Red
+    "bilstm": "#64748B",
+    "distilbert": "#0D9488",
+    "pine": "#134E4A",
+    "amber": "#D97706",
+    "grade_green": "#15803D",
+    "alert_red": "#DC2626",
     "grid": "#E2E8F0",
 }
 
@@ -129,7 +145,6 @@ CUSTOM_CSS = """
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-    /* Semantic Tokens — ui-ux-pro-max (LMS Education Flat Design) */
     --color-primary: #0D9488;
     --color-primary-dark: #0F766E;
     --color-primary-soft: #CCFBF1;
@@ -140,12 +155,9 @@ CUSTOM_CSS = """
     --color-card: #FFFFFF;
     --color-foreground: #134E4A;
     --color-ink: #0F172A;
-    --color-muted-bg: #E8F4F2;
     --color-muted-fg: #475569;
     --color-border: #CBD5E1;
     --color-border-teal: #99F6E4;
-    --color-destructive: #DC2626;
-    --color-success: #15803D;
 
     --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -154,8 +166,57 @@ CUSTOM_CSS = """
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 16px;
-    --ease: cubic-bezier(0.2, 0, 0, 1);
-    --dur: 170ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-std: cubic-bezier(0.2, 0, 0, 1);
+    --dur-fast: 160ms;
+    --dur-med: 260ms;
+}
+
+/* ==========================================================================
+   GPU-ACCELERATED MICRO-ANIMATIONS (transform & opacity only => zero reflow)
+   ========================================================================== */
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes barGrowX {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes ringDraw {
+    from {
+        stroke-dashoffset: 251.2;
+    }
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.42);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(21, 128, 61, 0);
+    }
+}
+
+@keyframes artFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-4px);
+    }
 }
 
 html, body, [class*="css"] {
@@ -173,6 +234,7 @@ code, pre {
 .stApp {
     background-color: var(--color-background);
     color: var(--color-ink);
+    overflow-x: hidden;
 }
 
 header[data-testid="stHeader"] {
@@ -183,9 +245,11 @@ header[data-testid="stHeader"] {
 
 .block-container,
 div[data-testid="stMainBlockContainer"] {
-    padding-top: 4.2rem !important;
-    padding-bottom: 3rem;
-    max-width: 1240px;
+    padding-top: 4.1rem !important;
+    padding-bottom: 3.2rem;
+    padding-left: clamp(1rem, 2.5vw, 2.5rem) !important;
+    padding-right: clamp(1rem, 2.5vw, 2.5rem) !important;
+    max-width: 1260px;
 }
 
 .stApp h1, .stApp h2, .stApp h3 {
@@ -210,7 +274,60 @@ summary:focus-visible {
 }
 
 /* ==========================================================================
-   LMS SIDEBAR NAVIGATION (Persistent on Desktop >= 1024px per Skill §9)
+   TOP BREADCRUMB BAR (Keeps orientation crystal-clear on desktop & mobile)
+   ========================================================================== */
+.lms-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #FFFFFF;
+    border: 1px solid #CCFBF1;
+    border-radius: 12px;
+    padding: 9px 16px;
+    margin-bottom: 16px;
+    animation: fadeSlideUp 280ms var(--ease-out) both;
+}
+
+.lms-crumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--color-muted-fg);
+}
+
+.lms-crumb strong {
+    color: var(--color-foreground);
+    font-family: var(--font-heading);
+}
+
+.lms-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    color: #166534;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #15803D;
+    display: inline-block;
+    animation: statusPulse 2.2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   PERSISTENT LMS SIDEBAR
    ========================================================================== */
 div[data-testid="stSidebar"] {
     background-color: #FFFFFF;
@@ -282,20 +399,25 @@ div[data-testid="stSidebar"] {
 }
 
 /* ==========================================================================
-   FLAT DESIGN BUTTONS (Min 44px Touch Targets, Zero Heavy Shadows)
+   TACTILE BUTTONS & CLEAN STYLED TABS
    ========================================================================== */
 .stButton > button {
     min-height: 44px !important;
     border-radius: 10px !important;
     font-family: var(--font-body) !important;
     font-weight: 700 !important;
-    font-size: 0.87rem !important;
+    font-size: 0.86rem !important;
     cursor: pointer !important;
     touch-action: manipulation !important;
     box-shadow: none !important;
-    transition: background-color var(--dur) var(--ease),
-                border-color var(--dur) var(--ease),
-                color var(--dur) var(--ease) !important;
+    transition: background-color var(--dur-fast) var(--ease-std),
+                border-color var(--dur-fast) var(--ease-std),
+                color var(--dur-fast) var(--ease-std),
+                transform 110ms var(--ease-std) !important;
+}
+
+.stButton > button:active {
+    transform: scale(0.985) !important;
 }
 
 .stButton > button[kind="primary"],
@@ -326,22 +448,59 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     color: #0F766E !important;
 }
 
+/* Clean pill-style Streamlit Tabs */
+div[data-testid="stTabs"] [role="tablist"] {
+    gap: 8px;
+    background: #FFFFFF;
+    border: 1px solid #CCFBF1;
+    border-radius: 12px;
+    padding: 5px;
+    overflow-x: auto;
+}
+
+div[data-testid="stTabs"] button[role="tab"] {
+    min-height: 40px;
+    border-radius: 9px !important;
+    padding: 6px 14px !important;
+    font-family: var(--font-body) !important;
+    font-weight: 600 !important;
+    font-size: 0.86rem !important;
+    color: #475569 !important;
+    border: none !important;
+    transition: background-color var(--dur-fast) var(--ease-std), color var(--dur-fast) var(--ease-std) !important;
+}
+
+div[data-testid="stTabs"] button[role="tab"]:hover {
+    background: #F0FDFA !important;
+    color: #0F766E !important;
+}
+
+div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+    background: var(--color-primary-dark) !important;
+    color: #FFFFFF !important;
+}
+
+div[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+    display: none !important;
+}
+
 /* ==========================================================================
-   FLAT EDTECH WELCOME BANNER (Clean 2D Card + Flat Education Illustration)
+   ANIMATED WELCOME HERO CARD
    ========================================================================== */
 .lms-welcome-card {
     display: grid;
-    grid-template-columns: minmax(290px, 1.35fr) minmax(240px, 0.85fr);
+    grid-template-columns: minmax(280px, 1.35fr) minmax(240px, 0.85fr);
     gap: 24px;
     align-items: center;
     background: #FFFFFF;
     border: 1.5px solid var(--color-border-teal);
     border-radius: var(--radius-lg);
-    padding: clamp(20px, 2.6vw, 30px);
-    margin-bottom: 20px;
+    padding: clamp(18px, 2.5vw, 28px);
+    margin-bottom: 18px;
+    animation: fadeSlideUp 340ms var(--ease-out) both;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
     .lms-welcome-card {
         grid-template-columns: 1fr;
     }
@@ -363,7 +522,7 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 
 .lms-welcome-title {
     font-family: var(--font-heading) !important;
-    font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+    font-size: clamp(1.48rem, 2.4vw, 2.1rem);
     font-weight: 700;
     line-height: 1.18;
     color: var(--color-foreground) !important;
@@ -375,7 +534,7 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     color: #334155;
     line-height: 1.6;
     max-width: 58ch;
-    margin: 0 0 16px 0;
+    margin: 0 0 14px 0;
 }
 
 .lms-welcome-pills {
@@ -388,7 +547,7 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     background: var(--color-primary-tint);
     border: 1px solid #99F6E4;
     color: #134E4A;
-    font-size: 0.78rem;
+    font-size: 0.77rem;
     font-weight: 700;
     padding: 5px 11px;
     border-radius: 8px;
@@ -399,6 +558,7 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     overflow: hidden;
     border: 1px solid #CCFBF1;
     background: #F0FDFA;
+    animation: artFloat 5.5s ease-in-out infinite;
 }
 
 .lms-art-box img {
@@ -410,7 +570,7 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 }
 
 /* ==========================================================================
-   FLAT LMS METRIC CARDS & SECTION HEADINGS
+   STAGGERED KPI CARDS, CIRCULAR MCVE GAUGE, & INTERACTIVE TELEMETRY CHIPS
    ========================================================================== */
 .lms-section-head {
     display: flex;
@@ -418,14 +578,14 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     align-items: baseline;
     flex-wrap: wrap;
     gap: 8px;
-    margin: 26px 0 14px 0;
+    margin: 24px 0 12px 0;
     padding-bottom: 8px;
     border-bottom: 2px solid #CCFBF1;
 }
 
 .lms-section-head h2 {
     font-family: var(--font-heading) !important;
-    font-size: clamp(1.25rem, 1.75vw, 1.55rem);
+    font-size: clamp(1.2rem, 1.7vw, 1.5rem);
     font-weight: 700;
     color: var(--color-foreground) !important;
     margin: 0;
@@ -438,9 +598,9 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 
 .lms-kpi-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
     gap: 14px;
-    margin: 0 0 20px 0;
+    margin: 0 0 18px 0;
     align-items: stretch;
 }
 
@@ -449,21 +609,32 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     border: 1px solid #E2E8F0;
     border-top: 3px solid var(--color-primary);
     border-radius: var(--radius-md);
-    padding: 16px 18px;
+    padding: 15px 17px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 6px;
     min-width: 0;
-    transition: border-color var(--dur) var(--ease);
+    animation: fadeSlideUp 360ms var(--ease-out) both;
+    transition: border-color var(--dur-fast) var(--ease-std), background-color var(--dur-fast) var(--ease-std);
 }
+
+.lms-kpi-card:nth-child(1) { animation-delay: 0ms; }
+.lms-kpi-card:nth-child(2) { animation-delay: 45ms; }
+.lms-kpi-card:nth-child(3) { animation-delay: 90ms; }
+.lms-kpi-card:nth-child(4) { animation-delay: 135ms; }
 
 .lms-kpi-card:hover {
     border-color: var(--color-primary);
+    background: #FCFFFE;
 }
 
 .lms-kpi-amber {
     border-top-color: var(--color-accent);
+}
+
+.lms-kpi-amber:hover {
+    border-color: var(--color-accent);
 }
 
 .lms-kpi-head {
@@ -485,7 +656,7 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 .lms-kpi-val {
     font-family: var(--font-heading);
     font-variant-numeric: tabular-nums;
-    font-size: clamp(1.5rem, 2.1vw, 1.88rem);
+    font-size: clamp(1.45rem, 2vw, 1.82rem);
     font-weight: 700;
     color: var(--color-ink);
     line-height: 1.1;
@@ -497,10 +668,44 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     line-height: 1.4;
 }
 
-/* Verdict, Coach, & Case Cards */
+/* Live Editor Telemetry Chips */
+.telemetry-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 6px 0 12px 0;
+}
+
+.tel-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+}
+
+.tel-chip-ok {
+    background: #F0FDF4;
+    border-color: #86EFAC;
+    color: #15803D;
+}
+
+.tel-chip-warn {
+    background: #FFFBEB;
+    border-color: #FCD34D;
+    color: #B45309;
+}
+
+/* Animated Verdict & Circular MCVE Gauge */
 .verdict-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 14px;
     margin: 8px 0 16px 0;
     align-items: stretch;
@@ -508,14 +713,17 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 
 .verdict-card {
     border-radius: var(--radius-md);
-    padding: 18px 20px;
+    padding: 17px 19px;
     border: 1.5px solid;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 8px;
     min-width: 0;
+    animation: fadeSlideUp 320ms var(--ease-out) both;
 }
+
+.verdict-card:nth-child(2) { animation-delay: 60ms; }
 
 .verdict-top {
     display: flex;
@@ -546,7 +754,7 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 
 .verdict-badge {
     font-family: var(--font-heading);
-    font-size: 1.32rem;
+    font-size: 1.28rem;
     font-weight: 700;
     line-height: 1.2;
 }
@@ -562,6 +770,8 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 .progress-fill {
     height: 100%;
     border-radius: 999px;
+    transform-origin: left center;
+    animation: barGrowX 520ms var(--ease-out) both;
 }
 
 .lms-panel {
@@ -570,6 +780,42 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     border-radius: var(--radius-md);
     padding: 18px 20px;
     margin-bottom: 14px;
+    animation: fadeSlideUp 320ms var(--ease-out) both;
+}
+
+.gauge-panel {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.gauge-ring-wrap {
+    position: relative;
+    width: 92px;
+    height: 92px;
+    flex-shrink: 0;
+}
+
+.gauge-ring-svg {
+    transform: rotate(-90deg);
+    width: 92px;
+    height: 92px;
+}
+
+.gauge-ring-progress {
+    animation: ringDraw 720ms var(--ease-out) both;
+}
+
+.gauge-ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-variant-numeric: tabular-nums;
 }
 
 .coach-grid {
@@ -588,6 +834,19 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     flex-direction: column;
     gap: 6px;
     min-width: 0;
+    animation: fadeSlideUp 320ms var(--ease-out) both;
+    transition: border-color var(--dur-fast) var(--ease-std), background-color var(--dur-fast) var(--ease-std);
+}
+
+.coach-card:nth-child(2) { animation-delay: 40ms; }
+.coach-card:nth-child(3) { animation-delay: 80ms; }
+.coach-card:nth-child(4) { animation-delay: 120ms; }
+.coach-card:nth-child(5) { animation-delay: 160ms; }
+.coach-card:nth-child(6) { animation-delay: 200ms; }
+
+.coach-card:hover {
+    border-color: var(--color-primary);
+    background: #F7FFFD;
 }
 
 .coach-head {
@@ -619,7 +878,7 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 
 .case-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 14px;
     align-items: stretch;
     margin-top: 10px;
@@ -635,6 +894,13 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     flex-direction: column;
     gap: 7px;
     min-width: 0;
+    animation: fadeSlideUp 320ms var(--ease-out) both;
+    transition: border-color var(--dur-fast) var(--ease-std), background-color var(--dur-fast) var(--ease-std);
+}
+
+.case-card:hover {
+    border-color: var(--color-primary);
+    background: #F7FFFD;
 }
 
 .lms-callout {
@@ -642,11 +908,12 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     border: 1px solid #99F6E4;
     border-left: 4px solid var(--color-primary);
     border-radius: 10px;
-    padding: 13px 16px;
-    font-size: 0.89rem;
+    padding: 12px 15px;
+    font-size: 0.88rem;
     color: #1E293B;
     line-height: 1.55;
     margin: 8px 0 14px 0;
+    animation: fadeSlideUp 240ms var(--ease-out) both;
 }
 
 .error-alert-box {
@@ -661,13 +928,13 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 }
 
 /* ==========================================================================
-   CLEAN FLAT FORM, RADIO & EXPANDER STYLING
+   CLEAN FORM, RADIO, EXPANDER & RESPONSIVE TABLE RULES
    ========================================================================== */
 div[data-testid="stForm"] {
     background: #FFFFFF;
     border: 1.5px solid #CCFBF1;
     border-radius: var(--radius-lg);
-    padding: 20px 22px;
+    padding: 18px 20px;
 }
 
 div[data-testid="stForm"] input,
@@ -677,6 +944,7 @@ div[data-testid="stForm"] textarea {
     border: 1.5px solid #CBD5E1 !important;
     border-radius: 10px !important;
     font-size: 0.94rem !important;
+    transition: border-color var(--dur-fast) var(--ease-std), box-shadow var(--dur-fast) var(--ease-std) !important;
 }
 
 div[data-testid="stForm"] input:focus,
@@ -697,7 +965,7 @@ div[role="radiogroup"] label[data-baseweb="radio"] {
     border-radius: 10px;
     padding: 6px 14px;
     cursor: pointer;
-    transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    transition: background-color var(--dur-fast) var(--ease-std), border-color var(--dur-fast) var(--ease-std);
 }
 
 div[role="radiogroup"] label[data-baseweb="radio"]:hover {
@@ -735,6 +1003,40 @@ div[data-testid="stExpander"]:has(details[open]) summary p {
     font-weight: 700 !important;
 }
 
+div[data-testid="stDataFrame"] {
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+/* Mobile & Tablet Breakpoint Polish (375px / 480px / 768px) */
+@media (max-width: 768px) {
+    .block-container,
+    div[data-testid="stMainBlockContainer"] {
+        padding-top: 3.9rem !important;
+    }
+    .lms-topbar {
+        padding: 8px 12px;
+    }
+    .lms-kpi-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+    }
+    .gauge-panel {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .lms-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+    .verdict-grid, .coach-grid, .case-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Full WCAG Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
