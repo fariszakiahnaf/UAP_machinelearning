@@ -1,4 +1,13 @@
-"""Monochrome Black & White Editorial Design System with Color-on-Click Interactive States (Zero Neon)."""
+"""
+Swiss Minimalist Academic Design System (derived via ui-ux-pro-max skill).
+
+- Style: Minimalism & Swiss Style (Monochrome Black & White at rest)
+- Active / Clicked Feature Palette: Academic Journal / Scholarly Publishing
+  (--color-primary: #1E3A5F Scholarly Navy, --color-accent: #B45309 Citation Gold)
+- Typography: Academic/Research pairing (Crimson Pro + Atkinson Hyperlegible + JetBrains Mono)
+- Accessibility: WCAG 2.2 AA/AAA contrast (>= 7:1 body), 44px targets, visible focus rings,
+  prefers-reduced-motion support, tabular-nums, non-color-only status indicators.
+"""
 
 from __future__ import annotations
 
@@ -67,195 +76,236 @@ PRESET_QUESTIONS = {
     },
 }
 
-# Color-on-Result semantic badges (subtle, refined ink tones — zero neon)
+# WCAG AA/AAA semantic tokens for prediction outcomes (non-color-only via explicit status code)
 QUALITY_META = {
     "HQ": {
+        "code": "GRADE A",
         "badge": "HQ · Berkualitas Tinggi",
         "short_id": "Berkualitas Tinggi",
-        "color": "#1B5E3A",
-        "bg": "#F2F8F4",
-        "border": "#C5DFCE",
-        "bar": "#2D7A50",
+        "color": "#166534",
+        "bg": "#F0FDF4",
+        "border": "#BBF7D0",
+        "bar": "#166534",
         "summary": "Pertanyaan terstruktur, spesifik, memuat konteks teknis yang jelas, dan siap dijawab.",
     },
     "LQ_EDIT": {
+        "code": "REVISI",
         "badge": "LQ_EDIT · Perlu Perbaikan",
         "short_id": "Perlu Perbaikan",
-        "color": "#855213",
-        "bg": "#FCF8F0",
-        "border": "#E8D6B5",
-        "bar": "#B87A2B",
+        "color": "#92400E",
+        "bg": "#FFFBEB",
+        "border": "#FDE68A",
+        "bar": "#B45309",
         "summary": "Inti pertanyaan dapat dipahami, tetapi masih memerlukan penyuntingan struktur, kode, atau kejelasan detail.",
     },
     "LQ_CLOSE": {
+        "code": "RISIKO TUTUP",
         "badge": "LQ_CLOSE · Berisiko Ditutup",
         "short_id": "Berisiko Ditutup",
-        "color": "#8E2D2A",
-        "bg": "#FCF3F2",
-        "border": "#E6C4C2",
-        "bar": "#B54540",
+        "color": "#991B1B",
+        "bg": "#FEF2F2",
+        "border": "#FECACA",
+        "bar": "#B91C1C",
         "summary": "Pertanyaan terlalu umum, minim pesan error/kode reproduksi, atau belum menunjukkan usaha mandiri.",
     },
 }
 
-# Monochrome-first Plotly palette with restrained royal-ink accent
+# Colorblind-safe Swiss Academic chart palette (Navy + Graphite + Citation Amber)
 CHART_COLORS = {
-    "bilstm": "#8A8D94",       # Cool graphite gray
-    "distilbert": "#111113",   # Deep matte ink black
-    "active_accent": "#1D4ED8",# Refined royal ink blue (active highlight)
-    "ochre": "#B87A2B",        # Warm ochre
-    "sage": "#2D7A50",         # Deep sage
-    "brick": "#B54540",        # Muted brick
-    "ink": "#111113",
-    "grid": "#EAEAEF",
+    "bilstm": "#64748B",        # Slate graphite (paired with diagonal hatch pattern)
+    "distilbert": "#0F172A",    # Deep academic ink black
+    "primary_navy": "#1E3A5F",  # Scholarly Navy (active accent / positive LIME)
+    "citation_gold": "#B45309", # Citation Amber (contrast accent / negative LIME)
+    "muted_slate": "#94A3B8",
+    "grid": "#E2E8F0",
 }
 
 CUSTOM_CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-    --bg-white: #FFFFFF;
-    --bg-paper: #F7F7F8;
-    --bg-ink: #111113;
-    --bg-ink-soft: #1B1B1F;
-    --ink: #111113;
-    --ink-2: #52525B;
-    --ink-3: #71717A;
-    --border-light: #E4E4E7;
-    --border-dark: #27272A;
-    --active-blue: #1D4ED8;
-    --active-blue-dark: #1E40AF;
-    --active-tint: #EFF4FF;
-    --active-border: #BFDBFE;
+    /* Semantic Tokens — ui-ux-pro-max (Minimalism & Swiss + Academic Journal) */
+    --color-background: #FFFFFF;
+    --color-surface: #F8FAFC;
+    --color-surface-ink: #0F172A;
+    --color-foreground: #0F172A;
+    --color-muted-foreground: #475569;
+    --color-border: #CBD5E1;
+    --color-border-subtle: #E2E8F0;
+
+    /* Color-on-Click / Active Academic Accents (WCAG AAA contrast >= 7:1 on white) */
+    --color-primary: #1E3A5F;
+    --color-primary-hover: #152B47;
+    --color-primary-tint: #EEF4FA;
+    --color-on-primary: #FFFFFF;
+    --color-accent: #B45309;
+    --color-accent-tint: #FEF7EC;
+    --color-destructive: #B91C1C;
+    --color-ring: #1E3A5F;
+
+    /* Typography Tokens */
+    --font-heading: 'Crimson Pro', Georgia, serif;
+    --font-body: 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* 8px Spacing Scale */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 16px;
+    --space-4: 24px;
+    --space-5: 32px;
+    --space-6: 48px;
+
+    /* Shared Motion Tokens (150-240ms, zero layout-shift transforms) */
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --dur-fast: 160ms;
+    --dur-med: 220ms;
 }
 
 html, body, [class*="css"] {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    color: var(--ink);
+    font-family: var(--font-body);
+    color: var(--color-foreground);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
 }
 
 code, pre {
-    font-family: 'JetBrains Mono', monospace !important;
+    font-family: var(--font-mono) !important;
 }
 
 .stApp {
-    background-color: var(--bg-white);
-    color: var(--ink);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
 }
 
-/* Crisp white Streamlit header that never blurs or covers navbar */
+/* Fixed Streamlit Cloud Header Clearance */
 header[data-testid="stHeader"] {
     background: #FFFFFF !important;
     backdrop-filter: none !important;
-    border-bottom: 1px solid #EFEFF2;
+    border-bottom: 1px solid var(--color-border-subtle);
 }
 
-/* Generous top offset so navbar sits cleanly below Streamlit Cloud's fixed bar */
 .block-container,
 div[data-testid="stMainBlockContainer"] {
     padding-top: 4.5rem !important;
-    padding-bottom: 3rem;
-    max-width: 1220px;
+    padding-bottom: var(--space-6);
+    max-width: 1200px;
 }
 
-.stApp h1, .stApp h2, .stApp h3, .stApp h4 {
-    color: var(--ink);
+/* Accessible Heading Hierarchy & Balanced Wrapping */
+.stApp h1, .stApp h2, .stApp h3 {
+    font-family: var(--font-heading);
+    color: var(--color-foreground);
+    text-wrap: balance;
 }
 
 .stApp p, .stApp li, .stApp label {
-    color: var(--ink-2);
+    color: #334155;
+    line-height: 1.6;
+}
+
+/* WCAG 2.2 AAA Visible Focus Ring on Every Interactive Control */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--color-ring) !important;
+    outline-offset: 2px !important;
 }
 
 /* ==========================================================================
-   TOP NAVIGATION BAR (Monochrome Default -> Color on Active / Click / Hover)
+   TOP NAVIGATION BAR (Monochrome Default -> Scholarly Navy When Active/Clicked)
    ========================================================================== */
 .top-brand-serif {
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: 1.2rem;
+    font-family: var(--font-heading);
+    font-size: 1.38rem;
     font-weight: 700;
     letter-spacing: 0.04em;
-    color: #111113;
+    color: var(--color-foreground);
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.35rem 0.1rem;
+    gap: var(--space-2);
+    min-height: 44px;
 }
 
-/* Inactive / Default Buttons: Pure Black & White Monochrome */
 .stButton > button {
+    min-height: 44px !important;
     border-radius: 999px !important;
-    font-weight: 600 !important;
-    font-size: 0.84rem !important;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease !important;
+    font-family: var(--font-body) !important;
+    font-weight: 700 !important;
+    font-size: 0.875rem !important;
+    cursor: pointer !important;
+    touch-action: manipulation !important;
     box-shadow: none !important;
+    transition: background-color var(--dur-fast) var(--ease-standard),
+                border-color var(--dur-fast) var(--ease-standard),
+                color var(--dur-fast) var(--ease-standard),
+                box-shadow var(--dur-fast) var(--ease-standard) !important;
 }
 
+/* Resting Monochrome Buttons */
 .stButton > button[kind="secondary"] {
     background-color: #FFFFFF !important;
-    border: 1px solid #D4D4D8 !important;
-    color: #111113 !important;
+    border: 1.5px solid var(--color-border) !important;
+    color: var(--color-foreground) !important;
 }
 
 .stButton > button[kind="secondary"]:hover {
-    background-color: var(--active-tint) !important;
-    border-color: var(--active-blue) !important;
-    color: var(--active-blue) !important;
+    background-color: var(--color-primary-tint) !important;
+    border-color: var(--color-primary) !important;
+    color: var(--color-primary) !important;
 }
 
-.stButton > button[kind="secondary"]:active,
-.stButton > button[kind="secondary"]:focus {
-    background-color: var(--active-blue) !important;
-    border-color: var(--active-blue) !important;
-    color: #FFFFFF !important;
-    transform: scale(0.98);
+.stButton > button[kind="secondary"]:active {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+    color: var(--color-on-primary) !important;
 }
 
-/* Active / Clicked Feature State (type="primary"): Lights Up in Editorial Royal Ink Blue */
+/* Active / Clicked Feature State (Scholarly Navy — 11.4:1 AAA contrast) */
 .stButton > button[kind="primary"],
 div[data-testid="stFormSubmitButton"] > button {
-    background-color: var(--active-blue) !important;
-    border: 1px solid var(--active-blue) !important;
-    color: #FFFFFF !important;
+    min-height: 44px !important;
+    background-color: var(--color-primary) !important;
+    border: 1.5px solid var(--color-primary) !important;
+    color: var(--color-on-primary) !important;
     border-radius: 999px !important;
-    font-weight: 600 !important;
-    padding: 0.52rem 1.2rem !important;
-    box-shadow: 0 6px 18px rgba(29, 78, 216, 0.22) !important;
+    font-weight: 700 !important;
+    padding: 0.5rem 1.25rem !important;
+    box-shadow: 0 4px 14px rgba(30, 58, 95, 0.22) !important;
 }
 
 .stButton > button[kind="primary"]:hover,
 div[data-testid="stFormSubmitButton"] > button:hover {
-    background-color: var(--active-blue-dark) !important;
-    border-color: var(--active-blue-dark) !important;
-}
-
-.stButton > button[kind="primary"]:active,
-div[data-testid="stFormSubmitButton"] > button:active {
-    transform: scale(0.98);
+    background-color: var(--color-primary-hover) !important;
+    border-color: var(--color-primary-hover) !important;
 }
 
 /* ==========================================================================
-   FRAMED MONOCHROME EDITORIAL HERO STAGE (Inspired by Reference Composition)
+   FRAMED MONOCHROME SWISS ACADEMIC HERO STAGE (Fountain Pen & Ink Artwork)
    ========================================================================== */
 .hero-stage {
     position: relative;
-    border: 1.5px solid #111113;
-    border-radius: 26px;
+    border: 1.5px solid #0F172A;
+    border-radius: 24px;
     overflow: hidden;
     background:
-        radial-gradient(circle at 72% 48%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 34%, rgba(17, 17, 19, 0) 60%),
-        linear-gradient(135deg, #111113 0%, #1C1C20 55%, #121215 100%);
-    padding: clamp(1.5rem, 2.8vw, 2.45rem) clamp(1.45rem, 3vw, 2.65rem);
-    margin: 0.45rem 0 1.35rem 0;
-    box-shadow: 0 22px 52px rgba(17, 17, 19, 0.14);
+        radial-gradient(circle at 72% 45%, rgba(255, 255, 255, 0.10) 0%, rgba(15, 23, 42, 0) 58%),
+        linear-gradient(135deg, #0D1117 0%, #161B22 55%, #0F141B 100%);
+    padding: clamp(24px, 3vw, 40px) clamp(24px, 3.2vw, 44px);
+    margin: var(--space-2) 0 var(--space-4) 0;
 }
 
-/* Architectural monochrome blueprint lines */
 .hero-grid-v1 {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 45%;
+    left: 46%;
     width: 1px;
     background: rgba(255, 255, 255, 0.11);
     pointer-events: none;
@@ -265,7 +315,7 @@ div[data-testid="stFormSubmitButton"] > button:active {
     position: absolute;
     top: 0;
     bottom: 0;
-    right: 18%;
+    right: 17%;
     width: 1px;
     background: rgba(255, 255, 255, 0.08);
     pointer-events: none;
@@ -275,7 +325,7 @@ div[data-testid="stFormSubmitButton"] > button:active {
     position: absolute;
     left: 0;
     right: 0;
-    top: 25%;
+    top: 24%;
     height: 1px;
     background: rgba(255, 255, 255, 0.09);
     pointer-events: none;
@@ -285,8 +335,8 @@ div[data-testid="stFormSubmitButton"] > button:active {
     position: relative;
     z-index: 2;
     display: grid;
-    grid-template-columns: minmax(280px, 1.05fr) minmax(290px, 1.0fr);
-    gap: clamp(1.2rem, 2.6vw, 2.4rem);
+    grid-template-columns: minmax(280px, 1.05fr) minmax(290px, 1fr);
+    gap: clamp(20px, 3vw, 40px);
     align-items: center;
 }
 
@@ -300,55 +350,54 @@ div[data-testid="stFormSubmitButton"] > button:active {
 }
 
 .hero-kicker {
-    font-size: 0.72rem;
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: rgba(255, 255, 255, 0.62);
-    margin-bottom: 0.75rem;
+    letter-spacing: 0.10em;
+    color: #CBD5E1;
+    margin-bottom: var(--space-3);
 }
 
 .hero-serif-display {
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: clamp(2.35rem, 4.9vw, 4.1rem);
+    font-family: var(--font-heading) !important;
+    font-size: clamp(2.5rem, 5vw, 4.35rem);
     font-weight: 600;
-    line-height: 0.96;
-    letter-spacing: -0.025em;
+    line-height: 0.94;
+    letter-spacing: -0.02em;
     color: #FFFFFF !important;
-    margin: 0 0 1.15rem 0;
+    margin: 0 0 var(--space-3) 0;
 }
 
 .hero-serif-display .line-indent {
     display: block;
-    padding-left: clamp(0.6rem, 2.2vw, 2.2rem);
+    padding-left: clamp(12px, 2.2vw, 36px);
 }
 
 .hero-serif-display em {
     font-style: italic;
     font-weight: 500;
-    color: #D4D4D8;
+    color: #E2E8F0;
 }
 
 .hero-lead {
-    font-size: 0.94rem;
-    line-height: 1.6;
-    color: rgba(244, 244, 245, 0.80) !important;
-    max-width: 44ch;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #E2E8F0 !important;
+    max-width: 48ch;
     margin: 0;
 }
 
-/* Crosshair-Framed Monochrome Fountain Pen Artwork */
+/* Crosshair-Framed Pen Artwork (Reserved Aspect Ratio => CLS = 0) */
 .artwork-frame-wrap {
     position: relative;
-    border: 1px solid rgba(255, 255, 255, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.45);
     background: #FFFFFF;
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
-    transition: border-color 0.25s ease, transform 0.25s ease;
+    transition: border-color var(--dur-med) var(--ease-standard);
 }
 
 .artwork-frame-wrap:hover {
-    border-color: #60A5FA;
-    transform: translateY(-2px);
+    border-color: #93C5FD;
 }
 
 .artwork-frame-wrap img {
@@ -358,11 +407,11 @@ div[data-testid="stFormSubmitButton"] > button:active {
     aspect-ratio: 16 / 10;
     object-fit: cover;
     filter: grayscale(100%) contrast(1.06);
-    transition: filter 0.3s ease;
+    transition: filter var(--dur-med) var(--ease-standard);
 }
 
 .artwork-frame-wrap:hover img {
-    filter: grayscale(0%) contrast(1.04);
+    filter: grayscale(20%) contrast(1.04);
 }
 
 .crosshair {
@@ -391,27 +440,26 @@ div[data-testid="stFormSubmitButton"] > button:active {
     position: absolute;
     bottom: 10px;
     left: 12px;
-    background: rgba(17, 17, 19, 0.80);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.20);
+    background: rgba(15, 23, 42, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.24);
     color: #FFFFFF;
-    font-size: 0.71rem;
-    font-weight: 500;
-    padding: 3px 10px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 4px 10px;
     border-radius: 999px;
 }
 
-/* Hero Bottom Row: Monochrome Frosted Glass Cards (Color Shift on Hover/Click) */
+/* Hero Footer Row + Monochrome Frosted Metric Cards (Tabular Nums) */
 .hero-footer-row {
     position: relative;
     z-index: 2;
     display: grid;
     grid-template-columns: minmax(250px, 1fr) minmax(300px, 1.05fr);
-    gap: 1.2rem;
+    gap: var(--space-4);
     align-items: end;
-    margin-top: 1.8rem;
-    padding-top: 1.2rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    margin-top: var(--space-5);
+    padding-top: var(--space-3);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 @media (max-width: 900px) {
@@ -422,34 +470,35 @@ div[data-testid="stFormSubmitButton"] > button:active {
 
 .glass-stat-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
+    gap: var(--space-3);
     align-items: stretch;
 }
 
 .glass-stat-card {
     background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.20);
-    border-radius: 16px;
-    padding: 1rem 1.15rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    padding: var(--space-3);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 0.45rem;
+    gap: var(--space-2);
     min-width: 0;
-    transition: background-color 0.22s ease, border-color 0.22s ease;
+    transition: background-color var(--dur-med) var(--ease-standard),
+                border-color var(--dur-med) var(--ease-standard);
 }
 
 .glass-stat-card:hover {
-    background: rgba(29, 78, 216, 0.24);
-    border-color: rgba(147, 197, 253, 0.65);
+    background: rgba(30, 58, 95, 0.65);
+    border-color: rgba(147, 197, 253, 0.70);
 }
 
 .glass-stat-val {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--font-heading);
     font-style: italic;
-    font-size: clamp(1.5rem, 2.3vw, 2rem);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.65rem, 2.4vw, 2.15rem);
     font-weight: 600;
     line-height: 1.05;
     color: #FFFFFF;
@@ -459,131 +508,134 @@ div[data-testid="stFormSubmitButton"] > button:active {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 0.78rem;
-    color: rgba(244, 244, 245, 0.80);
+    gap: var(--space-2);
+    font-size: 0.82rem;
+    color: #E2E8F0;
 }
 
 /* ==========================================================================
-   ADAPTIVE MONOCHROME CARDS WITH COLOR-ON-HOVER / COLOR-ON-ACTIVE
+   SECTION BAR & ADAPTIVE SWISS MONOCHROME CARDS (Color-on-Interact)
    ========================================================================== */
 .section-bar {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: 0.45rem;
-    border-bottom: 1px solid var(--border-light);
-    padding-bottom: 0.5rem;
-    margin: 1.55rem 0 1rem 0;
+    gap: var(--space-2);
+    border-bottom: 1.5px solid var(--color-border-subtle);
+    padding-bottom: var(--space-2);
+    margin: var(--space-5) 0 var(--space-3) 0;
 }
 
 .section-bar h2 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: clamp(1.25rem, 1.8vw, 1.55rem);
-    font-weight: 600;
-    color: var(--ink) !important;
+    font-family: var(--font-heading) !important;
+    font-size: clamp(1.38rem, 2vw, 1.75rem);
+    font-weight: 700;
+    color: var(--color-foreground) !important;
     margin: 0;
 }
 
 .section-bar span {
-    font-size: 0.8rem;
-    color: var(--ink-3);
+    font-size: 0.85rem;
+    color: var(--color-muted-foreground);
 }
 
 .adaptive-mono-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-    gap: 14px;
-    margin: 0.6rem 0 1.25rem 0;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-3);
+    margin: var(--space-2) 0 var(--space-4) 0;
     align-items: stretch;
 }
 
 .mono-card {
-    background: var(--bg-paper);
-    border: 1px solid var(--border-light);
-    border-radius: 16px;
-    padding: 1.05rem 1.2rem;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-border-subtle);
+    border-radius: 14px;
+    padding: 18px 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 0.38rem;
+    gap: var(--space-2);
     min-width: 0;
-    transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+    transition: background-color var(--dur-med) var(--ease-standard),
+                border-color var(--dur-med) var(--ease-standard);
 }
 
 .mono-card:hover {
-    background: var(--active-tint);
-    border-color: var(--active-blue);
+    background: var(--color-primary-tint);
+    border-color: var(--color-primary);
 }
 
 .mono-card:hover .mc-val {
-    color: var(--active-blue);
+    color: var(--color-primary);
 }
 
 .mono-card-dark {
-    background: var(--bg-ink);
-    border-color: var(--bg-ink);
+    background: var(--color-surface-ink);
+    border-color: var(--color-surface-ink);
     color: #FFFFFF;
 }
 
-.mono-card-dark .mc-label { color: rgba(255, 255, 255, 0.64); }
+.mono-card-dark .mc-label { color: #CBD5E1; }
 .mono-card-dark .mc-val { color: #FFFFFF; }
-.mono-card-dark .mc-sub { color: rgba(255, 255, 255, 0.78); }
+.mono-card-dark .mc-sub { color: #E2E8F0; }
 
 .mono-card-dark:hover {
-    background: #172554;
-    border-color: var(--active-blue);
+    background: var(--color-primary);
+    border-color: var(--color-primary);
 }
 
 .mono-card-dark:hover .mc-val {
-    color: #BFDBFE;
+    color: #FDE68A;
 }
 
 .mc-label {
-    font-size: 0.71rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink-3);
+    letter-spacing: 0.05em;
+    color: var(--color-muted-foreground);
 }
 
 .mc-val {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--font-heading);
     font-style: italic;
-    font-size: clamp(1.42rem, 2vw, 1.82rem);
-    font-weight: 600;
-    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.55rem, 2.2vw, 2rem);
+    font-weight: 700;
+    color: var(--color-foreground);
     line-height: 1.12;
     overflow-wrap: anywhere;
-    transition: color 0.2s ease;
+    transition: color var(--dur-fast) var(--ease-standard);
 }
 
 .mc-sub {
-    font-size: 0.79rem;
-    color: var(--ink-2);
-    line-height: 1.45;
+    font-size: 0.85rem;
+    color: #334155;
+    line-height: 1.5;
 }
 
 /* Verdict, Coach, & Case Grids */
 .paper-verdict-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 14px;
-    margin: 0.6rem 0 1.15rem 0;
+    gap: var(--space-3);
+    margin: var(--space-2) 0 var(--space-4) 0;
     align-items: stretch;
 }
 
 .paper-verdict {
-    border-radius: 18px;
-    padding: 1.2rem 1.3rem;
-    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 20px 22px;
+    border: 1.5px solid var(--color-border);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 0.55rem;
+    gap: 10px;
     min-width: 0;
-    color: var(--ink);
+    color: var(--color-foreground);
 }
 
 .verdict-top {
@@ -591,38 +643,40 @@ div[data-testid="stFormSubmitButton"] > button:active {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: var(--space-2);
 }
 
 .verdict-model {
-    font-size: 0.73rem;
-    font-weight: 700;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--ink-2);
+    color: #334155;
 }
 
 .verdict-latency {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75rem;
     background: #FFFFFF;
-    color: var(--ink-2);
-    border: 1px solid var(--border-light);
+    color: #334155;
+    border: 1px solid var(--color-border);
     border-radius: 999px;
-    padding: 2px 9px;
+    padding: 2px 10px;
 }
 
 .verdict-badge {
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: clamp(1.18rem, 1.6vw, 1.38rem);
-    font-weight: 600;
+    font-family: var(--font-heading);
+    font-size: clamp(1.3rem, 1.8vw, 1.55rem);
+    font-weight: 700;
     line-height: 1.2;
 }
 
 .progress-track {
-    background: rgba(17, 17, 19, 0.10);
+    background: rgba(15, 23, 42, 0.12);
     border-radius: 999px;
-    height: 7px;
+    height: 8px;
     width: 100%;
     overflow: hidden;
 }
@@ -633,180 +687,215 @@ div[data-testid="stFormSubmitButton"] > button:active {
 }
 
 .coach-summary {
-    background: var(--bg-paper);
-    border: 1px solid var(--border-light);
-    border-radius: 18px;
-    padding: 1.15rem 1.3rem;
-    margin-bottom: 0.85rem;
-    color: var(--ink);
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-border-subtle);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: var(--space-3);
+    color: var(--color-foreground);
 }
 
 .coach-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 12px;
     align-items: stretch;
 }
 
 .coach-tile {
     background: #FFFFFF;
-    border: 1px solid var(--border-light);
-    border-radius: 15px;
-    padding: 0.9rem 1.05rem;
+    border: 1.5px solid var(--color-border-subtle);
+    border-radius: 14px;
+    padding: 16px 18px;
     display: flex;
     flex-direction: column;
-    gap: 0.38rem;
+    gap: 6px;
     min-width: 0;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    transition: border-color var(--dur-fast) var(--ease-standard),
+                background-color var(--dur-fast) var(--ease-standard);
 }
 
 .coach-tile:hover {
-    border-color: var(--active-blue);
-    background: var(--active-tint);
+    border-color: var(--color-primary);
+    background: var(--color-primary-tint);
 }
 
 .coach-tile-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--space-2);
 }
 
 .coach-tile-title {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     font-weight: 700;
-    color: var(--ink);
+    color: var(--color-foreground);
 }
 
 .status-pill {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.72rem;
     font-weight: 600;
-    padding: 2px 8px;
+    padding: 3px 9px;
     border-radius: 999px;
     white-space: nowrap;
 }
 
-.pill-pass { background: #E6F4EC; color: #1B5E3A; }
-.pill-warn { background: #FBF0DF; color: #855213; }
-.pill-fail { background: #FAE7E6; color: #8E2D2A; }
+.pill-pass { background: #DCFCE7; color: #166534; }
+.pill-warn { background: #FEF3C7; color: #92400E; }
+.pill-fail { background: #FEE2E2; color: #991B1B; }
 
 .case-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 14px;
+    gap: var(--space-3);
     align-items: stretch;
-    margin-top: 0.65rem;
+    margin-top: var(--space-2);
 }
 
 .case-tile {
-    background: var(--bg-paper);
-    border: 1px solid var(--border-light);
-    border-radius: 16px;
-    padding: 1.05rem 1.15rem;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-border-subtle);
+    border-radius: 14px;
+    padding: 18px 20px;
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
+    gap: 8px;
     min-width: 0;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    transition: border-color var(--dur-fast) var(--ease-standard),
+                background-color var(--dur-fast) var(--ease-standard);
 }
 
 .case-tile:hover {
-    border-color: var(--active-blue);
-    background: var(--active-tint);
+    border-color: var(--color-primary);
+    background: var(--color-primary-tint);
 }
 
 .mono-callout {
-    background: var(--bg-paper);
-    border: 1px solid var(--border-light);
-    border-left: 3px solid var(--ink);
-    border-radius: 12px;
-    padding: 0.85rem 1.05rem;
-    font-size: 0.86rem;
-    color: var(--ink-2);
-    line-height: 1.55;
-    margin: 0.55rem 0 0.95rem 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-foreground);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 0.92rem;
+    color: #1E293B;
+    line-height: 1.6;
+    margin: var(--space-2) 0 var(--space-3) 0;
+}
+
+.error-alert-box {
+    background: #FEF2F2;
+    border: 1.5px solid #FECACA;
+    border-left: 4px solid #B91C1C;
+    border-radius: 10px;
+    padding: 14px 18px;
+    color: #7F1D1D;
+    font-size: 0.92rem;
+    margin-bottom: var(--space-3);
 }
 
 /* ==========================================================================
-   INTERACTIVE STREAMLIT WIDGETS: MONOCHROME -> COLOR WHEN CLICKED / FOCUSED
+   INTERACTIVE STREAMLIT WIDGETS (Monochrome -> Scholarly Navy on Click/Focus)
    ========================================================================== */
 div[data-testid="stForm"] {
-    background: var(--bg-paper);
-    border: 1px solid var(--border-light);
-    border-radius: 20px;
-    padding: 1.25rem 1.35rem;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-border-subtle);
+    border-radius: 18px;
+    padding: 22px 24px;
 }
 
 div[data-testid="stForm"] input,
 div[data-testid="stForm"] textarea {
     background-color: #FFFFFF !important;
-    color: #111113 !important;
-    border: 1px solid #D4D4D8 !important;
+    color: var(--color-foreground) !important;
+    border: 1.5px solid var(--color-border) !important;
     border-radius: 10px !important;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+    font-size: 0.95rem !important;
+    transition: border-color var(--dur-fast) var(--ease-standard),
+                box-shadow var(--dur-fast) var(--ease-standard) !important;
 }
 
 div[data-testid="stForm"] input:focus,
 div[data-testid="stForm"] textarea:focus {
-    border-color: var(--active-blue) !important;
-    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14) !important;
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.16) !important;
 }
 
-/* Radio pills & checkboxes turn royal blue when selected */
+/* Radio Pills: Monochrome at rest -> Scholarly Navy when selected */
+div[role="radiogroup"] {
+    gap: 8px !important;
+}
+
 div[role="radiogroup"] label[data-baseweb="radio"] {
+    min-height: 44px;
     background: #FFFFFF;
-    border: 1px solid #D4D4D8;
+    border: 1.5px solid var(--color-border);
     border-radius: 999px;
-    padding: 0.28rem 0.78rem;
-    margin-right: 0.35rem;
-    transition: all 0.18s ease;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-standard),
+                border-color var(--dur-fast) var(--ease-standard);
+}
+
+div[role="radiogroup"] label[data-baseweb="radio"]:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary-tint);
 }
 
 div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) {
-    background: var(--active-tint) !important;
-    border-color: var(--active-blue) !important;
+    background: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
 }
 
 div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) p {
-    color: var(--active-blue) !important;
-    font-weight: 600 !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
 }
 
-/* Expanders: Monochrome when closed -> Active Blue accent border/header when clicked open */
+/* Expanders: Monochrome closed -> Scholarly Navy when clicked open */
 div[data-testid="stExpander"] {
     background: #FFFFFF;
-    border: 1px solid var(--border-light) !important;
+    border: 1.5px solid var(--color-border-subtle) !important;
     border-radius: 14px !important;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    transition: border-color var(--dur-fast) var(--ease-standard),
+                box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+div[data-testid="stExpander"] summary {
+    min-height: 44px;
+    cursor: pointer;
 }
 
 div[data-testid="stExpander"]:has(details[open]) {
-    border-color: var(--active-blue) !important;
-    box-shadow: 0 6px 20px rgba(29, 78, 216, 0.08);
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 6px 20px rgba(30, 58, 95, 0.08);
 }
 
 div[data-testid="stExpander"]:has(details[open]) summary p {
-    color: var(--active-blue) !important;
+    color: var(--color-primary) !important;
+    font-weight: 700 !important;
 }
 
+/* Sidebar */
 div[data-testid="stSidebar"] {
-    background: var(--bg-paper);
-    border-right: 1px solid var(--border-light);
+    background: var(--color-surface);
+    border-right: 1px solid var(--color-border-subtle);
 }
 
 .sb-status-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
+    gap: var(--space-2);
     background: #FFFFFF;
-    border: 1px solid var(--border-light);
-    border-radius: 12px;
-    padding: 0.55rem 0.78rem;
-    margin-bottom: 0.45rem;
-    font-size: 0.8rem;
-    color: var(--ink);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: var(--space-2);
+    font-size: 0.84rem;
+    color: var(--color-foreground);
 }
 
 .sb-dot {
@@ -815,6 +904,16 @@ div[data-testid="stSidebar"] {
     height: 8px;
     border-radius: 50%;
     margin-right: 6px;
+}
+
+/* WCAG Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
 </style>
 """

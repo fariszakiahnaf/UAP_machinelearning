@@ -2,7 +2,8 @@
 EduAsk — Klasifikasi Tingkat Kualitas Pertanyaan Pemrograman bagi Pelajar
 Menggunakan Perbandingan Bi-LSTM dan DistilBERT Berbasis LIME.
 
-UAP Praktikum Pembelajaran Mesin — Laboratorium Informatika, UMM.
+UI/UX Architecture follows Minimalism & Swiss Style + Academic Journal Publishing
+design system (Crimson Pro + Atkinson Hyperlegible + JetBrains Mono, WCAG 2.2 AA/AAA).
 """
 
 from __future__ import annotations
@@ -54,10 +55,10 @@ st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 ASSETS_DIR = PROJECT_ROOT / "assets"
 
 PLOTLY_BASE_LAYOUT = dict(
-    font=dict(family="Plus Jakarta Sans, sans-serif", color="#111113", size=12),
+    font=dict(family="Atkinson Hyperlegible, sans-serif", color="#0F172A", size=13),
     paper_bgcolor="#FFFFFF",
     plot_bgcolor="#FFFFFF",
-    margin=dict(l=22, r=22, t=46, b=34),
+    margin=dict(l=24, r=24, t=48, b=36),
 )
 
 NAV_PAGES = [
@@ -68,9 +69,10 @@ NAV_PAGES = [
     ("xai", "XAI & Q&A"),
 ]
 
-# Crisp monochrome fountain-pen nib & minimal academic icons
+# Decorative SVGs strictly hidden from screen readers (aria-hidden="true")
 PEN_NIB_SVG = (
-    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111113" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">'
+    '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.9" '
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
     '<path d="M12 19l7-7 3 3-7 7-3-3z"/>'
     '<path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>'
     '<path d="M2 2l7.586 7.586"/>'
@@ -79,14 +81,16 @@ PEN_NIB_SVG = (
 )
 
 ICON_BOOK_SVG = (
-    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.86)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E2E8F0" stroke-width="1.8" '
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
     '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>'
     '<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'
     '</svg>'
 )
 
-ICON_SPARK_SVG = (
-    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.86)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+ICON_CLOCK_SVG = (
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E2E8F0" stroke-width="1.8" '
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
     '<circle cx="12" cy="12" r="9"/>'
     '<path d="M12 7v5l3 2"/>'
     '</svg>'
@@ -151,32 +155,31 @@ def go_to_page(page_key: str) -> None:
 
 
 # ============================================================================
-# REUSABLE MONOCHROME-FIRST COMPONENTS (ACTIVE FEATURES SHIFT TO COLOR)
+# REUSABLE SWISS ACADEMIC COMPONENTS (Monochrome Default -> Navy on Active)
 # ============================================================================
 def render_top_navbar(bilstm_ok: bool, distilbert_ok: bool) -> None:
     active = st.session_state.get("active_page", "overview")
     c_brand, c_n1, c_n2, c_n3, c_n4, c_n5, c_cta = st.columns(
-        [1.55, 0.9, 0.94, 1.02, 0.9, 1.02, 1.35],
+        [1.55, 0.92, 0.94, 1.04, 0.92, 1.04, 1.32],
         gap="small",
     )
     with c_brand:
         st.markdown(
-            f'<div class="top-brand-serif">EDUASK {PEN_NIB_SVG}</div>',
+            f'<div class="top-brand-serif" role="banner">EDUASK {PEN_NIB_SVG}</div>',
             unsafe_allow_html=True,
         )
 
     for col, (key, label) in zip([c_n1, c_n2, c_n3, c_n4, c_n5], NAV_PAGES):
         with col:
-            # Inactive = monochrome white/black; Active (clicked) = royal ink blue
+            # Strict single-active highlight: only selected feature tab turns Scholarly Navy
             btn_type = "primary" if active == key else "secondary"
             if st.button(label, key=f"nav_{key}", type=btn_type, use_container_width=True):
                 go_to_page(key)
                 st.rerun()
 
     with c_cta:
-        status_lbl = "Uji · 2 Model" if (bilstm_ok and distilbert_ok) else ("Uji · Bi-LSTM" if bilstm_ok else "Uji Model")
-        cta_type = "primary" if active == "analyzer" else "secondary"
-        if st.button(status_lbl, key="nav_cta_demo", type=cta_type, use_container_width=True):
+        status_lbl = "2 Model Siap" if (bilstm_ok and distilbert_ok) else ("Bi-LSTM Siap" if bilstm_ok else "Status Model")
+        if st.button(status_lbl, key="nav_cta_demo", type="secondary", use_container_width=True):
             go_to_page("analyzer")
             st.rerun()
 
@@ -187,16 +190,15 @@ def render_section_bar(title: str, subtitle: str = "") -> None:
 
 
 def render_mono_kpis(items: List[Tuple[str, str, str, bool]]) -> None:
-    """Adaptive monochrome KPI grid (dark=True renders matte black card; hovers to active blue)."""
     cards = []
     for label, value, sub, is_dark in items:
         cls = "mono-card mono-card-dark" if is_dark else "mono-card"
         cards.append(
-            f'<div class="{cls}">'
+            f'<article class="{cls}">'
             f'<div class="mc-label">{html.escape(label)}</div>'
             f'<div class="mc-val">{html.escape(value)}</div>'
             f'<div class="mc-sub">{html.escape(sub)}</div>'
-            f'</div>'
+            f'</article>'
         )
     st.markdown(f'<div class="adaptive-mono-grid">{"".join(cards)}</div>', unsafe_allow_html=True)
 
@@ -208,15 +210,17 @@ def render_verdict_cards(results: List[Dict[str, Any]]) -> None:
         meta = QUALITY_META[lbl]
         conf_pct = res["confidence"] * 100
         cards.append(
-            f'<div class="paper-verdict" style="background:{meta["bg"]}; border-color:{meta["border"]};">'
-            f'<div class="verdict-top"><span class="verdict-model">{html.escape(res["model_name"])}</span>'
+            f'<article class="paper-verdict" style="background:{meta["bg"]}; border-color:{meta["border"]};">'
+            f'<div class="verdict-top">'
+            f'<span class="verdict-model">{html.escape(res["model_name"])} &middot; <strong>{meta["code"]}</strong></span>'
             f'<span class="verdict-latency">{res["latency_ms"]:.1f} ms</span></div>'
             f'<div class="verdict-badge" style="color:{meta["color"]};">{html.escape(meta["badge"])}</div>'
-            f'<div><div style="display:flex; justify-content:space-between; font-size:0.78rem; color:#52525B; margin-bottom:4px;">'
-            f'<span>Keyakinan Prediksi</span><strong style="color:{meta["color"]}; font-family:JetBrains Mono,monospace;">{conf_pct:.2f}%</strong></div>'
-            f'<div class="progress-track"><div class="progress-fill" style="width:{min(100.0, conf_pct):.1f}%; background:{meta["bar"]};"></div></div></div>'
-            f'<div style="font-size:0.84rem; color:#52525B; line-height:1.5;">{html.escape(meta["summary"])}</div>'
-            f'</div>'
+            f'<div><div style="display:flex; justify-content:space-between; font-size:0.84rem; color:#334155; margin-bottom:4px;">'
+            f'<span>Keyakinan Prediksi</span><strong style="color:{meta["color"]}; font-family:JetBrains Mono,monospace; font-variant-numeric:tabular-nums;">{conf_pct:.2f}%</strong></div>'
+            f'<div class="progress-track" role="progressbar" aria-valuenow="{conf_pct:.0f}" aria-valuemin="0" aria-valuemax="100">'
+            f'<div class="progress-fill" style="width:{min(100.0, conf_pct):.1f}%; background:{meta["bar"]};"></div></div></div>'
+            f'<div style="font-size:0.88rem; color:#334155; line-height:1.55;">{html.escape(meta["summary"])}</div>'
+            f'</article>'
         )
     st.markdown(f'<div class="paper-verdict-grid">{"".join(cards)}</div>', unsafe_allow_html=True)
 
@@ -226,41 +230,47 @@ def render_coaching_panel(rubric: Dict[str, Any]) -> None:
     tier_color = rubric["tier_color"]
     st.markdown(
         f'<div class="coach-summary">'
-        f'<div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">'
-        f'<div><div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#71717A;">Rubrik Edukasi Bertanya (MCVE)</div>'
-        f'<div style="font-family:Fraunces,Georgia,serif; font-size:1.18rem; font-weight:600; color:#111113;">{html.escape(rubric["tier"])}</div></div>'
-        f'<div style="font-family:JetBrains Mono,monospace; font-size:1.45rem; font-weight:700; color:{tier_color};">{score}<span style="font-size:0.85rem; color:#71717A;">/100</span></div>'
+        f'<div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:8px;">'
+        f'<div><div class="mc-label">Rubrik Edukasi Bertanya (MCVE)</div>'
+        f'<div style="font-family:Crimson Pro,Georgia,serif; font-size:1.35rem; font-weight:700; color:#0F172A;">{html.escape(rubric["tier"])}</div></div>'
+        f'<div style="font-family:JetBrains Mono,monospace; font-variant-numeric:tabular-nums; font-size:1.5rem; font-weight:700; color:{tier_color};">{score}<span style="font-size:0.9rem; color:#475569;">/100</span></div>'
         f'</div>'
-        f'<div class="progress-track" style="margin-bottom:0.45rem;"><div class="progress-fill" style="width:{score}%; background:{tier_color};"></div></div>'
-        f'<div style="font-size:0.8rem; color:#52525B;">Terpenuhi <strong>{rubric["passed_count"]} dari {rubric["total_checks"]}</strong> kriteria &middot; {rubric["word_count"]} kata &middot; {rubric["tag_count"]} tag</div>'
+        f'<div class="progress-track" role="progressbar" aria-valuenow="{score}" aria-valuemin="0" aria-valuemax="100" style="margin-bottom:8px;">'
+        f'<div class="progress-fill" style="width:{score}%; background:{tier_color};"></div></div>'
+        f'<div style="font-size:0.85rem; color:#334155;">Terpenuhi <strong>{rubric["passed_count"]} dari {rubric["total_checks"]}</strong> kriteria &middot; {rubric["word_count"]} kata &middot; {rubric["tag_count"]} tag pemrograman</div>'
         f'</div>',
         unsafe_allow_html=True,
     )
     tiles = []
     for chk in rubric["checks"]:
         pill_cls = "pill-pass" if chk["passed"] else "pill-warn"
-        pill_txt = f"OK · {chk['points']}/{chk['max_points']}" if chk["passed"] else f"REVISI · {chk['points']}/{chk['max_points']}"
+        pill_txt = f"LULUS · {chk['points']}/{chk['max_points']}" if chk["passed"] else f"REVISI · {chk['points']}/{chk['max_points']}"
         tiles.append(
-            f'<div class="coach-tile">'
+            f'<article class="coach-tile">'
             f'<div class="coach-tile-head"><span class="coach-tile-title">{html.escape(chk["criterion"])}</span>'
             f'<span class="status-pill {pill_cls}">{pill_txt}</span></div>'
-            f'<div style="font-size:0.8rem; color:#52525B; line-height:1.45;">{html.escape(chk["advice"])}</div>'
-            f'</div>'
+            f'<div style="font-size:0.86rem; color:#334155; line-height:1.5;">{html.escape(chk["advice"])}</div>'
+            f'</article>'
         )
     st.markdown(f'<div class="coach-grid">{"".join(tiles)}</div>', unsafe_allow_html=True)
 
 
 def style_plotly_axes(fig: go.Figure) -> go.Figure:
-    fig.update_xaxes(showgrid=False, linecolor="#E4E4E7", tickfont=dict(color="#52525B"))
-    fig.update_yaxes(gridcolor="#EFEFF2", zerolinecolor="#D4D4D8", tickfont=dict(color="#52525B"))
+    fig.update_xaxes(showgrid=False, linecolor="#CBD5E1", tickfont=dict(color="#334155"))
+    fig.update_yaxes(gridcolor="#E2E8F0", zerolinecolor="#CBD5E1", tickfont=dict(color="#334155"))
     return fig
 
 
 def make_probability_chart(results: List[Dict[str, Any]]) -> go.Figure:
     fig = go.Figure()
-    palette = [CHART_COLORS["bilstm"], CHART_COLORS["active_accent"]]
     for i, res in enumerate(results):
         probs = [res["probabilities"][c] * 100 for c in LABEL_LIST]
+        is_bilstm = "Bi-LSTM" in res["model_name"]
+        marker_cfg = (
+            dict(color=CHART_COLORS["bilstm"], pattern=dict(shape="/", fgcolor="#FFFFFF", solidity=0.35))
+            if is_bilstm
+            else dict(color=CHART_COLORS["primary_navy"])
+        )
         fig.add_trace(
             go.Bar(
                 name=res["model_name"],
@@ -268,8 +278,7 @@ def make_probability_chart(results: List[Dict[str, Any]]) -> go.Figure:
                 y=probs,
                 text=[f"{p:.1f}%" for p in probs],
                 textposition="outside",
-                marker_color=palette[i % len(palette)],
-                marker_line_width=0,
+                marker=marker_cfg,
             )
         )
     fig.update_layout(
@@ -285,35 +294,37 @@ def make_probability_chart(results: List[Dict[str, Any]]) -> go.Figure:
 
 
 def make_lime_bar_chart(features: List[Dict[str, Any]], title: str) -> go.Figure:
+    """Colorblind-safe LIME chart: Scholarly Navy (+) solid vs Citation Amber (-) hatched."""
     ordered = list(reversed(features))
     words = [f["word"] for f in ordered]
     weights = [f["weight"] for f in ordered]
-    colors = [QUALITY_META["HQ"]["bar"] if w >= 0 else QUALITY_META["LQ_CLOSE"]["bar"] for w in weights]
+    colors = [CHART_COLORS["primary_navy"] if w >= 0 else CHART_COLORS["citation_gold"] for w in weights]
+    patterns = ["" if w >= 0 else "/" for w in weights]
     fig = go.Figure(
         go.Bar(
             x=weights,
             y=words,
             orientation="h",
-            marker_color=colors,
+            marker=dict(color=colors, pattern=dict(shape=patterns, fgcolor="#FFFFFF", solidity=0.3)),
             text=[f"{w:+.3f}" for w in weights],
             textposition="outside",
         )
     )
-    fig.add_vline(x=0, line_width=1.2, line_color="#52525B")
+    fig.add_vline(x=0, line_width=1.4, line_color="#334155")
     fig.update_layout(
         **PLOTLY_BASE_LAYOUT,
         title=title,
-        xaxis_title="Bobot LIME (+ Mendukung / - Menolak)",
+        xaxis_title="Bobot LIME (+ Mendukung [Biru] / - Menolak [Amber Bergaris])",
         yaxis_title="",
-        height=325,
+        height=335,
     )
-    fig.update_xaxes(gridcolor="#EFEFF2", zeroline=False, tickfont=dict(color="#52525B"))
-    fig.update_yaxes(showgrid=False, tickfont=dict(color="#111113"))
+    fig.update_xaxes(gridcolor="#E2E8F0", zeroline=False, tickfont=dict(color="#334155"))
+    fig.update_yaxes(showgrid=False, tickfont=dict(color="#0F172A"))
     return fig
 
 
 # ============================================================================
-# PAGE 1: MONOCHROME EDITORIAL HERO OVERVIEW (Fountain Pen & Ink Artwork)
+# PAGE 1: SWISS ACADEMIC MONOCHROME HERO OVERVIEW
 # ============================================================================
 def page_overview(artifacts: Dict[str, Any]) -> None:
     res = artifacts["results"]
@@ -322,15 +333,15 @@ def page_overview(artifacts: Dict[str, Any]) -> None:
 
     hero_img_uri = load_image_data_uri("hero_pen.jpg")
     if hero_img_uri:
-        img_tag = f'<img src="{hero_img_uri}" alt="Pena dan Coretan Tinta Akademik"/>'
+        img_tag = f'<img src="{hero_img_uri}" alt="Foto makro pena tinta hitam-putih dengan goresan sketsa akademik di atas kertas katun"/>'
     else:
-        img_tag = '<div style="aspect-ratio:16/10; display:flex; align-items:center; justify-content:center; color:#111113;">Fountain Pen Artwork</div>'
+        img_tag = '<div style="aspect-ratio:16/10; display:flex; align-items:center; justify-content:center; color:#0F172A;">Ilustrasi Pena Akademik</div>'
 
     hero_stage_html = (
-        '<section class="hero-stage">'
-        '<div class="hero-grid-v1"></div>'
-        '<div class="hero-grid-v2"></div>'
-        '<div class="hero-grid-h1"></div>'
+        '<section class="hero-stage" aria-label="Pengantar EduAsk AI">'
+        '<div class="hero-grid-v1" aria-hidden="true"></div>'
+        '<div class="hero-grid-v2" aria-hidden="true"></div>'
+        '<div class="hero-grid-h1" aria-hidden="true"></div>'
         '<div class="hero-inner-grid">'
         '<div>'
         '<div class="hero-kicker">UAP Pembelajaran Mesin &middot; Tema Education &middot; UMM</div>'
@@ -342,30 +353,30 @@ def page_overview(artifacts: Dict[str, Any]) -> None:
         '<p class="hero-lead">Klasifikasi tingkat kualitas pertanyaan pemrograman bagi pelajar menggunakan perbandingan '
         '<strong>Bi-LSTM</strong> dan <strong>DistilBERT</strong> berbasis <strong>Explainable AI (LIME)</strong>.</p>'
         '</div>'
-        '<div class="artwork-frame-wrap">'
-        '<span class="crosshair ch-tl"></span>'
-        '<span class="crosshair ch-tr"></span>'
-        '<span class="crosshair ch-bl"></span>'
-        '<span class="crosshair ch-br"></span>'
+        '<figure class="artwork-frame-wrap" style="margin:0;">'
+        '<span class="crosshair ch-tl" aria-hidden="true"></span>'
+        '<span class="crosshair ch-tr" aria-hidden="true"></span>'
+        '<span class="crosshair ch-bl" aria-hidden="true"></span>'
+        '<span class="crosshair ch-br" aria-hidden="true"></span>'
         f'{img_tag}'
-        '<span class="artwork-caption">Academic Ink &middot; 60k Stack Overflow</span>'
-        '</div>'
+        '<figcaption class="artwork-caption">Academic Ink &middot; 60k Stack Overflow</figcaption>'
+        '</figure>'
         '</div>'
         '<div class="hero-footer-row">'
         '<div>'
-        '<div style="font-size:0.86rem; color:rgba(244,244,245,0.82); line-height:1.6; max-width:44ch;">'
+        '<div style="font-size:0.9rem; color:#E2E8F0; line-height:1.65; max-width:46ch;">'
         'Dirancang bebas <em>data leakage</em> HTML/Markdown agar penilaian kualitas pertanyaan teks polos pelajar '
         'akurat, transparan per kata kunci, dan mudah dipelajari.'
         '</div>'
         '</div>'
         '<div class="glass-stat-grid">'
         '<div class="glass-stat-card">'
-        '<div class="glass-stat-val">60K+</div>'
+        '<div class="glass-stat-val">60,000</div>'
         f'<div class="glass-stat-foot"><span>Pertanyaan Stack Overflow</span>{ICON_BOOK_SVG}</div>'
         '</div>'
         '<div class="glass-stat-card">'
         f'<div class="glass-stat-val">{dt["roc_auc_macro"]*100:.1f}%</div>'
-        f'<div class="glass-stat-foot"><span>DistilBERT ROC-AUC</span>{ICON_SPARK_SVG}</div>'
+        f'<div class="glass-stat-foot"><span>DistilBERT ROC-AUC</span>{ICON_CLOCK_SVG}</div>'
         '</div>'
         '</div>'
         '</div>'
@@ -373,14 +384,14 @@ def page_overview(artifacts: Dict[str, Any]) -> None:
     )
     st.markdown(hero_stage_html, unsafe_allow_html=True)
 
-    # Interactive Pill Action Row (Monochrome at rest -> Color when clicked/hovered)
+    # Single clear Primary CTA + subordinate monochrome actions (ui-ux-pro-max primary-action rule)
     b1, b2, b3, b4 = st.columns([1.25, 1.25, 1.15, 1.15], gap="small")
     with b1:
         if st.button("Mulai Analisis & LIME", key="hero_btn_analyze", type="primary", use_container_width=True):
             go_to_page("analyzer")
             st.rerun()
     with b2:
-        if st.button("Perbandingan Bi-LSTM vs DistilBERT", key="hero_btn_bench", type="secondary", use_container_width=True):
+        if st.button("Perbandingan Model", key="hero_btn_bench", type="secondary", use_container_width=True):
             go_to_page("benchmark")
             st.rerun()
     with b3:
@@ -388,7 +399,7 @@ def page_overview(artifacts: Dict[str, Any]) -> None:
             go_to_page("dataset")
             st.rerun()
     with b4:
-        if st.button("Galeri LIME & Panduan Q&A", key="hero_btn_xai", type="secondary", use_container_width=True):
+        if st.button("Galeri LIME & Q&A", key="hero_btn_xai", type="secondary", use_container_width=True):
             go_to_page("xai")
             st.rerun()
 
@@ -403,22 +414,22 @@ def page_overview(artifacts: Dict[str, Any]) -> None:
     render_section_bar("Dua Arsitektur Deep Learning yang Dibandingkan", "Recurrent Attention dari nol vs Pretrained Transformer")
     st.markdown(
         '<div class="adaptive-mono-grid" style="grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));">'
-        '<div class="mono-card" style="gap:0.6rem;">'
+        '<article class="mono-card" style="gap:10px;">'
         '<div class="mc-label">Model 01 &middot; Recurrent Deep Learning</div>'
-        '<div style="font-family:Fraunces,Georgia,serif; font-size:1.28rem; font-weight:600;">Bi-LSTM + Masked Self-Attention</div>'
+        '<div style="font-family:Crimson Pro,Georgia,serif; font-size:1.4rem; font-weight:700;">Bi-LSTM + Masked Self-Attention</div>'
         '<div class="mc-sub" style="line-height:1.65;">'
         '<strong>Backbone:</strong> Embedding (35k vocab Train-only) &rarr; SpatialDropout1D &rarr; 2-Layer Packed Bi-LSTM (hidden 128&times;2).<br>'
         '<strong>Pooling:</strong> Masked Additive Self-Attention + Masked Global Max Pooling (512-d) &rarr; LayerNorm &rarr; GELU.<br>'
         '<strong>Profil:</strong> 5,24M parameter &middot; 20.67 MB &middot; <strong>17.79 ms CPU</strong> &middot; Accuracy 71.54% &middot; ROC-AUC 88.09%.</div>'
-        '</div>'
-        '<div class="mono-card mono-card-dark" style="gap:0.6rem;">'
+        '</article>'
+        '<article class="mono-card mono-card-dark" style="gap:10px;">'
         '<div class="mc-label">Model 02 &middot; Pretrained Transformer (Akurasi Terbaik)</div>'
-        '<div style="font-family:Fraunces,Georgia,serif; font-size:1.28rem; font-weight:600; color:#FFFFFF;">Fine-Tuned DistilBERT (distilbert-base-uncased)</div>'
+        '<div style="font-family:Crimson Pro,Georgia,serif; font-size:1.4rem; font-weight:700; color:#FFFFFF;">Fine-Tuned DistilBERT (distilbert-base-uncased)</div>'
         '<div class="mc-sub" style="line-height:1.65;">'
         '<strong>Backbone:</strong> 6 Transformer Encoder layers hasil knowledge distillation BERT, 12 heads, WordPiece subword.<br>'
         '<strong>Optimasi:</strong> Dynamic Batch Padding, AdamW, Cosine Warmup 10%, Label Smoothing 0.05, FP16 Safetensors.<br>'
         '<strong>Profil:</strong> 66,96M parameter &middot; 128.40 MB &middot; <strong>Accuracy 75.34%</strong> &middot; <strong>ROC-AUC 90.45%</strong>.</div>'
-        '</div>'
+        '</article>'
         '</div>',
         unsafe_allow_html=True,
     )
@@ -428,9 +439,9 @@ def page_overview(artifacts: Dict[str, Any]) -> None:
             {"Kriteria Modul UAP": "Tipe Data Teks (min. 50.000 data)", "Implementasi Proyek": "60.000 pertanyaan Stack Overflow (train 45k + valid 15k) — 0% augmentasi", "Status": "Terpenuhi"},
             {"Kriteria Modul UAP": "Minimal 2 Model Deep Learning", "Implementasi Proyek": "Bi-LSTM + Masked Self-Attention vs Fine-Tuned DistilBERT", "Status": "Terpenuhi"},
             {"Kriteria Modul UAP": "Perbandingan & Analisis Metrik", "Implementasi Proyek": "Accuracy, Macro/Weighted F1, Precision, Recall, ROC-AUC, Confusion Matrix, McNemar Test, Latensi CPU", "Status": "Terpenuhi"},
-            {"Kriteria Modul UAP": "Creative Web AI + XAI (LIME)", "Implementasi Proyek": "Web EduAsk + Live LIME Token Highlighting + Rubrik Edukasi MCVE + Batch CSV", "Status": "Terpenuhi"},
+            {"Kriteria Modul UAP": "Creative Web AI + XAI (LIME)", "Implementasi Proyek": "Web EduAsk (Swiss Academic UI) + Live LIME + Rubrik Edukasi MCVE + Batch CSV", "Status": "Terpenuhi"},
             {"Kriteria Modul UAP": "Accuracy Improvement & Anti-Leakage", "Implementasi Proyek": "Unified HTML+MD Cleaning, OneCycleLR, Cosine Warmup, Label Smoothing, Dynamic Padding", "Status": "Terpenuhi"},
-            {"Kriteria Modul UAP": "Dokumentasi, PDM & GitHub", "Implementasi Proyek": "README.md 5 bagian wajib, pyproject.toml (PDM), requirements.txt, siap Streamlit Cloud", "Status": "Terpenuhi"},
+            {"Kriteria Modul UAP": "Dokumentasi, PDM & GitHub", "Implementasi Proyek": "README.md 5 bagian wajib, pyproject.toml (PDM), requirements.txt, Live Streamlit Cloud", "Status": "Terpenuhi"},
         ])
         st.dataframe(checklist_df, use_container_width=True, hide_index=True)
 
@@ -481,25 +492,28 @@ def page_analyzer(
         c1, c2 = st.columns([2.2, 1.0])
         with c1:
             title_in = st.text_input(
-                "Judul Pertanyaan (Title)",
+                "Judul Pertanyaan (Title) *",
                 value=st.session_state["input_title"],
                 placeholder="Contoh: KeyError when merging two Pandas DataFrames on datetime column",
+                help="Wajib diisi (atau isi Body). Ringkas inti masalah dan teknologi yang digunakan dalam 4–20 kata.",
             )
         with c2:
             tags_in = st.text_input(
                 "Tag Pemrograman (Tags)",
                 value=st.session_state["input_tags"],
                 placeholder="python, pandas, dataframe",
+                help="Pisahkan dengan koma atau spasi (1–5 tag relevan).",
             )
 
         body_in = st.text_area(
-            "Isi Pertanyaan, Potongan Kode & Pesan Error (Body)",
+            "Isi Pertanyaan, Potongan Kode & Pesan Error (Body) *",
             value=st.session_state["input_body"],
-            height=175,
+            height=180,
             placeholder="Jelaskan inti masalah, sertakan potongan kode minimal (MCVE), pesan error/traceback, dan langkah yang sudah dicoba...",
+            help="Mendukung teks polos, Markdown (```kode```), maupun HTML—akan dinormalisasi otomatis secara simetris.",
         )
 
-        opt1, opt2 = st.columns([1.8, 1.2])
+        opt1, opt2 = st.columns([1.9, 1.1])
         with opt1:
             model_choice = st.radio(
                 "Mode Model",
@@ -511,7 +525,7 @@ def page_analyzer(
                 horizontal=True,
             )
         with opt2:
-            st.markdown('<div style="height:24px;"></div>', unsafe_allow_html=True)
+            st.markdown('<div style="height:26px;"></div>', unsafe_allow_html=True)
             enable_lime = st.checkbox("Aktifkan Explainable AI (LIME)", value=True)
 
         submitted = st.form_submit_button("Analisis Kualitas Pertanyaan", type="primary", use_container_width=True)
@@ -522,7 +536,12 @@ def page_analyzer(
         st.session_state["input_body"] = body_in
 
         if not title_in.strip() and not body_in.strip():
-            st.warning("Mohon isi minimal Judul Pertanyaan atau Isi Pertanyaan terlebih dahulu.")
+            st.markdown(
+                '<div class="error-alert-box" role="alert"><strong>Input belum lengkap:</strong> '
+                'Mohon isi minimal <strong>Judul Pertanyaan</strong> atau <strong>Isi Pertanyaan</strong> terlebih dahulu, '
+                'atau pilih contoh pertanyaan di bagian atas lalu klik <em>Muat Contoh</em>.</div>',
+                unsafe_allow_html=True,
+            )
             return
 
         run_bilstm = model_choice in ("Bandingkan Keduanya (Bi-LSTM vs DistilBERT)", "Bi-LSTM + Attention (Cepat)")
@@ -551,7 +570,7 @@ def page_analyzer(
         if run_bert:
             if distilbert is None:
                 st.markdown(
-                    '<div class="mono-callout"><strong>Inferensi Live DistilBERT Belum Aktif:</strong> letakkan <code>uap_distilbert_model.zip</code> '
+                    '<div class="mono-callout" role="status"><strong>Inferensi Live DistilBERT Belum Aktif:</strong> letakkan <code>uap_distilbert_model.zip</code> '
                     'di folder root proyek atau buka Sidebar (ikon <code>&gt;</code> kiri atas) untuk mengisi Hugging Face Repo ID. '
                     'Seluruh metrik &amp; galeri LIME DistilBERT dari Colab tetap tersedia di menu Benchmark &amp; XAI.</div>',
                     unsafe_allow_html=True,
@@ -585,13 +604,13 @@ def page_analyzer(
             if results[0]["predicted_label"] == results[1]["predicted_label"]:
                 lbl = results[0]["predicted_label"]
                 st.markdown(
-                    f'<div class="mono-callout" style="border-left-color:#1B5E3A; background:#F2F8F4; color:#1B5E3A;">'
+                    f'<div class="mono-callout" role="status" style="border-left-color:#166534; background:#F0FDF4; color:#14532D;">'
                     f'<strong>Konsensus Model:</strong> Bi-LSTM dan DistilBERT sepakat memprediksi kelas <strong>{lbl}</strong> ({QUALITY_META[lbl]["short_id"]}).</div>',
                     unsafe_allow_html=True,
                 )
             else:
                 st.markdown(
-                    f'<div class="mono-callout" style="border-left-color:#855213; background:#FCF8F0; color:#855213;">'
+                    f'<div class="mono-callout" role="status" style="border-left-color:#B45309; background:#FFFBEB; color:#78350F;">'
                     f'<strong>Perbedaan Prediksi:</strong> Bi-LSTM memprediksi <strong>{results[0]["predicted_label"]}</strong> ({results[0]["confidence"]*100:.1f}%), '
                     f'sedangkan DistilBERT memprediksi <strong>{results[1]["predicted_label"]}</strong> ({results[1]["confidence"]*100:.1f}%).</div>',
                     unsafe_allow_html=True,
@@ -606,7 +625,7 @@ def page_analyzer(
         if enable_lime and lime_outputs:
             render_section_bar(
                 "Penjelasan Explainable AI (LIME)",
-                "Sorotan hijau = kata pendukung prediksi · Sorotan merah bata = kata pelemah prediksi",
+                "Garis solid biru (+) = mendukung prediksi · Garis putus-putus amber (−) = melemahkan prediksi",
             )
             lime_cols = st.columns(len(lime_outputs))
             for col, (m_name, lime_res) in zip(lime_cols, lime_outputs.items()):
@@ -632,7 +651,11 @@ def page_analyzer(
         if uploaded_csv is not None:
             batch_df = pd.read_csv(uploaded_csv)
             if "Title" not in batch_df.columns or "Body" not in batch_df.columns:
-                st.error("File CSV wajib memuat kolom `Title` dan `Body` (opsional: `Tags`).")
+                st.markdown(
+                    '<div class="error-alert-box" role="alert"><strong>Format kolom tidak sesuai:</strong> '
+                    'File CSV wajib memuat kolom <code>Title</code> dan <code>Body</code> (opsional: <code>Tags</code>).</div>',
+                    unsafe_allow_html=True,
+                )
             else:
                 batch_df = batch_df.head(200).copy()
                 if "Tags" not in batch_df.columns:
@@ -661,7 +684,7 @@ def page_analyzer(
 
 
 # ============================================================================
-# PAGE 3: BENCHMARK COMPARISON
+# PAGE 3: BENCHMARK COMPARISON (Accessible Pattern + Color Charts)
 # ============================================================================
 def page_benchmark(artifacts: Dict[str, Any]) -> None:
     render_section_bar(
@@ -683,45 +706,48 @@ def page_benchmark(artifacts: Dict[str, Any]) -> None:
         ("Kecepatan CPU Bi-LSTM", f"{speedup:.1f}×", f"{bi['cpu_latency_ms']} ms vs {dt['cpu_latency_ms']} ms · McNemar p < 0.001", True),
     ])
 
+    bi_bar_marker = dict(color=CHART_COLORS["bilstm"], pattern=dict(shape="/", fgcolor="#FFFFFF", solidity=0.35))
+    dt_bar_marker = dict(color=CHART_COLORS["distilbert"])
+
     c1, c2 = st.columns(2)
     with c1:
         overall_metrics = ["Accuracy", "Macro-F1", "Precision", "Recall", "ROC-AUC"]
         bi_vals = [bi["accuracy"]*100, bi["f1_macro"]*100, bi["precision_macro"]*100, bi["recall_macro"]*100, bi["roc_auc_macro"]*100]
         dt_vals = [dt["accuracy"]*100, dt["f1_macro"]*100, dt["precision_macro"]*100, dt["recall_macro"]*100, dt["roc_auc_macro"]*100]
         fig_ov = go.Figure()
-        fig_ov.add_trace(go.Bar(name="Bi-LSTM + Attention", x=overall_metrics, y=bi_vals, text=[f"{v:.2f}%" for v in bi_vals], textposition="outside", marker_color=CHART_COLORS["bilstm"]))
-        fig_ov.add_trace(go.Bar(name="DistilBERT (Fine-Tuned)", x=overall_metrics, y=dt_vals, text=[f"{v:.2f}%" for v in dt_vals], textposition="outside", marker_color=CHART_COLORS["distilbert"]))
-        fig_ov.update_layout(**PLOTLY_BASE_LAYOUT, barmode="group", title="Metrik Keseluruhan (15.000 Data Uji)", yaxis=dict(title="Skor (%)", range=[0, 110]), height=360, legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1))
+        fig_ov.add_trace(go.Bar(name="Bi-LSTM + Attention (Arsir)", x=overall_metrics, y=bi_vals, text=[f"{v:.2f}%" for v in bi_vals], textposition="outside", marker=bi_bar_marker))
+        fig_ov.add_trace(go.Bar(name="DistilBERT (Solid)", x=overall_metrics, y=dt_vals, text=[f"{v:.2f}%" for v in dt_vals], textposition="outside", marker=dt_bar_marker))
+        fig_ov.update_layout(**PLOTLY_BASE_LAYOUT, barmode="group", title="Metrik Keseluruhan (15.000 Data Uji)", yaxis=dict(title="Skor (%)", range=[0, 112]), height=365, legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1))
         st.plotly_chart(style_plotly_axes(fig_ov), use_container_width=True)
 
     with c2:
         bi_cls = [bi["classification_report"][c]["f1-score"] * 100 for c in LABEL_LIST]
         dt_cls = [dt["classification_report"][c]["f1-score"] * 100 for c in LABEL_LIST]
         fig_cls = go.Figure()
-        fig_cls.add_trace(go.Bar(name="Bi-LSTM + Attention", x=LABEL_LIST, y=bi_cls, text=[f"{v:.2f}%" for v in bi_cls], textposition="outside", marker_color=CHART_COLORS["bilstm"]))
-        fig_cls.add_trace(go.Bar(name="DistilBERT (Fine-Tuned)", x=LABEL_LIST, y=dt_cls, text=[f"{v:.2f}%" for v in dt_cls], textposition="outside", marker_color=CHART_COLORS["distilbert"]))
-        fig_cls.update_layout(**PLOTLY_BASE_LAYOUT, barmode="group", title="F1-Score per Kelas Kualitas", yaxis=dict(title="F1-Score (%)", range=[0, 110]), height=360, legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1))
+        fig_cls.add_trace(go.Bar(name="Bi-LSTM + Attention (Arsir)", x=LABEL_LIST, y=bi_cls, text=[f"{v:.2f}%" for v in bi_cls], textposition="outside", marker=bi_bar_marker))
+        fig_cls.add_trace(go.Bar(name="DistilBERT (Solid)", x=LABEL_LIST, y=dt_cls, text=[f"{v:.2f}%" for v in dt_cls], textposition="outside", marker=dt_bar_marker))
+        fig_cls.update_layout(**PLOTLY_BASE_LAYOUT, barmode="group", title="F1-Score per Kelas Kualitas", yaxis=dict(title="F1-Score (%)", range=[0, 112]), height=365, legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1))
         st.plotly_chart(style_plotly_axes(fig_cls), use_container_width=True)
 
     hist_bi, hist_dt = artifacts["bilstm_history"], artifacts["distilbert_history"]
     if hist_bi and hist_dt:
-        render_section_bar("Kurva Pembelajaran", "Konvergensi Train vs Validation Macro-F1 per epoch")
+        render_section_bar("Kurva Pembelajaran", "Konvergensi Train (garis solid) vs Validation (garis putus-putus) Macro-F1")
         lc1, lc2 = st.columns(2)
         df_bi, df_dt = pd.DataFrame(hist_bi), pd.DataFrame(hist_dt)
         with lc1:
             fig_l1 = go.Figure()
-            fig_l1.add_trace(go.Scatter(x=df_bi["epoch"], y=df_bi["train_f1_macro"]*100, mode="lines+markers", name="Train Macro-F1", line=dict(color=CHART_COLORS["distilbert"], width=2.2)))
-            fig_l1.add_trace(go.Scatter(x=df_bi["epoch"], y=df_bi["val_f1_macro"]*100, mode="lines+markers", name="Val Macro-F1", line=dict(color=CHART_COLORS["active_accent"], width=2.2, dash="dash")))
-            fig_l1.update_layout(**PLOTLY_BASE_LAYOUT, title="Bi-LSTM + Attention (Best Val: Epoch 7 · 71.57%)", xaxis_title="Epoch", yaxis_title="Macro-F1 (%)", height=315)
+            fig_l1.add_trace(go.Scatter(x=df_bi["epoch"], y=df_bi["train_f1_macro"]*100, mode="lines+markers", name="Train Macro-F1", marker=dict(symbol="circle", size=7), line=dict(color=CHART_COLORS["distilbert"], width=2.2)))
+            fig_l1.add_trace(go.Scatter(x=df_bi["epoch"], y=df_bi["val_f1_macro"]*100, mode="lines+markers", name="Val Macro-F1", marker=dict(symbol="diamond", size=8), line=dict(color=CHART_COLORS["primary_navy"], width=2.2, dash="dash")))
+            fig_l1.update_layout(**PLOTLY_BASE_LAYOUT, title="Bi-LSTM + Attention (Best Val: Epoch 7 · 71.57%)", xaxis_title="Epoch", yaxis_title="Macro-F1 (%)", height=320)
             st.plotly_chart(style_plotly_axes(fig_l1), use_container_width=True)
         with lc2:
             fig_l2 = go.Figure()
-            fig_l2.add_trace(go.Scatter(x=df_dt["epoch"], y=df_dt["train_f1_macro"]*100, mode="lines+markers", name="Train Macro-F1", line=dict(color=CHART_COLORS["distilbert"], width=2.2)))
-            fig_l2.add_trace(go.Scatter(x=df_dt["epoch"], y=df_dt["val_f1_macro"]*100, mode="lines+markers", name="Val Macro-F1", line=dict(color=CHART_COLORS["active_accent"], width=2.2, dash="dash")))
-            fig_l2.update_layout(**PLOTLY_BASE_LAYOUT, title="DistilBERT Fine-Tuned (Best Val: Epoch 3 · 75.47%)", xaxis_title="Epoch", yaxis_title="Macro-F1 (%)", xaxis=dict(dtick=1), height=315)
+            fig_l2.add_trace(go.Scatter(x=df_dt["epoch"], y=df_dt["train_f1_macro"]*100, mode="lines+markers", name="Train Macro-F1", marker=dict(symbol="circle", size=7), line=dict(color=CHART_COLORS["distilbert"], width=2.2)))
+            fig_l2.add_trace(go.Scatter(x=df_dt["epoch"], y=df_dt["val_f1_macro"]*100, mode="lines+markers", name="Val Macro-F1", marker=dict(symbol="diamond", size=8), line=dict(color=CHART_COLORS["primary_navy"], width=2.2, dash="dash")))
+            fig_l2.update_layout(**PLOTLY_BASE_LAYOUT, title="DistilBERT Fine-Tuned (Best Val: Epoch 3 · 75.47%)", xaxis_title="Epoch", yaxis_title="Macro-F1 (%)", xaxis=dict(dtick=1), height=320)
             st.plotly_chart(style_plotly_axes(fig_l2), use_container_width=True)
 
-    render_section_bar("Ringkasan Komputasi & Uji Signifikansi McNemar", "Trade-off akurasi vs efisiensi")
+    render_section_bar("Ringkasan Komputasi & Uji Signifikansi McNemar", "Alternatif tabel aksesibel dan analisis trade-off")
     summary_table = pd.DataFrame([
         {
             "Model": "Bi-LSTM + Attention", "Accuracy": f"{bi['accuracy']*100:.2f}%", "Macro-F1": f"{bi['f1_macro']*100:.2f}%",
@@ -753,11 +779,14 @@ def page_benchmark(artifacts: Dict[str, Any]) -> None:
         fig_cont = go.Figure(go.Bar(
             x=["Keduanya Benar", "DistilBERT Benar", "Bi-LSTM Benar", "Keduanya Salah"],
             y=vals_c,
-            marker_color=["#111113", "#1D4ED8", "#71717A", "#D4D4D8"],
+            marker=dict(
+                color=["#0F172A", "#1E3A5F", "#64748B", "#CBD5E1"],
+                pattern=dict(shape=["", "", "/", "x"], fgcolor="#FFFFFF", solidity=0.25),
+            ),
             text=[f"{v:,}" for v in vals_c],
             textposition="outside",
         ))
-        fig_cont.update_layout(**PLOTLY_BASE_LAYOUT, title="Kesepakatan Prediksi (15.000 Data Uji)", yaxis=dict(title="Jumlah Sampel", range=[0, max(vals_c)*1.18]), height=315)
+        fig_cont.update_layout(**PLOTLY_BASE_LAYOUT, title="Kesepakatan Prediksi (15.000 Data Uji)", yaxis=dict(title="Jumlah Sampel", range=[0, max(vals_c)*1.18]), height=320)
         st.plotly_chart(style_plotly_axes(fig_cont), use_container_width=True)
 
     with st.expander("Grafik Evaluasi Resolusi Tinggi (300 DPI dari Colab)"):
@@ -798,9 +827,17 @@ def page_dataset(artifacts: Dict[str, Any]) -> None:
         before_y = [leak["before_cleaning"][c] for c in LABEL_LIST]
         after_y = [leak["after_cleaning"][c] for c in LABEL_LIST]
         fig_leak = go.Figure()
-        fig_leak.add_trace(go.Bar(name="Sebelum Cleaning (Raw Kaggle)", x=LABEL_LIST, y=before_y, text=[f"{v:.1f}%" for v in before_y], textposition="outside", marker_color=CHART_COLORS["bilstm"]))
-        fig_leak.add_trace(go.Bar(name="Sesudah Unified Cleaning", x=LABEL_LIST, y=after_y, text=[f"{v:.2f}%" for v in after_y], textposition="outside", marker_color=CHART_COLORS["distilbert"]))
-        fig_leak.update_layout(**PLOTLY_BASE_LAYOUT, barmode="group", title="Audit Tag HTML Mentah Sebelum vs Sesudah Cleaning", yaxis=dict(title="% Baris Mengandung Tag HTML", range=[0, 118]), height=355, legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1))
+        fig_leak.add_trace(go.Bar(
+            name="Sebelum Cleaning (Arsir)", x=LABEL_LIST, y=before_y,
+            text=[f"{v:.1f}%" for v in before_y], textposition="outside",
+            marker=dict(color=CHART_COLORS["citation_gold"], pattern=dict(shape="/", fgcolor="#FFFFFF", solidity=0.3)),
+        ))
+        fig_leak.add_trace(go.Bar(
+            name="Sesudah Unified Cleaning (Solid)", x=LABEL_LIST, y=after_y,
+            text=[f"{v:.2f}%" for v in after_y], textposition="outside",
+            marker=dict(color=CHART_COLORS["primary_navy"]),
+        ))
+        fig_leak.update_layout(**PLOTLY_BASE_LAYOUT, barmode="group", title="Audit Tag HTML Mentah Sebelum vs Sesudah Cleaning", yaxis=dict(title="% Baris Mengandung Tag HTML", range=[0, 118]), height=360, legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1))
         st.plotly_chart(style_plotly_axes(fig_leak), use_container_width=True)
 
     with a2:
@@ -823,8 +860,8 @@ def page_dataset(artifacts: Dict[str, Any]) -> None:
             text=[f"{c:,}" for c in tags_df["count"]], textposition="outside",
             marker_color=CHART_COLORS["distilbert"],
         ))
-        fig_tags.update_layout(**PLOTLY_BASE_LAYOUT, title="Top 15 Tag Pemrograman pada Dataset 60k", xaxis_title="Frekuensi", yaxis_title="", height=405)
-        fig_tags.update_xaxes(gridcolor="#EFEFF2", range=[0, max(tags_df["count"]) * 1.15])
+        fig_tags.update_layout(**PLOTLY_BASE_LAYOUT, title="Top 15 Tag Pemrograman pada Dataset 60k", xaxis_title="Frekuensi", yaxis_title="", height=410)
+        fig_tags.update_xaxes(gridcolor="#E2E8F0", range=[0, max(tags_df["count"]) * 1.16])
         fig_tags.update_yaxes(showgrid=False)
         st.plotly_chart(fig_tags, use_container_width=True)
 
@@ -870,7 +907,7 @@ def page_dataset(artifacts: Dict[str, Any]) -> None:
 def page_xai_and_qa(artifacts: Dict[str, Any]) -> None:
     render_section_bar(
         "Galeri Perbandingan LIME & Analisis Error",
-        "Inspeksi atribusi kata Bi-LSTM vs DistilBERT pada sampel nyata Test Set",
+        "Garis solid biru (+) = mendukung prediksi · Garis putus-putus amber (−) = melemahkan prediksi",
     )
     lime_samples = artifacts["lime_samples"]
     error_samples = artifacts["error_samples"]
@@ -888,12 +925,12 @@ def page_xai_and_qa(artifacts: Dict[str, Any]) -> None:
 
         st.markdown(
             f'<div class="coach-summary">'
-            f'<div style="font-size:0.78rem; color:#52525B; margin-bottom:0.35rem;">'
+            f'<div style="font-size:0.82rem; color:#475569; margin-bottom:6px;">'
             f'Stack Overflow <strong>#{sample["id"]}</strong> &middot; True Label: '
             f'<strong style="color:{QUALITY_META[sample["true_label"]]["color"]};">{sample["true_label"]}</strong> &middot; '
             f'Tags: <code>{html.escape(sample["tags"])}</code></div>'
-            f'<div style="font-family:Fraunces,Georgia,serif; font-size:1.15rem; font-weight:600; color:#111113; margin-bottom:0.35rem;">{html.escape(sample["title"])}</div>'
-            f'<div style="font-size:0.83rem; color:#52525B; line-height:1.5;">{html.escape(sample["body"][:460])}{"..." if len(sample["body"]) > 460 else ""}</div>'
+            f'<div style="font-family:Crimson Pro,Georgia,serif; font-size:1.3rem; font-weight:700; color:#0F172A; margin-bottom:6px;">{html.escape(sample["title"])}</div>'
+            f'<div style="font-size:0.88rem; color:#334155; line-height:1.55;">{html.escape(sample["body"][:460])}{"..." if len(sample["body"]) > 460 else ""}</div>'
             f'</div>',
             unsafe_allow_html=True,
         )
@@ -908,8 +945,8 @@ def page_xai_and_qa(artifacts: Dict[str, Any]) -> None:
             pill_txt = "BENAR" if correct else "KELIRU"
             with col:
                 st.markdown(
-                    f'<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">'
-                    f'<span style="font-weight:700; font-size:0.94rem; color:#111113;">{m_title} &middot; <code>{pred_lbl}</code> ({conf:.1f}%)</span>'
+                    f'<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">'
+                    f'<span style="font-weight:700; font-size:0.96rem; color:#0F172A;">{m_title} &middot; <code>{pred_lbl}</code> ({conf:.1f}%)</span>'
                     f'<span class="status-pill {pill_cls}">{pill_txt}</span></div>',
                     unsafe_allow_html=True,
                 )
@@ -933,14 +970,14 @@ def page_xai_and_qa(artifacts: Dict[str, Any]) -> None:
         for err in [e for e in error_samples if e["category"] == chosen_cat]:
             true_c = QUALITY_META[err["true_label"]]["color"]
             cards.append(
-                f'<div class="case-tile">'
-                f'<div style="font-size:0.92rem; font-weight:700; color:#111113; line-height:1.35;">#{err["id"]} — {html.escape(err["title"])}</div>'
-                f'<div style="font-size:0.78rem; color:#52525B;">True: <strong style="color:{true_c};">{err["true_label"]}</strong> &middot; '
+                f'<article class="case-tile">'
+                f'<div style="font-size:0.95rem; font-weight:700; color:#0F172A; line-height:1.35;">#{err["id"]} — {html.escape(err["title"])}</div>'
+                f'<div style="font-size:0.82rem; color:#334155;">True: <strong style="color:{true_c};">{err["true_label"]}</strong> &middot; '
                 f'Bi-LSTM: <code>{err["bilstm_pred"]}</code> ({err["bilstm_conf"]*100:.1f}%) &middot; '
                 f'DistilBERT: <code>{err["distilbert_pred"]}</code> ({err["distilbert_conf"]*100:.1f}%)</div>'
-                f'<div style="font-size:0.76rem; color:#71717A;">Tags: <code>{html.escape(err["tags"])}</code></div>'
-                f'<div style="font-size:0.81rem; color:#52525B; line-height:1.48; overflow-wrap:anywhere;">{html.escape(err["body_excerpt"])}...</div>'
-                f'</div>'
+                f'<div style="font-size:0.78rem; color:#475569;">Tags: <code>{html.escape(err["tags"])}</code></div>'
+                f'<div style="font-size:0.84rem; color:#334155; line-height:1.52; overflow-wrap:anywhere;">{html.escape(err["body_excerpt"])}...</div>'
+                f'</article>'
             )
         st.markdown(f'<div class="case-grid">{"".join(cards)}</div>', unsafe_allow_html=True)
 
@@ -979,13 +1016,13 @@ def main() -> None:
     bilstm = get_bilstm_predictor()
 
     with st.sidebar:
-        st.markdown(f'<div class="top-brand-serif" style="margin-bottom:0.35rem;">EDUASK {PEN_NIB_SVG}</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="top-brand-serif" style="margin-bottom:6px;">EDUASK {PEN_NIB_SVG}</div>', unsafe_allow_html=True)
         st.caption("Konfigurasi bobot live & presisi LIME")
 
-        bi_dot = "#1B5E3A" if bilstm is not None else "#8E2D2A"
+        bi_dot = "#166534" if bilstm is not None else "#B91C1C"
         bi_txt = "Aktif · 20.7 MB" if bilstm is not None else "Tidak Ditemukan"
         st.markdown(
-            f'<div class="sb-status-row"><span><span class="sb-dot" style="background:{bi_dot};"></span><strong>Bi-LSTM</strong></span><span style="color:#52525B;">{bi_txt}</span></div>',
+            f'<div class="sb-status-row"><span><span class="sb-dot" style="background:{bi_dot};" aria-hidden="true"></span><strong>Bi-LSTM</strong></span><span style="color:#475569;">{bi_txt}</span></div>',
             unsafe_allow_html=True,
         )
 
@@ -1002,11 +1039,11 @@ def main() -> None:
 
         if distilbert is not None:
             src_label = "Lokal" if Path(distilbert_src).exists() else "HF Hub"
-            dt_dot, dt_txt = "#1B5E3A", f"Aktif · {src_label}"
+            dt_dot, dt_txt = "#166534", f"Aktif · {src_label}"
         else:
-            dt_dot, dt_txt = "#855213", "Menunggu Bobot"
+            dt_dot, dt_txt = "#B45309", "Menunggu Bobot"
         st.markdown(
-            f'<div class="sb-status-row"><span><span class="sb-dot" style="background:{dt_dot};"></span><strong>DistilBERT</strong></span><span style="color:#52525B;">{dt_txt}</span></div>',
+            f'<div class="sb-status-row"><span><span class="sb-dot" style="background:{dt_dot};" aria-hidden="true"></span><strong>DistilBERT</strong></span><span style="color:#475569;">{dt_txt}</span></div>',
             unsafe_allow_html=True,
         )
         if distilbert is None and st.session_state.get("distilbert_load_error"):

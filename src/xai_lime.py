@@ -72,27 +72,32 @@ def render_highlighted_text_html(text: str, features: List[Dict[str, Any]]) -> s
             rendered.append(escaped)
             continue
 
-        intensity = min(0.36, 0.12 + 0.24 * (abs(wt) / max_abs))
+        intensity = min(0.32, 0.11 + 0.21 * (abs(wt) / max_abs))
         if wt > 0:
-            bg = f"rgba(58, 125, 92, {intensity:.2f})"
-            border = "#3A7D5C"
-            color = "#183B2A"
+            # Colorblind-safe Scholarly Navy + solid underline + explicit (+) cue
+            bg = f"rgba(30, 58, 95, {intensity:.2f})"
+            border_style = "2px solid #1E3A5F"
+            color = "#0F172A"
             sign = "+"
+            marker = '<sup style="font-size:0.65em; font-weight:700; color:#1E3A5F; margin-left:1px;" aria-hidden="true">+</sup>'
         else:
-            bg = f"rgba(181, 75, 69, {intensity:.2f})"
-            border = "#B54B45"
-            color = "#5E211E"
+            # Colorblind-safe Citation Amber + dashed underline + explicit (-) cue
+            bg = f"rgba(180, 83, 9, {intensity:.2f})"
+            border_style = "2px dashed #B45309"
+            color = "#451A03"
             sign = ""
+            marker = '<sup style="font-size:0.65em; font-weight:700; color:#B45309; margin-left:1px;" aria-hidden="true">&minus;</sup>'
 
         rendered.append(
             f'<span title="Kontribusi LIME: {sign}{wt:.4f}" '
-            f'style="background:{bg}; border-bottom:1.5px solid {border}; color:{color}; '
-            f'padding:1px 4px; border-radius:3px; font-weight:600;">{escaped}</span>'
+            f'style="background:{bg}; border-bottom:{border_style}; color:{color}; '
+            f'padding:1px 5px; border-radius:4px; font-weight:700;">{escaped}{marker}</span>'
         )
 
     return (
-        '<div style="background:#F7F7F8; border:1px solid #E4E4E7; border-radius:14px; '
-        'padding:15px 17px; line-height:1.85; font-size:0.92rem; color:#111113; '
+        '<div role="region" aria-label="Sorotan kata berpengaruh LIME" '
+        'style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:12px; '
+        'padding:16px 18px; line-height:1.9; font-size:0.95rem; color:#0F172A; '
         'word-wrap:break-word; overflow-wrap:anywhere;">'
         + "".join(rendered)
         + "</div>"
