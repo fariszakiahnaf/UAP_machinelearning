@@ -72,32 +72,32 @@ def render_highlighted_text_html(text: str, features: List[Dict[str, Any]]) -> s
             rendered.append(escaped)
             continue
 
-        intensity = min(0.32, 0.11 + 0.21 * (abs(wt) / max_abs))
+        intensity = min(0.30, 0.10 + 0.20 * (abs(wt) / max_abs))
         if wt > 0:
-            # Colorblind-safe Scholarly Navy + solid underline + explicit (+) cue
-            bg = f"rgba(30, 58, 95, {intensity:.2f})"
-            border_style = "2px solid #1E3A5F"
-            color = "#0F172A"
+            # Colorblind-safe Education Teal + solid underline + explicit (+) cue
+            bg = f"rgba(13, 148, 136, {intensity:.2f})"
+            border_style = "2px solid #0F766E"
+            color = "#134E4A"
             sign = "+"
-            marker = '<sup style="font-size:0.65em; font-weight:700; color:#1E3A5F; margin-left:1px;" aria-hidden="true">+</sup>'
+            marker = '<sup style="font-size:0.65em; font-weight:700; color:#0F766E; margin-left:1px;" aria-hidden="true">+</sup>'
         else:
-            # Colorblind-safe Citation Amber + dashed underline + explicit (-) cue
-            bg = f"rgba(180, 83, 9, {intensity:.2f})"
+            # Colorblind-safe Course Amber + dashed underline + explicit (-) cue
+            bg = f"rgba(217, 119, 6, {intensity:.2f})"
             border_style = "2px dashed #B45309"
-            color = "#451A03"
+            color = "#78350F"
             sign = ""
             marker = '<sup style="font-size:0.65em; font-weight:700; color:#B45309; margin-left:1px;" aria-hidden="true">&minus;</sup>'
 
         rendered.append(
             f'<span title="Kontribusi LIME: {sign}{wt:.4f}" '
             f'style="background:{bg}; border-bottom:{border_style}; color:{color}; '
-            f'padding:1px 5px; border-radius:4px; font-weight:700;">{escaped}{marker}</span>'
+            f'padding:2px 6px; border-radius:6px; font-weight:700;">{escaped}{marker}</span>'
         )
 
     return (
         '<div role="region" aria-label="Sorotan kata berpengaruh LIME" '
-        'style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:12px; '
-        'padding:16px 18px; line-height:1.9; font-size:0.95rem; color:#0F172A; '
+        'style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:12px; '
+        'padding:16px 18px; line-height:1.95; font-size:0.94rem; color:#0F172A; '
         'word-wrap:break-word; overflow-wrap:anywhere;">'
         + "".join(rendered)
         + "</div>"

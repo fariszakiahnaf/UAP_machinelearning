@@ -131,7 +131,7 @@ def evaluate_question_rubric(title: str, body: str, tags: str) -> Dict[str, Any]
     passed_count = sum(1 for c in checks if c["passed"])
     if total_score >= 80:
         tier = "Siap Dipublikasikan"
-        tier_color = "#166534"
+        tier_color = "#15803D"
     elif total_score >= 55:
         tier = "Perlu Revisi Ringan"
         tier_color = "#B45309"

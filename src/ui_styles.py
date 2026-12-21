@@ -1,25 +1,25 @@
 """
-Light-Mode Swiss Editorial Academic Studio Design System (ui-ux-pro-max).
+Fresh Education LMS Flat Design System — built 100% from ui-ux-pro-max skill output.
 
-Directly implements the skill's verified output:
-- Pattern: Feature-Rich Showcase (Hero > 4-Column Numbered Swiss Feature Grid > 3-Tier Quality Guide > Model Showcase > CTA)
-- Style: Minimalism & Swiss Style — Light Mode (Avoid: Dark modes), crisp 1px architectural hairline grids
-- Monochrome Black & White resting state -> Academic Journal colors on click/active
-  (--color-primary: #1E3A5F Scholarly Navy, --color-accent: #B45309 Citation Amber)
-- Typography: Academic/Research (Crimson Pro + Atkinson Hyperlegible + JetBrains Mono, tabular-nums)
-- Accessibility: WCAG 2.2 AA/AAA contrast, 44px targets, visible focus rings, reduced-motion support.
+Skill Matches Applied:
+- Product: LMS (Learning Management System) — Education Analytics Dashboard
+- Style: Flat Design + Accessible & Ethical (clean 2D surfaces, zero heavy shadows/gradients, bold calm hierarchy)
+- Colors (colors.csv — LMS):
+    --color-primary: #0D9488 (Education Teal) / #0F766E (AAA-safe interactive teal)
+    --color-accent: #D97706 (Course Amber)
+    --color-background: #F0FDFA (Airy Mint-White)
+    --color-foreground: #134E4A (Deep Pine Teal) & #0F172A (Ink)
+    --color-card: #FFFFFF
+    --color-border: #99F6E4 / #CBD5E1
+- Typography (typography.csv — Tech/Learning Modern): Space Grotesk + DM Sans + JetBrains Mono (tabular-nums)
+- Accessibility: WCAG 2.2 AA/AAA contrast, 44px touch targets, visible focus rings, reduced-motion support, colorblind-safe charts.
 """
 
 from __future__ import annotations
 
 PRESET_QUESTIONS = {
-    "Pilih contoh pertanyaan...": {
-        "title": "",
-        "tags": "",
-        "body": "",
-        "hint": "",
-    },
-    "Contoh HQ — Pandas read_html ImportError (Kualitas Tinggi)": {
+    "HQ · Pandas read_html": {
+        "short_label": "Contoh HQ (Pandas)",
         "title": "Pandas read_html raises ImportError: html5lib not found despite installing html5lib",
         "tags": "python, pandas, html5lib, beautifulsoup4",
         "body": (
@@ -35,9 +35,10 @@ PRESET_QUESTIONS = {
             "and restarted Jupyter kernel, yet `pd.read_html()` still fails. Why does Pandas not detect "
             "the installed parser package?"
         ),
-        "hint": "Ciri HQ: judul spesifik, potongan kode minimal, traceback jelas, dan langkah perbaikan mandiri disebutkan.",
+        "hint": "Ciri HQ: judul spesifik, kode minimal dapat direproduksi, traceback lengkap, dan langkah perbaikan mandiri disebutkan.",
     },
-    "Contoh LQ_EDIT — SQL Multi-Table Query (Perlu Perbaikan)": {
+    "LQ_EDIT · SQL Server": {
+        "short_label": "Contoh LQ_EDIT (SQL)",
         "title": "How to get all the child records from different tables based on given parent ID in sql server",
         "tags": "sql, sql-server",
         "body": (
@@ -49,16 +50,18 @@ PRESET_QUESTIONS = {
         ),
         "hint": "Ciri LQ_EDIT: masalah nyata, tetapi banyak typo, tanpa skema/contoh data, dan belum ada percobaan query JOIN.",
     },
-    "Contoh LQ_CLOSE — Permintaan Tugas Tanpa Usaha (Berisiko Ditutup)": {
+    "LQ_CLOSE · Python List": {
+        "short_label": "Contoh LQ_CLOSE (Tugas)",
         "title": "Print list content in a given order pls help",
         "tags": "python, list, for-loop",
         "body": (
             "lt = ['7,777.7', '777.7', '77,777.7', '77.7']\n"
             "How can I proceed to print the list content like this ? urgent homework plz give me code"
         ),
-        "hint": "Ciri LQ_CLOSE: terlalu singkat, tanpa aturan pengurutan atau percobaan kode, memakai frasa memohon tugas.",
+        "hint": "Ciri LQ_CLOSE: terlalu singkat, tanpa aturan urutan maupun percobaan kode, memakai frasa memohon tugas.",
     },
-    "Kasus Menantang — React Native Fetch (DistilBERT Unggul vs Bi-LSTM)": {
+    "Disagreement · React Native": {
+        "short_label": "Kasus React Native (HQ)",
         "title": "React Native Post Request via Fetch throws Network Request Failed",
         "tags": "javascript, android, react-native, fetch",
         "body": (
@@ -73,7 +76,7 @@ PRESET_QUESTIONS = {
             "The app throws: TypeError: Network request failed. "
             "When I change the code to a GET request it works fine, and Postman also returns data correctly."
         ),
-        "hint": "Sampel nyata Test Set (ID 34570193): Bi-LSTM keliru memprediksi LQ_EDIT, sedangkan DistilBERT tepat memprediksi HQ (96.8%).",
+        "hint": "Sampel nyata Test Set (#34570193): Bi-LSTM keliru memprediksi LQ_EDIT, sedangkan DistilBERT tepat memprediksi HQ (96.8%).",
     },
 }
 
@@ -82,77 +85,83 @@ QUALITY_META = {
         "code": "GRADE A",
         "badge": "HQ · Berkualitas Tinggi",
         "short_id": "Berkualitas Tinggi",
-        "color": "#166534",
+        "color": "#15803D",
         "bg": "#F0FDF4",
-        "border": "#BBF7D0",
-        "bar": "#166534",
-        "summary": "Pertanyaan terstruktur, spesifik, memuat konteks teknis yang jelas, dan siap dijawab.",
+        "border": "#86EFAC",
+        "bar": "#15803D",
+        "summary": "Pertanyaan terstruktur, spesifik, memuat konteks teknis lengkap, dan siap dijawab komunitas.",
     },
     "LQ_EDIT": {
-        "code": "REVISI",
+        "code": "PERLU REVISI",
         "badge": "LQ_EDIT · Perlu Perbaikan",
         "short_id": "Perlu Perbaikan",
-        "color": "#92400E",
+        "color": "#B45309",
         "bg": "#FFFBEB",
-        "border": "#FDE68A",
-        "bar": "#B45309",
-        "summary": "Inti pertanyaan dapat dipahami, tetapi masih memerlukan penyuntingan struktur, kode, atau kejelasan detail.",
+        "border": "#FCD34D",
+        "bar": "#D97706",
+        "summary": "Inti pertanyaan dapat dipahami, namun memerlukan penyuntingan struktur, kode, atau kejelasan detail.",
     },
     "LQ_CLOSE": {
         "code": "RISIKO TUTUP",
         "badge": "LQ_CLOSE · Berisiko Ditutup",
         "short_id": "Berisiko Ditutup",
-        "color": "#991B1B",
+        "color": "#B91C1C",
         "bg": "#FEF2F2",
-        "border": "#FECACA",
-        "bar": "#B91C1C",
+        "border": "#FCA5A5",
+        "bar": "#DC2626",
         "summary": "Pertanyaan terlalu umum, minim pesan error/kode reproduksi, atau belum menunjukkan usaha mandiri.",
     },
 }
 
+# Colorblind-safe Education LMS chart palette (Education Teal + Deep Pine + Course Amber)
 CHART_COLORS = {
-    "bilstm": "#64748B",
-    "distilbert": "#0F172A",
-    "primary_navy": "#1E3A5F",
-    "citation_gold": "#B45309",
-    "muted_slate": "#94A3B8",
+    "bilstm": "#64748B",        # Calm slate graphite (paired with diagonal hatch)
+    "distilbert": "#0D9488",    # Education Teal (solid)
+    "pine": "#134E4A",          # Deep Pine Teal
+    "amber": "#D97706",         # Course Amber
+    "grade_green": "#15803D",   # Grade Green
+    "alert_red": "#DC2626",     # Alert Red
     "grid": "#E2E8F0",
 }
 
 CUSTOM_CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-    --color-paper: #FBFBF9;
-    --color-surface: #FFFFFF;
-    --color-subtle: #F3F4F6;
+    /* Semantic Tokens — ui-ux-pro-max (LMS Education Flat Design) */
+    --color-primary: #0D9488;
+    --color-primary-dark: #0F766E;
+    --color-primary-soft: #CCFBF1;
+    --color-primary-tint: #F0FDFA;
+    --color-accent: #D97706;
+    --color-accent-soft: #FEF3C7;
+    --color-background: #F0FDFA;
+    --color-card: #FFFFFF;
+    --color-foreground: #134E4A;
     --color-ink: #0F172A;
-    --color-ink-2: #334155;
-    --color-muted: #475569;
-    --color-rule: #0F172A;
-    --color-border: #D5DBE3;
-    --color-border-soft: #E5E7EB;
+    --color-muted-bg: #E8F4F2;
+    --color-muted-fg: #475569;
+    --color-border: #CBD5E1;
+    --color-border-teal: #99F6E4;
+    --color-destructive: #DC2626;
+    --color-success: #15803D;
 
-    /* Color-on-Click / Active Academic Accents */
-    --color-primary: #1E3A5F;
-    --color-primary-hover: #142945;
-    --color-primary-tint: #EEF4FA;
-    --color-accent: #B45309;
-    --color-accent-tint: #FEF7EC;
-
-    --font-heading: 'Crimson Pro', Georgia, serif;
-    --font-body: 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
     --ease: cubic-bezier(0.2, 0, 0, 1);
-    --dur: 180ms;
+    --dur: 170ms;
 }
 
 html, body, [class*="css"] {
     font-family: var(--font-body);
     color: var(--color-ink);
-    font-size: 16px;
+    font-size: 15.5px;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
 }
@@ -161,33 +170,33 @@ code, pre {
     font-family: var(--font-mono) !important;
 }
 
-/* Crisp Editorial Paper Canvas (Light Mode per ui-ux-pro-max Minimalism & Swiss Style) */
 .stApp {
-    background-color: var(--color-paper);
+    background-color: var(--color-background);
     color: var(--color-ink);
 }
 
 header[data-testid="stHeader"] {
-    background: #FBFBF9 !important;
+    background: #F0FDFA !important;
     backdrop-filter: none !important;
-    border-bottom: 1px solid var(--color-border-soft);
+    border-bottom: 1px solid #CCFBF1;
 }
 
 .block-container,
 div[data-testid="stMainBlockContainer"] {
-    padding-top: 4.4rem !important;
-    padding-bottom: 3.5rem;
-    max-width: 1220px;
+    padding-top: 4.2rem !important;
+    padding-bottom: 3rem;
+    max-width: 1240px;
 }
 
 .stApp h1, .stApp h2, .stApp h3 {
     font-family: var(--font-heading);
-    color: var(--color-ink);
+    color: var(--color-foreground);
+    letter-spacing: -0.02em;
     text-wrap: balance;
 }
 
 .stApp p, .stApp li, .stApp label {
-    color: var(--color-ink-2);
+    color: #334155;
 }
 
 button:focus-visible,
@@ -196,50 +205,91 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 summary:focus-visible {
-    outline: 2px solid var(--color-primary) !important;
+    outline: 2px solid var(--color-primary-dark) !important;
     outline-offset: 2px !important;
 }
 
 /* ==========================================================================
-   SWISS EDITORIAL MASTHEAD NAVBAR (Monochrome Tabs -> Colored When Clicked)
+   LMS SIDEBAR NAVIGATION (Persistent on Desktop >= 1024px per Skill §9)
    ========================================================================== */
-.masthead-rule {
-    border-top: 2px solid var(--color-ink);
-    border-bottom: 1px solid var(--color-border);
-    padding: 6px 0;
-    margin-bottom: 20px;
+div[data-testid="stSidebar"] {
+    background-color: #FFFFFF;
+    border-right: 1px solid #CCFBF1;
+}
+
+.lms-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 2px 12px 2px;
+    border-bottom: 1px solid #E2E8F0;
+    margin-bottom: 12px;
+}
+
+.lms-brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.lms-brand-title {
+    font-family: var(--font-heading);
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--color-foreground);
+    line-height: 1.15;
+}
+
+.lms-brand-sub {
+    font-size: 0.75rem;
+    color: var(--color-muted-fg);
+}
+
+.sb-section-tag {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-muted-fg);
+    margin: 14px 0 8px 0;
+}
+
+.sb-status-card {
+    background: var(--color-primary-tint);
+    border: 1px solid #CCFBF1;
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin-bottom: 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-muted);
-}
-
-.brand-mark {
-    font-family: var(--font-heading);
-    font-size: 1.55rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
+    font-size: 0.82rem;
     color: var(--color-ink);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
 }
 
-/* Sharp Architectural Swiss Buttons (Square/Subtle 6px radius — distinct from generic pills!) */
+.sb-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+/* ==========================================================================
+   FLAT DESIGN BUTTONS (Min 44px Touch Targets, Zero Heavy Shadows)
+   ========================================================================== */
 .stButton > button {
     min-height: 44px !important;
-    border-radius: 6px !important;
+    border-radius: 10px !important;
     font-family: var(--font-body) !important;
     font-weight: 700 !important;
-    font-size: 0.86rem !important;
-    letter-spacing: 0.01em !important;
+    font-size: 0.87rem !important;
     cursor: pointer !important;
     touch-action: manipulation !important;
     box-shadow: none !important;
@@ -248,418 +298,222 @@ summary:focus-visible {
                 color var(--dur) var(--ease) !important;
 }
 
-/* Resting Monochrome Black & White */
-.stButton > button[kind="secondary"] {
-    background-color: #FFFFFF !important;
-    border: 1.5px solid var(--color-ink) !important;
-    color: var(--color-ink) !important;
-}
-
-.stButton > button[kind="secondary"]:hover {
-    background-color: var(--color-primary-tint) !important;
-    border-color: var(--color-primary) !important;
-    color: var(--color-primary) !important;
-}
-
-.stButton > button[kind="secondary"]:active {
-    background-color: var(--color-primary) !important;
-    border-color: var(--color-primary) !important;
-    color: #FFFFFF !important;
-}
-
-/* Active / Clicked Feature State -> Scholarly Navy */
 .stButton > button[kind="primary"],
 div[data-testid="stFormSubmitButton"] > button {
     min-height: 44px !important;
-    background-color: var(--color-primary) !important;
-    border: 1.5px solid var(--color-primary) !important;
+    background-color: var(--color-primary-dark) !important;
+    border: 1.5px solid var(--color-primary-dark) !important;
     color: #FFFFFF !important;
-    border-radius: 6px !important;
+    border-radius: 10px !important;
     font-weight: 700 !important;
-    padding: 0.5rem 1.25rem !important;
 }
 
 .stButton > button[kind="primary"]:hover,
 div[data-testid="stFormSubmitButton"] > button:hover {
-    background-color: var(--color-primary-hover) !important;
-    border-color: var(--color-primary-hover) !important;
+    background-color: #115E59 !important;
+    border-color: #115E59 !important;
+}
+
+.stButton > button[kind="secondary"] {
+    background-color: #FFFFFF !important;
+    border: 1.5px solid #CBD5E1 !important;
+    color: #134E4A !important;
+}
+
+.stButton > button[kind="secondary"]:hover {
+    background-color: #CCFBF1 !important;
+    border-color: #0D9488 !important;
+    color: #0F766E !important;
 }
 
 /* ==========================================================================
-   LIGHT-MODE SWISS ACADEMIC HERO (Bright Paper + Framed Fountain Pen Gallery)
+   FLAT EDTECH WELCOME BANNER (Clean 2D Card + Flat Education Illustration)
    ========================================================================== */
-.swiss-hero {
+.lms-welcome-card {
     display: grid;
-    grid-template-columns: minmax(300px, 1.15fr) minmax(300px, 0.95fr);
-    gap: clamp(24px, 3.5vw, 48px);
+    grid-template-columns: minmax(290px, 1.35fr) minmax(240px, 0.85fr);
+    gap: 24px;
     align-items: center;
-    background: var(--color-surface);
-    border: 1.5px solid var(--color-ink);
-    padding: clamp(24px, 3.2vw, 44px);
-    margin: 8px 0 24px 0;
+    background: #FFFFFF;
+    border: 1.5px solid var(--color-border-teal);
+    border-radius: var(--radius-lg);
+    padding: clamp(20px, 2.6vw, 30px);
+    margin-bottom: 20px;
 }
 
 @media (max-width: 900px) {
-    .swiss-hero {
+    .lms-welcome-card {
         grid-template-columns: 1fr;
     }
 }
 
-.swiss-eyebrow {
-    display: inline-block;
+.lms-course-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--color-accent-soft);
+    color: #92400E;
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: var(--color-ink);
-    border: 1px solid var(--color-ink);
-    padding: 3px 10px;
-    margin-bottom: 16px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 10px;
 }
 
-.swiss-hero-title {
+.lms-welcome-title {
     font-family: var(--font-heading) !important;
-    font-size: clamp(2.15rem, 3.9vw, 3.35rem);
+    font-size: clamp(1.55rem, 2.5vw, 2.15rem);
     font-weight: 700;
-    line-height: 1.04;
-    letter-spacing: -0.02em;
-    color: var(--color-ink) !important;
+    line-height: 1.18;
+    color: var(--color-foreground) !important;
+    margin: 0 0 10px 0;
+}
+
+.lms-welcome-desc {
+    font-size: 0.94rem;
+    color: #334155;
+    line-height: 1.6;
+    max-width: 58ch;
     margin: 0 0 16px 0;
 }
 
-.swiss-hero-title em {
-    font-style: italic;
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 5px;
+.lms-welcome-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
-.swiss-hero-lead {
-    font-size: 1.02rem;
-    line-height: 1.65;
-    color: var(--color-ink-2);
-    max-width: 56ch;
-    margin: 0 0 22px 0;
-}
-
-.swiss-meta-strip {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 1.5px solid var(--color-ink);
-    padding-top: 14px;
-    gap: 12px;
-}
-
-@media (max-width: 540px) {
-    .swiss-meta-strip {
-        grid-template-columns: 1fr;
-    }
-}
-
-.swiss-meta-val {
-    font-family: var(--font-heading);
-    font-variant-numeric: tabular-nums;
-    font-size: 1.55rem;
-    font-weight: 700;
-    line-height: 1.1;
-    color: var(--color-ink);
-}
-
-.swiss-meta-lbl {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--color-muted);
-    margin-top: 2px;
-}
-
-/* Gallery Mat Frame for Monochrome Fountain Pen & Ink Strokes */
-.pen-gallery-frame {
-    background: var(--color-paper);
-    border: 1.5px solid var(--color-ink);
-    padding: 14px;
-    transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
-}
-
-.pen-gallery-frame:hover {
-    border-color: var(--color-primary);
+.lms-info-chip {
     background: var(--color-primary-tint);
+    border: 1px solid #99F6E4;
+    color: #134E4A;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 8px;
 }
 
-.pen-gallery-img-wrap {
-    position: relative;
-    border: 1px solid var(--color-border);
+.lms-art-box {
+    border-radius: 12px;
     overflow: hidden;
-    background: #FFFFFF;
+    border: 1px solid #CCFBF1;
+    background: #F0FDFA;
 }
 
-.pen-gallery-img-wrap img {
+.lms-art-box img {
     display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 10;
     object-fit: cover;
-    filter: grayscale(100%) contrast(1.08);
-    transition: filter 240ms var(--ease);
-}
-
-.pen-gallery-frame:hover .pen-gallery-img-wrap img {
-    filter: grayscale(0%) contrast(1.04);
-}
-
-.pen-gallery-caption {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-    padding-top: 8px;
-    border-top: 1px solid var(--color-border);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--color-muted);
 }
 
 /* ==========================================================================
-   SWISS 4-COLUMN FEATURE GRID (ui-ux-pro-max Feature-Rich Showcase Pattern)
+   FLAT LMS METRIC CARDS & SECTION HEADINGS
    ========================================================================== */
-.swiss-feature-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    border-top: 1.5px solid var(--color-ink);
-    border-left: 1.5px solid var(--color-ink);
-    margin: 16px 0 28px 0;
-}
-
-.swiss-feature-cell {
-    background: var(--color-surface);
-    border-right: 1.5px solid var(--color-ink);
-    border-bottom: 1.5px solid var(--color-ink);
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
-    transition: background-color var(--dur) var(--ease);
-}
-
-.swiss-feature-cell:hover {
-    background: var(--color-primary-tint);
-}
-
-.swiss-feature-cell:hover .sf-num {
-    color: var(--color-accent);
-}
-
-.swiss-feature-cell:hover .sf-title {
-    color: var(--color-primary);
-}
-
-.sf-num {
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: var(--color-muted);
-    letter-spacing: 0.06em;
-    transition: color var(--dur) var(--ease);
-}
-
-.sf-title {
-    font-family: var(--font-heading);
-    font-size: 1.28rem;
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--color-ink);
-    transition: color var(--dur) var(--ease);
-}
-
-.sf-desc {
-    font-size: 0.87rem;
-    color: var(--color-ink-2);
-    line-height: 1.55;
-}
-
-.sf-foot {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 600;
-    color: var(--color-ink);
-    padding-top: 8px;
-    border-top: 1px solid var(--color-border-soft);
-}
-
-/* ==========================================================================
-   3-TIER QUALITY GUIDE CARDS (Monochrome at Rest -> Semantic Color on Hover)
-   ========================================================================== */
-.tier-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px;
-    margin: 12px 0 28px 0;
-    align-items: stretch;
-}
-
-.tier-card {
-    background: var(--color-surface);
-    border: 1.5px solid var(--color-ink);
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
-    transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
-}
-
-.tier-card-hq:hover { background: #F0FDF4; border-color: #166534; }
-.tier-card-edit:hover { background: #FFFBEB; border-color: #B45309; }
-.tier-card-close:hover { background: #FEF2F2; border-color: #B91C1C; }
-
-.tier-tag {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 2px 8px;
-    border: 1px solid var(--color-ink);
-    color: var(--color-ink);
-}
-
-.tier-title {
-    font-family: var(--font-heading);
-    font-size: 1.32rem;
-    font-weight: 700;
-    color: var(--color-ink);
-}
-
-.tier-example {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    background: var(--color-paper);
-    border-left: 2px solid var(--color-ink);
-    padding: 8px 10px;
-    color: var(--color-ink-2);
-    line-height: 1.45;
-}
-
-/* ==========================================================================
-   SECTION HEADER & SHARED SWISS CARDS (Benchmark, Dataset, Analyzer, XAI)
-   ========================================================================== */
-.section-bar {
+.lms-section-head {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     flex-wrap: wrap;
     gap: 8px;
-    border-bottom: 2px solid var(--color-ink);
+    margin: 26px 0 14px 0;
     padding-bottom: 8px;
-    margin: 32px 0 16px 0;
+    border-bottom: 2px solid #CCFBF1;
 }
 
-.section-bar h2 {
+.lms-section-head h2 {
     font-family: var(--font-heading) !important;
-    font-size: clamp(1.4rem, 2vw, 1.8rem);
+    font-size: clamp(1.25rem, 1.75vw, 1.55rem);
     font-weight: 700;
-    color: var(--color-ink) !important;
+    color: var(--color-foreground) !important;
     margin: 0;
 }
 
-.section-bar span {
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    color: var(--color-muted);
+.lms-section-head span {
+    font-size: 0.82rem;
+    color: var(--color-muted-fg);
 }
 
-.adaptive-mono-grid {
+.lms-kpi-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
-    margin: 8px 0 24px 0;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin: 0 0 20px 0;
     align-items: stretch;
 }
 
-.mono-card {
-    background: var(--color-surface);
-    border: 1.5px solid var(--color-ink);
+.lms-kpi-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-top: 3px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0;
+    transition: border-color var(--dur) var(--ease);
+}
+
+.lms-kpi-card:hover {
+    border-color: var(--color-primary);
+}
+
+.lms-kpi-amber {
+    border-top-color: var(--color-accent);
+}
+
+.lms-kpi-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.lms-kpi-lbl {
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-muted-fg);
+}
+
+.lms-kpi-val {
+    font-family: var(--font-heading);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.5rem, 2.1vw, 1.88rem);
+    font-weight: 700;
+    color: var(--color-ink);
+    line-height: 1.1;
+}
+
+.lms-kpi-sub {
+    font-size: 0.8rem;
+    color: var(--color-muted-fg);
+    line-height: 1.4;
+}
+
+/* Verdict, Coach, & Case Cards */
+.verdict-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 8px 0 16px 0;
+    align-items: stretch;
+}
+
+.verdict-card {
+    border-radius: var(--radius-md);
     padding: 18px 20px;
+    border: 1.5px solid;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 8px;
-    min-width: 0;
-    transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
-}
-
-.mono-card:hover {
-    background: var(--color-primary-tint);
-    border-color: var(--color-primary);
-}
-
-.mono-card:hover .mc-val {
-    color: var(--color-primary);
-}
-
-.mono-card-inverted {
-    background: var(--color-ink);
-    border-color: var(--color-ink);
-    color: #FFFFFF;
-}
-
-.mono-card-inverted .mc-label { color: #CBD5E1; }
-.mono-card-inverted .mc-val { color: #FFFFFF; }
-.mono-card-inverted .mc-sub { color: #E2E8F0; }
-
-.mono-card-inverted:hover {
-    background: var(--color-primary);
-    border-color: var(--color-primary);
-}
-
-.mono-card-inverted:hover .mc-val {
-    color: #FDE68A;
-}
-
-.mc-label {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--color-muted);
-}
-
-.mc-val {
-    font-family: var(--font-heading);
-    font-variant-numeric: tabular-nums;
-    font-size: clamp(1.6rem, 2.2vw, 2.05rem);
-    font-weight: 700;
-    color: var(--color-ink);
-    line-height: 1.1;
-    overflow-wrap: anywhere;
-    transition: color var(--dur) var(--ease);
-}
-
-.mc-sub {
-    font-size: 0.85rem;
-    color: var(--color-ink-2);
-    line-height: 1.5;
-}
-
-/* Verdict, Coach, & Error Analysis Cards */
-.paper-verdict-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 16px;
-    margin: 8px 0 20px 0;
-    align-items: stretch;
-}
-
-.paper-verdict {
-    padding: 20px 22px;
-    border: 1.5px solid var(--color-ink);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
     min-width: 0;
 }
 
@@ -668,85 +522,83 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
 }
 
 .verdict-model {
     font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 600;
+    font-size: 0.72rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-ink-2);
+    color: #334155;
 }
 
 .verdict-latency {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     background: #FFFFFF;
-    color: var(--color-ink);
-    border: 1px solid var(--color-border);
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
     padding: 2px 8px;
+    color: #334155;
 }
 
 .verdict-badge {
     font-family: var(--font-heading);
-    font-size: clamp(1.3rem, 1.8vw, 1.55rem);
+    font-size: 1.32rem;
     font-weight: 700;
     line-height: 1.2;
 }
 
 .progress-track {
-    background: rgba(15, 23, 42, 0.12);
-    height: 7px;
+    background: rgba(15, 23, 42, 0.10);
+    border-radius: 999px;
+    height: 8px;
     width: 100%;
     overflow: hidden;
 }
 
 .progress-fill {
     height: 100%;
+    border-radius: 999px;
 }
 
-.coach-summary {
-    background: var(--color-surface);
-    border: 1.5px solid var(--color-ink);
+.lms-panel {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: var(--radius-md);
     padding: 18px 20px;
     margin-bottom: 14px;
 }
 
 .coach-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 12px;
     align-items: stretch;
 }
 
-.coach-tile {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    padding: 15px 16px;
+.coach-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
     display: flex;
     flex-direction: column;
     gap: 6px;
     min-width: 0;
-    transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 
-.coach-tile:hover {
-    border-color: var(--color-primary);
-    background: var(--color-primary-tint);
-}
-
-.coach-tile-head {
+.coach-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
 }
 
-.coach-tile-title {
-    font-size: 0.9rem;
+.coach-title {
+    font-size: 0.88rem;
     font-weight: 700;
     color: var(--color-ink);
 }
@@ -754,87 +606,84 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 .status-pill {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
-    font-size: 0.71rem;
-    font-weight: 600;
+    font-size: 0.7rem;
+    font-weight: 700;
     padding: 2px 8px;
+    border-radius: 6px;
     white-space: nowrap;
 }
 
-.pill-pass { background: #DCFCE7; color: #166534; }
-.pill-warn { background: #FEF3C7; color: #92400E; }
-.pill-fail { background: #FEE2E2; color: #991B1B; }
+.pill-pass { background: #DCFCE7; color: #15803D; }
+.pill-warn { background: #FEF3C7; color: #B45309; }
+.pill-fail { background: #FEE2E2; color: #B91C1C; }
 
 .case-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
     align-items: stretch;
     margin-top: 10px;
 }
 
-.case-tile {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-top: 2px solid var(--color-ink);
+.case-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-left: 4px solid var(--color-primary);
+    border-radius: var(--radius-md);
     padding: 16px 18px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
     min-width: 0;
-    transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 
-.case-tile:hover {
-    border-color: var(--color-primary);
-    background: var(--color-primary-tint);
-}
-
-.mono-callout {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-left: 4px solid var(--color-ink);
+.lms-callout {
+    background: #FFFFFF;
+    border: 1px solid #99F6E4;
+    border-left: 4px solid var(--color-primary);
+    border-radius: 10px;
     padding: 13px 16px;
-    font-size: 0.9rem;
-    color: var(--color-ink-2);
-    line-height: 1.6;
-    margin: 8px 0 16px 0;
+    font-size: 0.89rem;
+    color: #1E293B;
+    line-height: 1.55;
+    margin: 8px 0 14px 0;
 }
 
 .error-alert-box {
     background: #FEF2F2;
-    border: 1.5px solid #FECACA;
-    border-left: 4px solid #B91C1C;
-    padding: 14px 18px;
-    color: #7F1D1D;
-    font-size: 0.92rem;
-    margin-bottom: 16px;
+    border: 1px solid #FCA5A5;
+    border-left: 4px solid #DC2626;
+    border-radius: 10px;
+    padding: 13px 16px;
+    color: #991B1B;
+    font-size: 0.9rem;
+    margin-bottom: 14px;
 }
 
 /* ==========================================================================
-   INTERACTIVE STREAMLIT WIDGETS (Monochrome at Rest -> Scholarly Navy Active)
+   CLEAN FLAT FORM, RADIO & EXPANDER STYLING
    ========================================================================== */
 div[data-testid="stForm"] {
-    background: var(--color-surface);
-    border: 1.5px solid var(--color-ink);
-    border-radius: 4px;
+    background: #FFFFFF;
+    border: 1.5px solid #CCFBF1;
+    border-radius: var(--radius-lg);
     padding: 20px 22px;
 }
 
 div[data-testid="stForm"] input,
 div[data-testid="stForm"] textarea {
-    background-color: var(--color-paper) !important;
-    color: var(--color-ink) !important;
-    border: 1.5px solid var(--color-border) !important;
-    border-radius: 4px !important;
+    background-color: #F8FAFC !important;
+    color: #0F172A !important;
+    border: 1.5px solid #CBD5E1 !important;
+    border-radius: 10px !important;
     font-size: 0.94rem !important;
-    transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease) !important;
 }
 
 div[data-testid="stForm"] input:focus,
 div[data-testid="stForm"] textarea:focus {
     background-color: #FFFFFF !important;
     border-color: var(--color-primary) !important;
-    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.16) !important;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16) !important;
 }
 
 div[role="radiogroup"] {
@@ -844,21 +693,21 @@ div[role="radiogroup"] {
 div[role="radiogroup"] label[data-baseweb="radio"] {
     min-height: 44px;
     background: #FFFFFF;
-    border: 1.5px solid var(--color-ink);
-    border-radius: 4px;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 10px;
     padding: 6px 14px;
     cursor: pointer;
     transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 
 div[role="radiogroup"] label[data-baseweb="radio"]:hover {
-    background: var(--color-primary-tint);
     border-color: var(--color-primary);
+    background: #F0FDFA;
 }
 
 div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) {
-    background: var(--color-primary) !important;
-    border-color: var(--color-primary) !important;
+    background: var(--color-primary-dark) !important;
+    border-color: var(--color-primary-dark) !important;
 }
 
 div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) p {
@@ -867,10 +716,9 @@ div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) p {
 }
 
 div[data-testid="stExpander"] {
-    background: var(--color-surface);
-    border: 1.5px solid var(--color-border) !important;
-    border-radius: 4px !important;
-    transition: border-color var(--dur) var(--ease);
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 12px !important;
 }
 
 div[data-testid="stExpander"] summary {
@@ -883,34 +731,8 @@ div[data-testid="stExpander"]:has(details[open]) {
 }
 
 div[data-testid="stExpander"]:has(details[open]) summary p {
-    color: var(--color-primary) !important;
+    color: var(--color-primary-dark) !important;
     font-weight: 700 !important;
-}
-
-div[data-testid="stSidebar"] {
-    background: var(--color-surface);
-    border-right: 1.5px solid var(--color-ink);
-}
-
-.sb-status-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    background: var(--color-paper);
-    border: 1px solid var(--color-border);
-    padding: 10px 12px;
-    margin-bottom: 8px;
-    font-size: 0.84rem;
-    color: var(--color-ink);
-}
-
-.sb-dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    margin-right: 6px;
 }
 
 @media (prefers-reduced-motion: reduce) {
