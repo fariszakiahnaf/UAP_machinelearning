@@ -72,34 +72,41 @@ def render_highlighted_text_html(text: str, features: List[Dict[str, Any]]) -> s
             rendered.append(escaped)
             continue
 
-        intensity = min(0.32, 0.14 + 0.18 * (abs(wt) / max_abs))
+        intensity = min(0.88, 0.48 + 0.40 * (abs(wt) / max_abs))
         if wt > 0:
-            # Dark Observability: state-reserved signal emerald + solid underline + (+) cue
-            bg = f"rgba(34, 197, 94, {intensity:.2f})"
-            border_style = "2px solid #4ADE80"
-            color = "#DCFCE7"
+            # Adyen BFCM Thermal Receipt: Electric Mint highlight + solid Adyen Green underline + (+) cue
+            bg = f"rgba(45, 253, 150, {intensity:.2f})"
+            border_style = "2px solid #007F41"
+            color = "#001222"
             sign = "+"
-            marker = '<sup style="font-size:0.65em; font-weight:700; color:#4ADE80; margin-left:2px;" aria-hidden="true">+</sup>'
+            marker = '<sup style="font-size:0.65em; font-weight:700; color:#007F41; margin-left:2px;" aria-hidden="true">+</sup>'
         else:
-            # Dark Observability: state-reserved signal amber/coral + dashed underline + (-) cue
-            bg = f"rgba(245, 158, 11, {intensity:.2f})"
-            border_style = "2px dashed #FBBF24"
-            color = "#FEF3C7"
+            # Adyen BFCM Thermal Receipt: Warm butter/coral highlight + dashed red-orange underline + (-) cue
+            bg = f"rgba(247, 63, 1, {min(0.26, 0.10 + 0.16 * (abs(wt) / max_abs)):.2f})"
+            border_style = "2px dashed #CE3401"
+            color = "#001222"
             sign = ""
-            marker = '<sup style="font-size:0.65em; font-weight:700; color:#FBBF24; margin-left:2px;" aria-hidden="true">&minus;</sup>'
+            marker = '<sup style="font-size:0.65em; font-weight:700; color:#CE3401; margin-left:2px;" aria-hidden="true">&minus;</sup>'
 
         rendered.append(
             f'<span title="Kontribusi LIME: {sign}{wt:.4f}" '
             f'style="background:{bg}; border-bottom:{border_style}; color:{color}; '
-            f'padding:2px 6px; border-radius:5px; font-weight:600;">{escaped}{marker}</span>'
+            f'padding:1px 5px; border-radius:2px; font-weight:600;">{escaped}{marker}</span>'
         )
 
     return (
-        '<div role="region" aria-label="Sorotan kata berpengaruh LIME" '
-        'style="background:#0D121C; border:1px solid #243047; border-radius:10px; '
-        'padding:16px 18px; line-height:2.0; font-size:0.93rem; color:#E2E8F0; '
-        'font-family:Fira Sans,sans-serif; word-wrap:break-word; overflow-wrap:anywhere;">'
+        '<div role="region" aria-label="Struk sorotan kata berpengaruh LIME" '
+        'style="background:#F0FAFA; border:1px solid #001222; border-radius:0px; '
+        'padding:16px 18px; line-height:1.95; font-size:0.90rem; color:#001222; '
+        'font-family:IBM Plex Mono,ui-monospace,monospace; word-wrap:break-word; overflow-wrap:anywhere;">'
+        '<div style="display:flex; justify-content:space-between; font-size:0.68rem; font-weight:600; '
+        'letter-spacing:0.08em; text-transform:uppercase; color:#303E4B; '
+        'padding-bottom:8px; margin-bottom:10px; border-bottom:1px dashed rgba(0,18,34,0.32);">'
+        '<span>LIME TOKEN RECEIPT</span><span>+ SUPPORT / &minus; OPPOSE</span></div>'
         + "".join(rendered)
+        + '<div style="margin-top:12px; padding-top:8px; border-top:1px dashed rgba(0,18,34,0.32); '
+        'height:18px; background:repeating-linear-gradient(90deg,#001222 0 2px,transparent 2px 5px,'
+        '#001222 5px 6px,transparent 6px 8px,#001222 8px 11px,transparent 11px 14px);"></div>'
         + "</div>"
     )
 
