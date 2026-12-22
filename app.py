@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import base64
 import html
-import math
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -46,6 +45,23 @@ from src.xai_lime import (
     summarize_lime_educationally,
 )
 
+def render_html(markup: str) -> None:
+    """Render raw HTML/CSS reliably via st.html() (immune to Streamlit rehype-raw lazy-load fallbacks)."""
+    if hasattr(st, "html"):
+        st.html(markup)
+    else:
+        st.markdown(markup, unsafe_allow_html=True)
+
+
+def svg_img_tag(svg_markup: str, size: int = 20) -> str:
+    """Encode inline SVG as a DOMPurify-safe base64 <img> tag so st.html() preserves crisp vector icons."""
+    b64 = base64.b64encode(svg_markup.encode("utf-8")).decode("ascii")
+    return (
+        f'<img src="data:image/svg+xml;base64,{b64}" width="{size}" height="{size}" '
+        f'alt="" aria-hidden="true" style="display:block; flex-shrink:0;"/>'
+    )
+
+
 # ============================================================================
 # PAGE CONFIG & FLAT LMS DESIGN SYSTEM
 # ============================================================================
@@ -55,7 +71,7 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded",
 )
-st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
+render_html(CUSTOM_CSS)
 
 ASSETS_DIR = PROJECT_ROOT / "assets"
 
@@ -76,24 +92,27 @@ LMS_MODULES = [
 
 MODULE_TITLE_MAP = dict(LMS_MODULES)
 
-LMS_LOGO_SVG = (
-    '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" '
-    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+LMS_LOGO_SVG = svg_img_tag(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" '
+    'stroke-linecap="round" stroke-linejoin="round">'
     '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>'
     '<path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'
-    '</svg>'
+    '</svg>',
+    size=22,
 )
 
-ICON_CHECK_SVG = (
-    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" '
-    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
-    '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
+ICON_CHECK_SVG = svg_img_tag(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" '
+    'stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+    size=18,
 )
 
-ICON_BOLT_SVG = (
-    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" '
-    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
-    '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>'
+ICON_BOLT_SVG = svg_img_tag(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" '
+    'stroke-linecap="round" stroke-linejoin="round">'
+    '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    size=18,
 )
 
 
@@ -161,18 +180,17 @@ def render_topbar(active_key: str, bilstm_ok: bool, distilbert_ok: bool) -> None
         status_txt = "Bi-LSTM Live · 17.8 ms"
     else:
         status_txt = "Mode Analitik"
-    st.markdown(
+    render_html(
         f'<nav class="lms-topbar" aria-label="Lokasi Modul">'
         f'<div class="lms-crumb"><span>EduAsk LMS</span><span>/</span><strong>{html.escape(mod_name)}</strong></div>'
         f'<div class="lms-live-pill"><span class="pulse-dot" aria-hidden="true"></span><span>{html.escape(status_txt)}</span></div>'
-        f'</nav>',
-        unsafe_allow_html=True,
+        f'</nav>'
     )
 
 
 def render_section_head(title: str, subtitle: str = "") -> None:
     sub_html = f"<span>{html.escape(subtitle)}</span>" if subtitle else ""
-    st.markdown(f'<div class="lms-section-head"><h2>{html.escape(title)}</h2>{sub_html}</div>', unsafe_allow_html=True)
+    render_html(f'<div class="lms-section-head"><h2>{html.escape(title)}</h2>{sub_html}</div>')
 
 
 def render_lms_kpis(items: List[Tuple[str, str, str, bool]]) -> None:
@@ -187,7 +205,7 @@ def render_lms_kpis(items: List[Tuple[str, str, str, bool]]) -> None:
             f'<div class="lms-kpi-sub">{html.escape(sub)}</div>'
             f'</article>'
         )
-    st.markdown(f'<div class="lms-kpi-grid">{"".join(cards)}</div>', unsafe_allow_html=True)
+    render_html(f'<div class="lms-kpi-grid">{"".join(cards)}</div>')
 
 
 def render_verdict_cards(results: List[Dict[str, Any]]) -> None:
@@ -209,25 +227,20 @@ def render_verdict_cards(results: List[Dict[str, Any]]) -> None:
             f'<div style="font-size:0.85rem; color:#334155; line-height:1.5;">{html.escape(meta["summary"])}</div>'
             f'</article>'
         )
-    st.markdown(f'<div class="verdict-grid">{"".join(cards)}</div>', unsafe_allow_html=True)
+    render_html(f'<div class="verdict-grid">{"".join(cards)}</div>')
 
 
 def render_coaching_panel(rubric: Dict[str, Any], show_grid: bool = True) -> None:
-    """Animated Circular SVG MCVE Gauge + staggered 6-criterion checklist."""
-    score = int(rubric["score"])
+    """Animated Circular MCVE Progress Gauge (pure CSS conic-gradient) + staggered 6-criterion checklist."""
+    score = max(0, min(100, int(rubric["score"])))
     tier_color = rubric["tier_color"]
-    circumference = 2 * math.pi * 40  # ~251.33
-    dash_offset = circumference * (1.0 - max(0, min(100, score)) / 100.0)
+    deg = round(score * 3.6, 1)
 
-    st.markdown(
+    render_html(
         f'<div class="lms-panel gauge-panel">'
-        f'<div class="gauge-ring-wrap" role="progressbar" aria-label="Skor Kesiapan MCVE" aria-valuenow="{score}" aria-valuemin="0" aria-valuemax="100">'
-        f'<svg class="gauge-ring-svg" viewBox="0 0 92 92" aria-hidden="true">'
-        f'<circle cx="46" cy="46" r="40" fill="none" stroke="#E2E8F0" stroke-width="8"/>'
-        f'<circle class="gauge-ring-progress" cx="46" cy="46" r="40" fill="none" stroke="{tier_color}" '
-        f'stroke-width="8" stroke-linecap="round" stroke-dasharray="{circumference:.1f}" stroke-dashoffset="{dash_offset:.1f}"/>'
-        f'</svg>'
-        f'<div class="gauge-ring-center">'
+        f'<div class="gauge-ring-wrap" role="progressbar" aria-label="Skor Kesiapan MCVE" aria-valuenow="{score}" aria-valuemin="0" aria-valuemax="100" '
+        f'style="background:conic-gradient({tier_color} {deg}deg, #E2E8F0 {deg}deg);">'
+        f'<div class="gauge-ring-inner">'
         f'<span style="font-size:1.38rem; font-weight:700; color:{tier_color}; line-height:1;">{score}</span>'
         f'<span style="font-size:0.68rem; color:#64748B;">/ 100</span>'
         f'</div>'
@@ -240,8 +253,7 @@ def render_coaching_panel(rubric: Dict[str, Any], show_grid: bool = True) -> Non
         f'<strong>{rubric["word_count"]}</strong> kata &middot; <strong>{rubric["tag_count"]}</strong> tag pemrograman.'
         f'</div>'
         f'</div>'
-        f'</div>',
-        unsafe_allow_html=True,
+        f'</div>'
     )
 
     if not show_grid:
@@ -258,7 +270,7 @@ def render_coaching_panel(rubric: Dict[str, Any], show_grid: bool = True) -> Non
             f'<div style="font-size:0.84rem; color:#475569; line-height:1.5;">{html.escape(chk["advice"])}</div>'
             f'</article>'
         )
-    st.markdown(f'<div class="coach-grid">{"".join(tiles)}</div>', unsafe_allow_html=True)
+    render_html(f'<div class="coach-grid">{"".join(tiles)}</div>')
 
 
 def render_live_telemetry_chips(title: str, body: str, tags: str) -> None:
@@ -274,7 +286,7 @@ def render_live_telemetry_chips(title: str, body: str, tags: str) -> None:
         (f"Skor MCVE: {rubric['score']}/100", "tel-chip-ok" if rubric["score"] >= 80 else "tel-chip-warn"),
     ]
     chips_html = "".join(f'<span class="tel-chip {cls}">{html.escape(txt)}</span>' for txt, cls in chips)
-    st.markdown(f'<div class="telemetry-strip">{chips_html}</div>', unsafe_allow_html=True)
+    render_html(f'<div class="telemetry-strip">{chips_html}</div>')
 
 
 def style_plotly_axes(fig: go.Figure) -> go.Figure:
@@ -366,7 +378,7 @@ def page_lab_dashboard(
         else ""
     )
 
-    st.markdown(
+    render_html(
         '<section class="lms-welcome-card" aria-label="Ringkasan Platform EduAsk LMS">'
         '<div>'
         '<div class="lms-course-badge">UAP PEMBELAJARAN MESIN &middot; TEMA EDUCATION &middot; UMM</div>'
@@ -382,8 +394,7 @@ def page_lab_dashboard(
         '</div>'
         '</div>'
         f'{art_html}'
-        '</section>',
-        unsafe_allow_html=True,
+        '</section>'
     )
 
     render_lms_kpis([
@@ -433,9 +444,8 @@ def page_lab_dashboard(
             st.rerun()
 
     if st.session_state.get("preset_hint"):
-        st.markdown(
-            f'<div class="lms-callout"><strong>Info Contoh Uji:</strong> {html.escape(st.session_state["preset_hint"])}</div>',
-            unsafe_allow_html=True,
+        render_html(
+            f'<div class="lms-callout"><strong>Info Contoh Uji:</strong> {html.escape(st.session_state["preset_hint"])}</div>'
         )
 
     # Live Telemetry Strip reflecting current editor content
@@ -562,7 +572,7 @@ def page_lab_dashboard(
     saved = st.session_state.get("last_lab_result")
     with col_right:
         if saved is None:
-            st.markdown(
+            render_html(
                 '<div class="lms-panel">'
                 '<div class="lms-kpi-lbl">PANDUAN CEPAT PELAJAR</div>'
                 '<div style="font-family:Space Grotesk,sans-serif; font-size:1.18rem; font-weight:700; color:#134E4A; margin:4px 0 8px 0;">Siap Mengevaluasi Pertanyaan Anda</div>'
@@ -573,8 +583,7 @@ def page_lab_dashboard(
                 '<li>Klasifikasi <strong>HQ</strong>, <strong>LQ_EDIT</strong>, atau <strong>LQ_CLOSE</strong> beserta keyakinan model.</li>'
                 '<li>Sorotan kata berpengaruh berbasis <strong>LIME</strong> (+ teal / &minus; amber).</li>'
                 '<li>Gauge interaktif &amp; checklist revisi <strong>Rubrik MCVE (0&ndash;100)</strong>.</li>'
-                '</ul></div>',
-                unsafe_allow_html=True,
+                '</ul></div>'
             )
             if st.session_state["input_title"] or st.session_state["input_body"]:
                 preview_rubric = evaluate_question_rubric(
@@ -584,34 +593,30 @@ def page_lab_dashboard(
                 )
                 render_coaching_panel(preview_rubric, show_grid=False)
         elif saved.get("error"):
-            st.markdown(
+            render_html(
                 '<div class="error-alert-box" role="alert"><strong>Input masih kosong:</strong> '
                 'Mohon isi minimal <strong>Judul Pertanyaan</strong> atau <strong>Isi Pertanyaan</strong>, '
-                'atau klik salah satu tombol contoh cepat di atas.</div>',
-                unsafe_allow_html=True,
+                'atau klik salah satu tombol contoh cepat di atas.</div>'
             )
         else:
             if saved.get("distilbert_missing"):
-                st.markdown(
+                render_html(
                     '<div class="lms-callout" role="status"><strong>DistilBERT Live Belum Terpasang:</strong> letakkan '
                     '<code>uap_distilbert_model.zip</code> di folder root proyek atau masukkan Hugging Face Repo ID di Sidebar kiri. '
-                    'Seluruh metrik &amp; galeri LIME DistilBERT Colab tetap tersedia lengkap pada modul <strong>02</strong> &amp; <strong>04</strong>.</div>',
-                    unsafe_allow_html=True,
+                    'Seluruh metrik &amp; galeri LIME DistilBERT Colab tetap tersedia lengkap pada modul <strong>02</strong> &amp; <strong>04</strong>.</div>'
                 )
             res_list = saved["results"]
             if len(res_list) == 2:
                 if res_list[0]["predicted_label"] == res_list[1]["predicted_label"]:
                     lbl = res_list[0]["predicted_label"]
-                    st.markdown(
+                    render_html(
                         f'<div class="lms-callout" role="status" style="border-left-color:#15803D; background:#F0FDF4;">'
-                        f'<strong>Konsensus Model:</strong> Kedua model sepakat memprediksi <strong>{lbl}</strong> ({QUALITY_META[lbl]["short_id"]}).</div>',
-                        unsafe_allow_html=True,
+                        f'<strong>Konsensus Model:</strong> Kedua model sepakat memprediksi <strong>{lbl}</strong> ({QUALITY_META[lbl]["short_id"]}).</div>'
                     )
                 else:
-                    st.markdown(
+                    render_html(
                         f'<div class="lms-callout" role="status" style="border-left-color:#D97706; background:#FFFBEB;">'
-                        f'<strong>Perbedaan Prediksi:</strong> Bi-LSTM <strong>{res_list[0]["predicted_label"]}</strong> vs DistilBERT <strong>{res_list[1]["predicted_label"]}</strong>.</div>',
-                        unsafe_allow_html=True,
+                        f'<strong>Perbedaan Prediksi:</strong> Bi-LSTM <strong>{res_list[0]["predicted_label"]}</strong> vs DistilBERT <strong>{res_list[1]["predicted_label"]}</strong>.</div>'
                     )
 
             if res_list:
@@ -621,11 +626,10 @@ def page_lab_dashboard(
                 # Interactive Education Revision Simulator when prediction is LQ_CLOSE or LQ_EDIT!
                 top_pred = res_list[0]["predicted_label"]
                 if top_pred in ("LQ_CLOSE", "LQ_EDIT"):
-                    st.markdown(
+                    render_html(
                         '<div class="lms-callout" style="border-left-color:#D97706; background:#FFFBEB;">'
                         '<strong>Simulator Perbaikan Pelajar:</strong> Ingin melihat bagaimana revisi berbasis MCVE '
-                        '(kode minimal + pesan error + konteks jelas) mengubah prediksi menjadi <strong>HQ</strong>?</div>',
-                        unsafe_allow_html=True,
+                        '(kode minimal + pesan error + konteks jelas) mengubah prediksi menjadi <strong>HQ</strong>?</div>'
                     )
                     if st.button("Terapkan Contoh Revisi ke Versi HQ (MCVE)", key="btn_apply_hq_rev", type="secondary", use_container_width=True):
                         st.session_state["input_title"] = HQ_REVISION_DEMO["title"]
@@ -652,7 +656,7 @@ def page_lab_dashboard(
                 for col, (m_name, lime_res) in zip(lime_cols, lime_outs.items()):
                     with col:
                         st.markdown(f"**{m_name}** · Target `{lime_res['target_label']}`")
-                        st.markdown(render_highlighted_text_html(saved["combined_clean"], lime_res["features"]), unsafe_allow_html=True)
+                        render_html(render_highlighted_text_html(saved["combined_clean"], lime_res["features"]))
                         st.plotly_chart(
                             make_lime_bar_chart(lime_res["features"], f"Top-{len(lime_res['features'])} Kontribusi Kata ({m_name})"),
                             use_container_width=True,
@@ -682,7 +686,7 @@ def page_lab_dashboard(
                 fb = st.session_state["feedback_stats"]
                 st.caption(f"Ringkasan sesi: {fb['helpful']} membantu · {fb['needs_work']} masukan perbaikan")
 
-    st.markdown('<div style="height:10px;"></div>', unsafe_allow_html=True)
+    render_html('<div style="height:10px;"></div>')
     with st.expander(f"Riwayat Uji Sesi Ini ({len(st.session_state['analysis_history'])} pertanyaan) & Evaluasi Batch CSV"):
         if st.session_state["analysis_history"]:
             st.dataframe(pd.DataFrame(st.session_state["analysis_history"]), use_container_width=True, hide_index=True)
@@ -695,10 +699,9 @@ def page_lab_dashboard(
         if uploaded_csv is not None:
             batch_df = pd.read_csv(uploaded_csv)
             if "Title" not in batch_df.columns or "Body" not in batch_df.columns:
-                st.markdown(
+                render_html(
                     '<div class="error-alert-box" role="alert"><strong>Format kolom tidak sesuai:</strong> '
-                    'File CSV wajib memuat kolom <code>Title</code> dan <code>Body</code> (opsional: <code>Tags</code>).</div>',
-                    unsafe_allow_html=True,
+                    'File CSV wajib memuat kolom <code>Title</code> dan <code>Body</code> (opsional: <code>Tags</code>).</div>'
                 )
             else:
                 batch_df = batch_df.head(200).copy()
@@ -956,11 +959,10 @@ def page_dataset(artifacts: Dict[str, Any]) -> None:
             ]
             st.markdown("**Statistik Panjang Pertanyaan per Kelas (Kata)**")
             st.dataframe(pd.DataFrame(wc_rows), use_container_width=True, hide_index=True)
-            st.markdown(
+            render_html(
                 '<div class="lms-callout"><strong>Temuan Edukasi:</strong> Pertanyaan <strong>HQ</strong> memiliki median <strong>111 kata</strong> '
                 '(vs <code>LQ_EDIT</code> 91 kata dan <code>LQ_CLOSE</code> 81 kata), menunjukkan bahwa pelajar yang menyertakan konteks masalah, '
-                'potongan kode, dan pesan error menghasilkan pertanyaan jauh lebih berkualitas.</div>',
-                unsafe_allow_html=True,
+                'potongan kode, dan pesan error menghasilkan pertanyaan jauh lebih berkualitas.</div>'
             )
 
     with t3:
@@ -972,7 +974,7 @@ def page_dataset(artifacts: Dict[str, Any]) -> None:
             with fc2:
                 filter_cls = st.multiselect("Filter True Label:", LABEL_LIST, default=LABEL_LIST)
             with fc3:
-                st.markdown('<div style="height:28px;"></div>', unsafe_allow_html=True)
+                render_html('<div style="height:28px;"></div>')
                 only_disagree = st.checkbox("Hanya kasus berbeda prediksi", value=False)
             view_df = df_p[df_p["True_Label"].isin(filter_cls)]
             if search_kw.strip():
@@ -1030,7 +1032,7 @@ def page_xai_gallery(artifacts: Dict[str, Any]) -> None:
                 top_k_view = st.slider("Jumlah kata ditampilkan:", 5, 10, 10)
 
             sample = role_labels[chosen_key]
-            st.markdown(
+            render_html(
                 f'<div class="lms-panel">'
                 f'<div style="font-size:0.82rem; color:#475569; margin-bottom:6px;">'
                 f'Stack Overflow <strong>#{sample["id"]}</strong> &middot; True Label: '
@@ -1038,8 +1040,7 @@ def page_xai_gallery(artifacts: Dict[str, Any]) -> None:
                 f'Tags: <code>{html.escape(sample["tags"])}</code></div>'
                 f'<div style="font-family:Space Grotesk,sans-serif; font-size:1.2rem; font-weight:700; color:#134E4A; margin-bottom:6px;">{html.escape(sample["title"])}</div>'
                 f'<div style="font-size:0.87rem; color:#334155; line-height:1.55;">{html.escape(sample["body"][:460])}{"..." if len(sample["body"]) > 460 else ""}</div>'
-                f'</div>',
-                unsafe_allow_html=True,
+                f'</div>'
             )
 
             lc1, lc2 = st.columns(2)
@@ -1052,13 +1053,12 @@ def page_xai_gallery(artifacts: Dict[str, Any]) -> None:
                 pill_txt = "BENAR" if correct else "KELIRU"
                 feats = m_data["top_features_for_predicted"][:top_k_view]
                 with col:
-                    st.markdown(
+                    render_html(
                         f'<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">'
                         f'<span style="font-weight:700; font-size:0.95rem; color:#134E4A;">{m_title} &middot; <code>{pred_lbl}</code> ({conf:.1f}%)</span>'
-                        f'<span class="status-pill {pill_cls}">{pill_txt}</span></div>',
-                        unsafe_allow_html=True,
+                        f'<span class="status-pill {pill_cls}">{pill_txt}</span></div>'
                     )
-                    st.markdown(render_highlighted_text_html(sample["combined_text"], feats), unsafe_allow_html=True)
+                    render_html(render_highlighted_text_html(sample["combined_text"], feats))
                     st.plotly_chart(make_lime_bar_chart(feats, f"Top-{len(feats)} Bobot LIME ({m_title})"), use_container_width=True)
 
     with t2:
@@ -1082,7 +1082,7 @@ def page_xai_gallery(artifacts: Dict[str, Any]) -> None:
                     f'<div style="font-size:0.83rem; color:#475569; line-height:1.5; overflow-wrap:anywhere;">{html.escape(err["body_excerpt"])}...</div>'
                     f'</article>'
                 )
-            st.markdown(f'<div class="case-grid">{"".join(cards)}</div>', unsafe_allow_html=True)
+            render_html(f'<div class="case-grid">{"".join(cards)}</div>')
 
     with t3:
         fpath = FIGURES_DIR / "08_lime_bilstm_vs_distilbert.png"
@@ -1103,7 +1103,7 @@ def page_guide() -> None:
     ])
 
     with t1:
-        st.markdown(
+        render_html(
             '<div class="verdict-grid">'
             '<article class="lms-panel" style="border-top:4px solid #64748B;">'
             '<div class="lms-kpi-lbl">Model 01 &middot; Recurrent Deep Learning</div>'
@@ -1121,8 +1121,7 @@ def page_guide() -> None:
             '<strong>Optimasi:</strong> Dynamic Batch Padding, AdamW, Cosine Warmup 10%, Label Smoothing 0.05, FP16 Safetensors.<br>'
             '<strong>Profil:</strong> 66,96M parameter &middot; 128.40 MB &middot; <strong>Accuracy 75.34%</strong> &middot; <strong>ROC-AUC 90.45%</strong>.</div>'
             '</article>'
-            '</div>',
-            unsafe_allow_html=True,
+            '</div>'
         )
 
     with t2:
@@ -1171,27 +1170,25 @@ def main() -> None:
     bilstm = get_bilstm_predictor()
 
     with st.sidebar:
-        st.markdown(
+        render_html(
             f'<div class="lms-brand">'
             f'<div class="lms-brand-icon">{LMS_LOGO_SVG}</div>'
             f'<div><div class="lms-brand-title">EduAsk LMS</div><div class="lms-brand-sub">Programming Question Lab</div></div>'
-            f'</div>',
-            unsafe_allow_html=True,
+            f'</div>'
         )
 
-        st.markdown('<div class="sb-section-tag">MODUL PEMBELAJARAN</div>', unsafe_allow_html=True)
+        render_html('<div class="sb-section-tag">MODUL PEMBELAJARAN</div>')
         for mod_key, mod_label in LMS_MODULES:
             btn_type = "primary" if st.session_state["active_module"] == mod_key else "secondary"
             if st.button(mod_label, key=f"sb_nav_{mod_key}", type=btn_type, use_container_width=True):
                 st.session_state["active_module"] = mod_key
                 st.rerun()
 
-        st.markdown('<div class="sb-section-tag">STATUS MODEL LIVE</div>', unsafe_allow_html=True)
+        render_html('<div class="sb-section-tag">STATUS MODEL LIVE</div>')
         bi_dot = "#15803D" if bilstm is not None else "#DC2626"
         bi_txt = "Aktif · 20.7 MB" if bilstm is not None else "Tidak Ada"
-        st.markdown(
-            f'<div class="sb-status-card"><span><span class="sb-dot" style="background:{bi_dot};" aria-hidden="true"></span><strong>Bi-LSTM</strong></span><span style="color:#475569;">{bi_txt}</span></div>',
-            unsafe_allow_html=True,
+        render_html(
+            f'<div class="sb-status-card"><span><span class="sb-dot" style="background:{bi_dot};" aria-hidden="true"></span><strong>Bi-LSTM</strong></span><span style="color:#475569;">{bi_txt}</span></div>'
         )
 
         default_hf = get_secret_hf_repo()
@@ -1210,14 +1207,13 @@ def main() -> None:
             dt_dot, dt_txt = "#15803D", f"Aktif · {src_label}"
         else:
             dt_dot, dt_txt = "#D97706", "Menunggu Bobot"
-        st.markdown(
-            f'<div class="sb-status-card"><span><span class="sb-dot" style="background:{dt_dot};" aria-hidden="true"></span><strong>DistilBERT</strong></span><span style="color:#475569;">{dt_txt}</span></div>',
-            unsafe_allow_html=True,
+        render_html(
+            f'<div class="sb-status-card"><span><span class="sb-dot" style="background:{dt_dot};" aria-hidden="true"></span><strong>DistilBERT</strong></span><span style="color:#475569;">{dt_txt}</span></div>'
         )
         if distilbert is None and st.session_state.get("distilbert_load_error"):
             st.caption(f"Error: {st.session_state['distilbert_load_error'][:100]}")
 
-        st.markdown('<div class="sb-section-tag">PENGATURAN LIME</div>', unsafe_allow_html=True)
+        render_html('<div class="sb-section-tag">PENGATURAN LIME</div>')
         lime_num_features = st.slider("Jumlah Kata Kunci Top-K", min_value=5, max_value=15, value=10)
         lime_num_samples_bilstm = st.slider("Sampel Perturbasi Bi-LSTM", min_value=60, max_value=300, value=150, step=30)
         lime_num_samples_bert = st.slider("Sampel Perturbasi DistilBERT", min_value=40, max_value=200, value=80, step=20)

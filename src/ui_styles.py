@@ -195,9 +195,14 @@ CUSTOM_CSS = """
     }
 }
 
-@keyframes ringDraw {
+@keyframes ringPop {
     from {
-        stroke-dashoffset: 251.2;
+        opacity: 0;
+        transform: scale(0.88);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
     }
 }
 
@@ -219,22 +224,30 @@ CUSTOM_CSS = """
     }
 }
 
-html, body, [class*="css"] {
+.stApp {
     font-family: var(--font-body);
+    background-color: var(--color-background);
     color: var(--color-ink);
     font-size: 15.5px;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
 }
 
 code, pre {
     font-family: var(--font-mono) !important;
 }
 
-.stApp {
-    background-color: var(--color-background);
-    color: var(--color-ink);
-    overflow-x: hidden;
+/* Protect Streamlit native Material Symbols icons from font overrides */
+[data-testid="stIconMaterial"],
+.material-symbols-rounded,
+.material-symbols-outlined {
+    font-family: "Material Symbols Rounded", "Material Symbols Outlined", sans-serif !important;
+}
+
+.stHtml {
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
 header[data-testid="stHeader"] {
@@ -794,22 +807,19 @@ div[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
     position: relative;
     width: 92px;
     height: 92px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
+    animation: ringPop 420ms var(--ease-out) both;
 }
 
-.gauge-ring-svg {
-    transform: rotate(-90deg);
-    width: 92px;
-    height: 92px;
-}
-
-.gauge-ring-progress {
-    animation: ringDraw 720ms var(--ease-out) both;
-}
-
-.gauge-ring-center {
-    position: absolute;
-    inset: 0;
+.gauge-ring-inner {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: #FFFFFF;
     display: flex;
     flex-direction: column;
     align-items: center;
