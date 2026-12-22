@@ -72,41 +72,41 @@ def render_highlighted_text_html(text: str, features: List[Dict[str, Any]]) -> s
             rendered.append(escaped)
             continue
 
-        intensity = min(0.88, 0.48 + 0.40 * (abs(wt) / max_abs))
+        intensity = min(0.28, 0.11 + 0.17 * (abs(wt) / max_abs))
         if wt > 0:
-            # Adyen BFCM Thermal Receipt: Electric Mint highlight + solid Adyen Green underline + (+) cue
-            bg = f"rgba(45, 253, 150, {intensity:.2f})"
-            border_style = "2px solid #007F41"
-            color = "#001222"
+            # Hybrid Heron AI + Cal.com: crisp semantic emerald (+) with solid underline
+            bg = f"rgba(0, 165, 68, {intensity:.2f})"
+            border_style = "2px solid #008A38"
+            color = "#064E3B"
             sign = "+"
-            marker = '<sup style="font-size:0.65em; font-weight:700; color:#007F41; margin-left:2px;" aria-hidden="true">+</sup>'
+            marker = '<sup style="font-size:0.65em; font-weight:700; color:#008A38; margin-left:2px;" aria-hidden="true">+</sup>'
         else:
-            # Adyen BFCM Thermal Receipt: Warm butter/coral highlight + dashed red-orange underline + (-) cue
-            bg = f"rgba(247, 63, 1, {min(0.26, 0.10 + 0.16 * (abs(wt) / max_abs)):.2f})"
-            border_style = "2px dashed #CE3401"
-            color = "#001222"
+            # Hybrid Heron AI + Cal.com: Heron vermilion (#F15534) (-) with dashed underline
+            bg = f"rgba(241, 85, 52, {intensity:.2f})"
+            border_style = "2px dashed #CC4510"
+            color = "#7C2D12"
             sign = ""
-            marker = '<sup style="font-size:0.65em; font-weight:700; color:#CE3401; margin-left:2px;" aria-hidden="true">&minus;</sup>'
+            marker = '<sup style="font-size:0.65em; font-weight:700; color:#CC4510; margin-left:2px;" aria-hidden="true">&minus;</sup>'
 
         rendered.append(
             f'<span title="Kontribusi LIME: {sign}{wt:.4f}" '
             f'style="background:{bg}; border-bottom:{border_style}; color:{color}; '
-            f'padding:1px 5px; border-radius:2px; font-weight:600;">{escaped}{marker}</span>'
+            f'padding:2px 6px; border-radius:4px; font-weight:600;">{escaped}{marker}</span>'
         )
 
     return (
-        '<div role="region" aria-label="Struk sorotan kata berpengaruh LIME" '
-        'style="background:#F0FAFA; border:1px solid #001222; border-radius:0px; '
-        'padding:16px 18px; line-height:1.95; font-size:0.90rem; color:#001222; '
-        'font-family:IBM Plex Mono,ui-monospace,monospace; word-wrap:break-word; overflow-wrap:anywhere;">'
-        '<div style="display:flex; justify-content:space-between; font-size:0.68rem; font-weight:600; '
-        'letter-spacing:0.08em; text-transform:uppercase; color:#303E4B; '
-        'padding-bottom:8px; margin-bottom:10px; border-bottom:1px dashed rgba(0,18,34,0.32);">'
-        '<span>LIME TOKEN RECEIPT</span><span>+ SUPPORT / &minus; OPPOSE</span></div>'
+        '<div role="region" aria-label="Inspektor sorotan kata LIME" '
+        'style="background:#FFFFFF; border:1px solid #DEE1E6; border-radius:14px; '
+        'box-shadow:0 0 0 1px rgba(15,35,75,0.06), 0 1px 2px rgba(15,35,75,0.04); '
+        'padding:16px 18px; line-height:2.0; font-size:0.92rem; color:#242424; '
+        'font-family:Inter,Plus Jakarta Sans,sans-serif; word-wrap:break-word; overflow-wrap:anywhere;">'
+        '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; '
+        'font-family:IBM Plex Mono,monospace; font-size:0.69rem; font-weight:600; letter-spacing:0.06em; '
+        'text-transform:uppercase; color:#6A6E78; padding-bottom:9px; margin-bottom:10px; '
+        'border-bottom:1px dashed rgba(40,40,40,0.18);">'
+        '<span><span style="color:#F15534;">[XAI]</span> LIME TOKEN DIAGNOSTIC</span>'
+        '<span><span style="color:#008A38;">+ SUPPORT</span> &middot; <span style="color:#CC4510;">&minus; OPPOSE</span></span></div>'
         + "".join(rendered)
-        + '<div style="margin-top:12px; padding-top:8px; border-top:1px dashed rgba(0,18,34,0.32); '
-        'height:18px; background:repeating-linear-gradient(90deg,#001222 0 2px,transparent 2px 5px,'
-        '#001222 5px 6px,transparent 6px 8px,#001222 8px 11px,transparent 11px 14px);"></div>'
         + "</div>"
     )
 

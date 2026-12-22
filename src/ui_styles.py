@@ -1,25 +1,26 @@
 """
-Adyen BFCM 2026 — Live Receipt Design System adapted for EduAsk Programming Question Quality Dashboard.
+EduAsk Blueprint Workbench — Hybrid Heron AI (#1, Awwwards SOTD 7.7) + Cal.com (#4, Awwwards Nominee).
 
-Extracted directly from https://www.awwwards.com/sites/adyen-bfcm & https://bfcm.adyen.com/:
-- Core Canvas: Deep Midnight Navy (#001222), Elevated Controls (#1a2b3b), Ambient Glow (#023766)
-- Editorial Light Band: Warm Sand (#f6f5f4 / #efeeed), Pure White (#ffffff)
-- Brand & State Accents: Adyen Green (#00d16a / #5fce75 / #007f41), Ended Red (#f73f01 / #ce3401), Yellow (#ffc200)
-- Color-Coded Thermal Receipt Papers:
-  * HQ (Platform): #2DFD96 (Electric Mint)
-  * Bi-LSTM / Cities: #B9D6DA (Glacier Ice-Blue)
-  * LQ_EDIT (Shopping Hubs): #F7F0AF (Pale Butter-Yellow)
-  * LIME / LQ_CLOSE (Categories): #F0FAFA (Frosted Alabaster)
-- Typography: Plus Jakarta Sans (Adyen Sans) + IBM Plex Mono (AdyenMono) + Silkscreen (Geist Pixel)
-- Zero drop shadows, crisp 1px hairlines (#ffffff30 / #0012222d), serrated zigzag receipt tear edges,
-  vertical receipt barcodes, quint/expo reveal transitions, full prefers-reduced-motion & st.html() safety.
+Fuses:
+- Heron AI (Technical Drafting Blueprint):
+  * Warm architectural drafting-paper canvas (#F6F5F0) with 32px CAD gridlines
+  * Precision top ruler ticks, '+' corner crosshairs, bracketed monospace coordinates ([60,000], [01]..[05])
+  * High-signal vermilion-orange (#F15534) numbered diagnostic pins with translucent radar halo
+  * Hairline-divided inspector checklist rows with circular right-aligned status icons
+- Cal.com (Live DevTools Extracted SaaS Tokens):
+  * Floating frosted top navigation shell (rgba(244,244,244,0.78), blur(12px), 18px radius)
+  * Pure #FFFFFF cards with navy-tinted micro-elevation (--shadow-hp-lift: 0 0 0 1px #0f234b0f, 0 1px 2px #0f234b0a)
+  * Recessed #F3F4F6 input wells (--shadow-hp-well) & 4-corner riveted technical icon tiles
+  * Tactile beveled #242424 primary CTA buttons (inset 0 1px 0 rgba(255,255,255,0.16), 14px radius)
+  * #F3F4F6 pill FAQ accordions (20px radius), Cal.com expo-out curves cubic-bezier(0.19, 1, 0.22, 1) & 60ms stagger
 """
 
 from __future__ import annotations
 
 PRESET_QUESTIONS = {
     "HQ · Pandas read_html": {
-        "short_label": "HQ · PANDAS",
+        "short_label": "[01] HQ · Pandas",
+        "pin_code": "01",
         "title": "Pandas read_html raises ImportError: html5lib not found despite installing html5lib",
         "tags": "python, pandas, html5lib, beautifulsoup4",
         "body": (
@@ -35,10 +36,11 @@ PRESET_QUESTIONS = {
             "and restarted Jupyter kernel, yet `pd.read_html()` still fails. Why does Pandas not detect "
             "the installed parser package?"
         ),
-        "hint": "Receipt HQ (#34555135): judul spesifik, potongan kode minimal, traceback eksak, dan usaha pemecahan mandiri.",
+        "hint": "Pin [01] · Sample HQ (#34555135): judul spesifik, potongan kode minimal, traceback eksak, dan usaha troubleshooting mandiri.",
     },
     "LQ_EDIT · SQL Server": {
-        "short_label": "LQ_EDIT · SQL",
+        "short_label": "[02] LQ_EDIT · SQL",
+        "pin_code": "02",
         "title": "How to get all the child records from different tables based on given parent ID in sql server",
         "tags": "sql, sql-server",
         "body": (
@@ -48,20 +50,22 @@ PRESET_QUESTIONS = {
             "So, Now when i give SystemId then i have to retrieve all the records from Set and Items of each set "
             "and Versions of each Items in single storedprocedure."
         ),
-        "hint": "Receipt LQ_EDIT (#34552974): pertanyaan nyata namun banyak typo, tanpa skema tabel/contoh data, dan belum ada query percobaan.",
+        "hint": "Pin [02] · Sample LQ_EDIT (#34552974): masalah nyata namun banyak typo, tanpa skema tabel/contoh data, dan belum ada query JOIN.",
     },
     "LQ_CLOSE · Python List": {
-        "short_label": "LQ_CLOSE · LIST",
+        "short_label": "[03] LQ_CLOSE · List",
+        "pin_code": "03",
         "title": "Print list content in a given order",
         "tags": "python, list, python-2.7, for-loop",
         "body": (
             "lt = ['7,777.7', '777.7', '77,777.7', '77.7']\n"
             "How can I proceed to print the list content like this ? 7,777.7 777.7 77,777.7 77.7"
         ),
-        "hint": "Receipt LQ_CLOSE (#34559136): terlalu singkat tanpa aturan urutan, kode percobaan, maupun pesan error — klik tombol Reprint HQ setelah evaluasi!",
+        "hint": "Pin [03] · Sample LQ_CLOSE (#34559136): terlalu singkat tanpa aturan urutan, kode percobaan, maupun pesan error — uji tombol Auto-Revise MCVE setelah inspeksi!",
     },
     "Disagreement · React Native": {
-        "short_label": "DRIFT · REACT",
+        "short_label": "[04] Drift · React",
+        "pin_code": "04",
         "title": "React Native Post Request via Fetch throws Network Request Failed",
         "tags": "javascript, android, react-native, fetch",
         "body": (
@@ -76,7 +80,7 @@ PRESET_QUESTIONS = {
             "The app throws: TypeError: Network request failed. "
             "When I change the code to a GET request it works fine, and Postman also returns data correctly."
         ),
-        "hint": "Model Drift Sample (#34570193): Bi-LSTM keliru memprediksi LQ_EDIT, sedangkan DistilBERT tepat memprediksi HQ (96.8%).",
+        "hint": "Pin [04] · Model Drift (#34570193): Bi-LSTM keliru memprediksi LQ_EDIT, sedangkan DistilBERT tepat memprediksi HQ (96.8%).",
     },
 }
 
@@ -101,125 +105,115 @@ HQ_REVISION_DEMO = {
         "I already checked `pd.to_numeric(s, errors='coerce')`, however it replaces comma-separated entries with `NaN`. "
         "What is the idiomatic way in Pandas / Python to parse locale-formatted numeric strings cleanly before sorting?"
     ),
-    "hint": "Reprint HQ (MCVE 100/100): judul spesifik, potongan kode minimal, traceback ValueError eksak, dan usaha pemecahan mandiri!",
+    "hint": "Revisi Terverifikasi HQ (MCVE 100/100): judul spesifik, potongan kode minimal, traceback ValueError eksak, dan usaha pemecahan mandiri!",
 }
 
-# Color-Coded Thermal Receipt Stock directly extracted from bfcm.adyen.com (D23rtkeW.js)
 QUALITY_META = {
     "HQ": {
-        "code": "VERIFIED · HQ",
+        "code": "PASS · HQ",
+        "rule_ref": "EDU-MCVE §1.0",
         "badge": "HQ · Berkualitas Tinggi",
         "short_id": "Berkualitas Tinggi",
-        "paper": "#2DFD96",          # Exact Adyen PLATFORM Electric Mint thermal paper
-        "ink": "#001222",
-        "muted_ink": "#102435",
-        "stamp_bg": "#001222",
-        "stamp_fg": "#2DFD96",
-        "color": "#00D16A",
-        "bar": "#001222",
-        "summary": "Pertanyaan terstruktur & lengkap: siap dijawab komunitas tanpa revisi tambahan.",
+        "color": "#008A38",
+        "bg": "#F0FDF4",
+        "border": "#BBF7D0",
+        "pin_bg": "#00A544",
+        "bar": "#00A544",
+        "summary": "Pertanyaan terstruktur & reproduktif: memuat konteks teknis lengkap, kode minimal, dan siap dijawab komunitas.",
     },
     "LQ_EDIT": {
-        "code": "NEEDS EDIT · LQ_EDIT",
+        "code": "WARN · LQ_EDIT",
+        "rule_ref": "EDU-MCVE §2.1",
         "badge": "LQ_EDIT · Perlu Perbaikan",
         "short_id": "Perlu Penyuntingan",
-        "paper": "#F7F0AF",          # Exact Adyen SHOPPING HUBS Pale Butter-Yellow paper
-        "ink": "#001222",
-        "muted_ink": "#303E4B",
-        "stamp_bg": "#001222",
-        "stamp_fg": "#F7F0AF",
-        "color": "#FFC200",
-        "bar": "#001222",
-        "summary": "Inti pertanyaan valid, namun perlu penyuntingan struktur, kode contoh, atau kejelasan detail.",
+        "color": "#B45309",
+        "bg": "#FFFBEB",
+        "border": "#FDE68A",
+        "pin_bg": "#D97706",
+        "bar": "#F59E0B",
+        "summary": "Inti pertanyaan dapat dipahami, namun memerlukan penyuntingan struktur, kode contoh, atau kejelasan detail.",
     },
     "LQ_CLOSE": {
-        "code": "RISK CLOSE · LQ_CLOSE",
+        "code": "FAIL · LQ_CLOSE",
+        "rule_ref": "EDU-MCVE §3.4",
         "badge": "LQ_CLOSE · Berisiko Ditutup",
         "short_id": "Berisiko Ditutup",
-        "paper": "#F0FAFA",          # Exact Adyen CATEGORIES Frosted Alabaster paper + Red Stamp
-        "ink": "#001222",
-        "muted_ink": "#303E4B",
-        "stamp_bg": "#F73F01",
-        "stamp_fg": "#FFFFFF",
-        "color": "#F73F01",
-        "bar": "#F73F01",
-        "summary": "Terlalu umum atau singkat: minim kode reproduksi, traceback error, dan usaha mandiri.",
+        "color": "#CC4510",
+        "bg": "#FFF5F2",
+        "border": "#FECACA",
+        "pin_bg": "#F15534",
+        "bar": "#F15534",
+        "summary": "Pertanyaan terlalu umum atau singkat: minim kode reproduksi, traceback error, atau usaha pemecahan mandiri.",
     },
 }
 
 CHART_COLORS = {
-    "bilstm": "#B9D6DA",      # Exact Adyen Glacier Ice-Blue (baseline)
-    "distilbert": "#5FCE75",  # Exact Adyen Report Series 0 Green
-    "adyen_green": "#00D16A", # Exact Adyen Primary Green
-    "white": "#FFFFFF",       # Exact Adyen Report Series 1 White
-    "yellow": "#FFC200",      # Exact Adyen Warning Yellow
-    "red": "#F73F01",         # Exact Adyen Ended/Error Red
-    "navy": "#001222",        # Exact Adyen Dark Canvas
-    "elevated": "#1A2B3B",    # Exact Adyen Dark Surface
-    "muted": "#5C6874",       # Exact Adyen Slate Muted
-    "grid": "rgba(255, 255, 255, 0.11)",
+    "bilstm": "#5F6570",       # Cal.com neutral charcoal-slate (hatched)
+    "distilbert": "#F15534",   # Heron AI signature vermilion signal
+    "ink": "#242424",          # Cal.com primary ink
+    "emerald": "#00A544",      # Semantic pass / HQ
+    "amber": "#D97706",        # Semantic warning / LQ_EDIT
+    "vermilion": "#F15534",    # Semantic alert / LQ_CLOSE / active pin
+    "muted": "#D1D5DB",        # Faded node in Focus Mode (⌘H)
+    "grid": "#ECEEF2",
 }
 
 CUSTOM_CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
-    /* Exact bfcm.adyen.com Palette Tokens */
-    --color-black-3200: #001222;
-    --color-black-2800: #1a2b3b;
-    --color-black-1900: #5c6874;
-    --color-black-100: #f4f5f6;
-    --color-white: #ffffff;
-    --color-sand-100: #f6f5f4;
-    --color-sand-200: #efeeed;
-    --color-navy-glow: #023766;
+    /* Heron AI Drafting Canvas + Cal.com Crisp Surfaces */
+    --bg-vellum: #F6F5F0;
+    --bg-card: #FFFFFF;
+    --bg-surface-2: #F9FAFB;
+    --bg-well: #F3F4F6;
+    --bg-glass: rgba(244, 244, 244, 0.78);
 
-    --color-green-900: #00d16a;
-    --color-green-1400: #00a152;
-    --color-green-1800: #007f41;
-    --color-chart-0: #5fce75;
-    --color-red-1500: #f73f01;
-    --color-red-1800: #ce3401;
-    --color-yellow-600: #ffc200;
+    --ink-primary: #242424;
+    --ink-charcoal: #282828;
+    --ink-body: #374151;
+    --ink-subtle: #5F6570;
+    --ink-muted: #6A6E78;
 
-    /* Thermal Receipt Papers (D23rtkeW.js) */
-    --paper-mint: #2DFD96;
-    --paper-ice: #B9D6DA;
-    --paper-butter: #F7F0AF;
-    --paper-alabaster: #F0FAFA;
+    --line-hairline: #E5E7EB;
+    --line-card: #DEE1E6;
+    --line-draft: rgba(40, 40, 40, 0.14);
 
-    /* Theme-Adaptive Hairline Alphas */
-    --main-strong: rgba(255, 255, 255, 0.82);
-    --main-contrast: rgba(255, 255, 255, 0.56);
-    --main-elevated: rgba(255, 255, 255, 0.19);
-    --main-light-sec: rgba(255, 255, 255, 0.11);
-    --main-light-pri: rgba(255, 255, 255, 0.05);
+    /* Heron AI Vermilion Signal + Cal.com Semantic Status */
+    --accent-vermilion: #F15534;
+    --accent-vermilion-dark: #CC4510;
+    --accent-emerald: #00A544;
+    --accent-amber: #D97706;
+
+    /* Cal.com Navy-Tinted (#0f234b) Micro-Elevation Shadows */
+    --shadow-lift: 0 0 0 1px rgba(15, 35, 75, 0.06), 0 1px 2px rgba(15, 35, 75, 0.04);
+    --shadow-raised: inset 0 1px 0 #FFFFFF, 0 0 0 1px rgba(15, 35, 75, 0.07), 0 1px 2px rgba(15, 35, 75, 0.04);
+    --shadow-float: 0 0 0 1px rgba(15, 35, 75, 0.06), 0 4px 14px -4px rgba(15, 35, 75, 0.10);
+    --shadow-well: inset 0 1px 3px rgba(15, 35, 75, 0.10), inset 0 0 0 1px rgba(15, 35, 75, 0.05), 0 1px 0 #FFFFFF;
+    --shadow-btn-primary: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 2px rgba(0, 0, 0, 0.06);
 
     /* Typography */
-    --font-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-    --font-pixel: 'Silkscreen', 'IBM Plex Mono', monospace;
 
-    /* Exact Adyen Radii & Easing */
-    --radius-receipt: 0px;
-    --radius-chip: 4px;
-    --radius-btn: 6px;
-    --ease-ui: cubic-bezier(0.4, 0, 0.2, 1);
-    --ease-quint: cubic-bezier(0.23, 1, 0.32, 1);
+    /* Cal.com Radii & Expo-Out Curves */
+    --rad-sm: 8px;
+    --rad-md: 10px;
+    --rad-btn: 14px;
+    --rad-card: 18px;
+    --rad-faq: 20px;
     --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+    --ease-fly: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-ui: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ==========================================================================
-   ANIMATIONS (Quint / Expo reveals, Receipt Print Slide-Down, Marquee Ticker)
+   GPU-ACCELERATED MOTION (Cal.com Expo-Out Stagger + Heron AI Radar Halo)
    ========================================================================== */
-@keyframes uiReveal {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes receiptPrint {
-    from { opacity: 0; transform: translateY(-14px); }
+@keyframes hpReveal {
+    from { opacity: 0; transform: translateY(16px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
@@ -228,37 +222,39 @@ CUSTOM_CSS = """
     to { transform: scaleX(1); }
 }
 
-@keyframes marqueeScroll {
-    0% { transform: translateX(0%); }
-    100% { transform: translateX(-50%); }
+@keyframes radarHalo {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(241, 85, 52, 0.34); }
+    50% { box-shadow: 0 0 0 8px rgba(241, 85, 52, 0.0); }
 }
 
-@keyframes statusBlink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.35; }
+@keyframes ringScale {
+    from { opacity: 0; transform: scale(0.90); }
+    to { opacity: 1; transform: scale(1); }
 }
 
 /* ==========================================================================
-   BASE MIDNIGHT NAVY CANVAS (#001222) — ZERO DROP SHADOWS
+   DRAFTING-PAPER GRID CANVAS (Heron AI Vellum #F6F5F0 + 32px CAD Grid)
    ========================================================================== */
 .stApp {
-    font-family: var(--font-sans);
-    background-color: var(--color-black-3200);
-    background-image: linear-gradient(180deg, rgba(2, 55, 102, 0.0) 58%, rgba(2, 55, 102, 0.36) 100%);
-    background-attachment: fixed;
-    color: var(--color-white);
-    font-size: 15px;
-    line-height: 1.48;
+    font-family: var(--font-body);
+    color: var(--ink-primary);
+    background-color: var(--bg-vellum);
+    background-image:
+        linear-gradient(to right, rgba(15, 35, 75, 0.042) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 35, 75, 0.042) 1px, transparent 1px);
+    background-size: 32px 32px;
+    font-size: 14.5px;
+    line-height: 1.52;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
 }
 
 code, pre {
     font-family: var(--font-mono) !important;
-    background-color: #07192B !important;
-    color: #F0FAFA !important;
-    border: 1px solid var(--main-elevated);
-    border-radius: 3px;
+    background-color: #F3F4F6 !important;
+    color: #1F2937 !important;
+    border: 1px solid #E5E7EB;
+    border-radius: 6px;
 }
 
 /* Protect Streamlit Material Symbols icons */
@@ -274,29 +270,29 @@ code, pre {
 }
 
 header[data-testid="stHeader"] {
-    background: #001222 !important;
+    background: rgba(246, 245, 240, 0.90) !important;
     backdrop-filter: none !important;
-    border-bottom: 2px solid var(--color-green-900);
+    border-bottom: 1px solid rgba(40, 40, 40, 0.08);
 }
 
 .block-container,
 div[data-testid="stMainBlockContainer"] {
     padding-top: 3.9rem !important;
-    padding-bottom: 3rem;
+    padding-bottom: 3.2rem;
     padding-left: clamp(0.9rem, 2.4vw, 2.4rem) !important;
     padding-right: clamp(0.9rem, 2.4vw, 2.4rem) !important;
-    max-width: 1280px;
+    max-width: 1320px;
 }
 
 .stApp h1, .stApp h2, .stApp h3 {
-    font-family: var(--font-sans);
-    color: var(--color-white);
+    font-family: var(--font-display);
+    color: var(--ink-primary);
     letter-spacing: -0.02em;
     text-wrap: balance;
 }
 
 .stApp p, .stApp li, .stApp label, .stCaption {
-    color: var(--main-strong);
+    color: var(--ink-body);
 }
 
 button:focus-visible,
@@ -305,231 +301,367 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 summary:focus-visible {
-    outline: 2px solid var(--color-green-900) !important;
+    outline: 2px solid var(--accent-vermilion) !important;
     outline-offset: 2px !important;
 }
 
 /* ==========================================================================
-   ADYEN BFCM TOP HEADER BAR (Brand + Boxed Tag + Split Status Pill)
+   CAL.COM FLOATING FROSTED TOP SHELL + HERON AI COORDINATE META
    ========================================================================== */
-.adyen-topbar {
+.hybrid-topshell {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
-    padding: 10px 0 14px 0;
+    gap: 10px;
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid #DEE1E6;
+    border-radius: var(--rad-card);
+    box-shadow: var(--shadow-float);
+    padding: 10px 16px;
     margin-bottom: 14px;
-    border-bottom: 1px solid var(--main-light-sec);
-    animation: uiReveal 420ms var(--ease-quint) both;
+    animation: hpReveal 460ms var(--ease-expo) both;
 }
 
-.adyen-brand-row {
+.shell-brand {
     display: inline-flex;
     align-items: center;
     gap: 10px;
 }
 
-.adyen-wordmark {
-    font-family: var(--font-sans);
-    font-size: 1.18rem;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: var(--color-green-900);
-}
-
-.adyen-boxed-tag {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--color-white);
-    border: 1px solid var(--main-elevated);
-    border-radius: var(--radius-chip);
-    padding: 4px 8px;
-}
-
-.adyen-crumb {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--main-contrast);
-}
-
-.adyen-crumb strong {
-    color: var(--color-white);
-}
-
-.adyen-split-pill {
+/* Cal.com 4-corner riveted technical icon tile */
+.rivet-tile {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid #DEE1E6;
+    background:
+        radial-gradient(circle at 4px 4px, #D1D5DB 1.3px, transparent 1.4px),
+        radial-gradient(circle at calc(100% - 4px) 4px, #D1D5DB 1.3px, transparent 1.4px),
+        radial-gradient(circle at 4px calc(100% - 4px), #D1D5DB 1.3px, transparent 1.4px),
+        radial-gradient(circle at calc(100% - 4px) calc(100% - 4px), #D1D5DB 1.3px, transparent 1.4px),
+        linear-gradient(180deg, #FFFFFF 0%, #EFEFEF 100%);
+    box-shadow: inset 0 0 0 1.5px #FFFFFF, 0 1px 2px rgba(15, 35, 75, 0.06);
     display: inline-flex;
-    align-items: stretch;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.shell-title {
+    font-family: var(--font-display);
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.shell-sub {
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+}
+
+.shell-badges {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Cal.com Pill Badge with inner sub-chip */
+.cal-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 30px;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: var(--rad-sm);
+    padding: 3px 10px 3px 4px;
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
-    font-size: 0.72rem;
+    font-size: 0.71rem;
     font-weight: 500;
-    text-transform: uppercase;
-    color: var(--color-white);
+    color: var(--ink-primary);
+    box-shadow: var(--shadow-lift);
 }
 
-.adyen-split-left {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    border: 1px solid var(--main-elevated);
-    border-right: 0;
-    border-radius: 4px 0 0 4px;
-    padding: 5px 9px;
-    background: var(--color-black-2800);
+.cal-sub-chip {
+    background: #F3F4F6;
+    color: #242424;
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
 }
 
-.adyen-split-right {
-    display: inline-flex;
-    align-items: center;
-    border: 1px solid var(--main-elevated);
-    border-radius: 0 4px 4px 0;
-    padding: 5px 9px;
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--main-strong);
+.cal-sub-chip-orange {
+    background: var(--accent-vermilion);
+    color: #FFFFFF;
 }
 
-.live-dot-green {
-    width: 7px;
-    height: 7px;
-    border-radius: 9999px;
-    background: var(--color-green-900);
-    display: inline-block;
-    animation: statusBlink 2.2s ease-in-out infinite;
-}
-
-.live-dot-red {
-    width: 7px;
-    height: 7px;
-    border-radius: 9999px;
-    background: var(--color-red-1500);
-    display: inline-block;
+.cal-sub-chip-green {
+    background: #DCFCE7;
+    color: #008A38;
 }
 
 /* ==========================================================================
-   MONUMENTAL HERO STATEMENT + MONOSPACE CHAPTER MARQUEE RIBBON
+   HERON AI ARCHITECTURAL BLUEPRINT FRAME (Ruler Ticks + Crosshairs + Pins)
    ========================================================================== */
-.adyen-hero-band {
-    padding: 8px 0 18px 0;
-    animation: uiReveal 500ms var(--ease-quint) both;
-}
-
-.adyen-pixel-display {
-    font-family: var(--font-pixel);
-    font-size: clamp(1.75rem, 3.6vw, 3.15rem);
-    font-weight: 400;
-    line-height: 0.96;
-    letter-spacing: -0.04em;
-    text-transform: uppercase;
-    color: var(--color-white);
-    margin: 0 0 10px 0;
-}
-
-.adyen-pixel-display span {
-    color: var(--color-green-900);
-}
-
-.adyen-hero-lead {
-    font-size: 0.96rem;
-    color: var(--main-strong);
-    max-width: 68ch;
-    margin: 0;
-    line-height: 1.5;
-}
-
-.adyen-marquee-wrap {
-    width: 100%;
+.blueprint-hero {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid #282828;
+    border-radius: var(--rad-card);
+    box-shadow: var(--shadow-float);
     overflow: hidden;
-    border-top: 1px solid var(--main-elevated);
-    border-bottom: 1px solid var(--main-elevated);
-    background: rgba(26, 43, 59, 0.45);
-    padding: 8px 0;
-    margin: 14px 0 18px 0;
-    white-space: nowrap;
+    margin-bottom: 18px;
+    animation: hpReveal 560ms var(--ease-expo) both;
 }
 
-.adyen-marquee-track {
-    display: inline-block;
+/* Precision CAD ruler strip across the top of the frame */
+.blueprint-ruler {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 7px 16px;
+    background:
+        repeating-linear-gradient(90deg, rgba(40,40,40,0.22) 0 1px, transparent 1px 12px) left bottom / 100% 5px no-repeat,
+        #FAF9F5;
+    border-bottom: 1px solid rgba(40, 40, 40, 0.14);
     font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 500;
-    letter-spacing: 0.09em;
+    font-size: 0.68rem;
+    font-weight: 600;
     text-transform: uppercase;
-    color: var(--main-strong);
-    animation: marqueeScroll 55s linear infinite;
+    letter-spacing: 0.07em;
+    color: var(--ink-subtle);
 }
 
-.adyen-marquee-track span {
-    color: var(--color-green-900);
-    margin: 0 14px;
+.bp-coord {
+    color: var(--accent-vermilion);
+    font-weight: 700;
+}
+
+.blueprint-body {
+    display: grid;
+    grid-template-columns: minmax(280px, 1.45fr) minmax(240px, 0.85fr);
+    gap: 0;
+}
+
+@media (max-width: 900px) {
+    .blueprint-body { grid-template-columns: 1fr; }
+}
+
+.bp-left {
+    padding: 20px 22px;
+    border-right: 1px dashed rgba(40, 40, 40, 0.22);
+    position: relative;
+}
+
+@media (max-width: 900px) {
+    .bp-left { border-right: none; border-bottom: 1px dashed rgba(40, 40, 40, 0.22); }
+}
+
+.bp-crosshair {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: rgba(40, 40, 40, 0.35);
+    user-select: none;
+}
+
+.bp-headline {
+    font-family: var(--font-display) !important;
+    font-size: clamp(1.38rem, 2.3vw, 2.02rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    color: #242424 !important;
+    margin: 6px 0 10px 0;
+}
+
+.bp-headline span {
+    color: var(--accent-vermilion);
+}
+
+.bp-lead {
+    font-size: 0.90rem;
+    color: var(--ink-body);
+    line-height: 1.55;
+    max-width: 60ch;
+    margin: 0 0 14px 0;
+}
+
+.bp-pins-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.heron-pin-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #FAF9F5;
+    border: 1px solid #DEE1E6;
+    border-radius: 8px;
+    padding: 5px 10px 5px 6px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #242424;
+}
+
+.heron-pin-sq {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 3px;
+    background: var(--accent-vermilion);
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    font-weight: 700;
+    animation: radarHalo 2.6s ease-in-out infinite;
+}
+
+.bp-right {
+    padding: 18px 20px;
+    background: #FAF9F5;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.bp-rail-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(40, 40, 40, 0.14);
+}
+
+.bp-rail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(40, 40, 40, 0.10);
+    font-size: 0.82rem;
+    color: #242424;
+}
+
+.bp-rail-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+.bp-rail-val {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 0.80rem;
+    color: #242424;
 }
 
 /* ==========================================================================
-   MONUMENTAL PIXEL KPI GRID (Hairline-Separated, Zero Drop Shadow)
+   CAL.COM FEATURE KPI GRID (White Elevated Cards + Riveted Micro-Badges)
    ========================================================================== */
-.adyen-kpi-grid {
+.cal-kpi-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-    border-top: 1px solid var(--main-elevated);
-    border-bottom: 1px solid var(--main-elevated);
-    margin: 0 0 22px 0;
+    gap: 12px;
+    margin: 0 0 18px 0;
+    align-items: stretch;
 }
 
-.adyen-kpi-cell {
-    padding: 18px 16px;
-    border-right: 1px solid var(--main-light-sec);
+.cal-kpi-card {
+    background: #FFFFFF;
+    border: 1px solid var(--line-card);
+    border-radius: var(--rad-card);
+    box-shadow: var(--shadow-lift);
+    padding: 16px 18px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 6px;
     min-width: 0;
-    animation: uiReveal 460ms var(--ease-quint) both;
-    transition: background-color 200ms var(--ease-ui);
+    animation: hpReveal 520ms var(--ease-expo) both;
+    transition: transform 200ms var(--ease-expo), box-shadow 180ms var(--ease-ui), border-color 180ms var(--ease-ui);
 }
 
-.adyen-kpi-cell:last-child { border-right: none; }
-.adyen-kpi-cell:nth-child(2) { animation-delay: 80ms; }
-.adyen-kpi-cell:nth-child(3) { animation-delay: 160ms; }
-.adyen-kpi-cell:nth-child(4) { animation-delay: 240ms; }
+.cal-kpi-card:nth-child(2) { animation-delay: 60ms; }
+.cal-kpi-card:nth-child(3) { animation-delay: 120ms; }
+.cal-kpi-card:nth-child(4) { animation-delay: 180ms; }
 
-.adyen-kpi-cell:hover {
-    background: var(--main-light-pri);
+.cal-kpi-card:hover {
+    border-color: #282828;
+    box-shadow: var(--shadow-float);
+    transform: translateY(-2px);
 }
 
-.adyen-kpi-lbl {
+.cal-kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.cal-kpi-lbl {
     font-family: var(--font-mono);
-    font-size: 0.70rem;
-    font-weight: 500;
+    font-size: 0.68rem;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--main-contrast);
+    color: var(--ink-muted);
 }
 
-.adyen-kpi-num {
-    font-family: var(--font-pixel);
+.cal-kpi-tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #F3F4F6;
+    color: #242424;
+}
+
+.cal-kpi-tag-orange {
+    background: rgba(241, 85, 52, 0.12);
+    color: var(--accent-vermilion-dark);
+}
+
+.cal-kpi-val {
+    font-family: var(--font-display);
     font-variant-numeric: tabular-nums;
-    font-size: clamp(1.45rem, 2.2vw, 2.05rem);
-    font-weight: 400;
-    line-height: 0.96;
-    letter-spacing: -0.04em;
-    color: var(--color-green-900);
+    font-size: clamp(1.48rem, 2.0vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+    line-height: 1.1;
 }
 
-.adyen-kpi-sub {
+.cal-kpi-sub {
     font-size: 0.79rem;
-    color: var(--main-strong);
+    color: var(--ink-subtle);
     line-height: 1.4;
 }
 
 /* ==========================================================================
-   SECTION HEADINGS & LIVE TELEMETRY CHIPS
+   SECTION HEADERS, TELEMETRY WELL & HERON DIAGNOSTIC VERDICT CARDS
    ========================================================================== */
-.adyen-section-head {
+.hybrid-sec-head {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -537,29 +669,33 @@ summary:focus-visible {
     gap: 8px;
     margin: 22px 0 12px 0;
     padding-bottom: 8px;
-    border-bottom: 1px solid var(--main-elevated);
+    border-bottom: 1px dashed rgba(40, 40, 40, 0.22);
 }
 
-.adyen-section-head h2 {
-    font-family: var(--font-sans) !important;
+.hybrid-sec-head h2 {
+    font-family: var(--font-display) !important;
     font-size: 1.18rem;
-    font-weight: 600;
-    color: var(--color-white) !important;
+    font-weight: 700;
+    color: #242424 !important;
     margin: 0;
 }
 
-.adyen-section-head span {
+.hybrid-sec-head span {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.71rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--main-contrast);
+    color: var(--ink-muted);
 }
 
-.telemetry-strip {
+.telemetry-well {
     display: flex;
     flex-wrap: wrap;
     gap: 7px;
+    background: #F3F4F6;
+    box-shadow: var(--shadow-well);
+    border-radius: 12px;
+    padding: 8px 10px;
     margin: 6px 0 12px 0;
 }
 
@@ -568,435 +704,266 @@ summary:focus-visible {
     align-items: center;
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
-    font-size: 0.71rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    padding: 4px 9px;
-    border-radius: var(--radius-chip);
-    background: var(--color-black-2800);
-    border: 1px solid var(--main-elevated);
-    color: var(--color-white);
+    font-size: 0.70rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    color: #374151;
 }
 
 .tel-chip-ok {
-    border-color: var(--color-green-900);
-    color: var(--paper-mint);
+    background: #F0FDF4;
+    border-color: #BBF7D0;
+    color: #008A38;
 }
 
 .tel-chip-warn {
-    border-color: var(--color-yellow-600);
-    color: var(--paper-butter);
+    background: #FFF5F2;
+    border-color: #FECACA;
+    color: #CC4510;
 }
 
-/* ==========================================================================
-   SIGNATURE PHYSICAL THERMAL RECEIPT CARD (0px radius + Zigzag + Barcode!)
-   ========================================================================== */
-.receipt-grid {
+/* Heron AI Diagnostic Verdict Cards with Numbered Pin + Cal.com Card Polish */
+.verdict-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-    gap: 18px;
-    margin: 8px 0 16px 0;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 12px;
+    margin: 6px 0 12px 0;
     align-items: stretch;
 }
 
-.adyen-receipt {
-    position: relative;
-    border-radius: 0px;
-    padding: 20px 18px 18px 18px;
-    color: #001222;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
-    min-width: 0;
-    border: 1px solid transparent;
-    animation: receiptPrint 520ms var(--ease-quint) both;
-    transition: transform 280ms var(--ease-quint), border-color 180ms var(--ease-ui), outline-color 180ms var(--ease-ui);
-    outline: 1px solid transparent;
-    outline-offset: 5px;
-}
-
-.adyen-receipt:nth-child(2) { animation-delay: 110ms; }
-
-.adyen-receipt:hover {
-    outline: 1px solid #ffffff;
-    transform: translateY(-3px) rotate(-0.35deg);
-}
-
-/* Zigzag serrated thermal paper edge top & bottom (pure CSS, DOMPurify-safe) */
-.receipt-zig-top {
-    height: 8px;
-    margin: -20px -18px 6px -18px;
-    background:
-        linear-gradient(135deg, #001222 50%, transparent 50%) 0 0 / 12px 12px repeat-x,
-        linear-gradient(225deg, #001222 50%, transparent 50%) 0 0 / 12px 12px repeat-x;
-}
-
-.receipt-zig-bottom {
-    height: 8px;
-    margin: 6px -18px -18px -18px;
-    background:
-        linear-gradient(315deg, #001222 50%, transparent 50%) 0 0 / 12px 12px repeat-x,
-        linear-gradient(45deg, #001222 50%, transparent 50%) 0 0 / 12px 12px repeat-x;
-}
-
-.receipt-cat-tag {
-    display: inline-block;
-    align-self: center;
-    font-family: var(--font-mono);
-    font-size: 0.67rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 3px 9px;
-    border: 1px solid #001222;
-}
-
-.receipt-model-title {
-    font-family: var(--font-sans);
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #001222;
-    text-align: center;
-    line-height: 1.18;
-    margin: 2px 0 0 0;
-}
-
-.receipt-model-sub {
-    font-family: var(--font-mono);
-    font-size: 0.70rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #303E4B;
-    text-align: center;
-}
-
-.receipt-rule {
-    border: 0;
-    border-top: 1px dashed rgba(0, 18, 34, 0.36);
-    margin: 2px 0;
-}
-
-.receipt-big-stat {
-    text-align: center;
-    padding: 4px 0;
-}
-
-.receipt-big-label {
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #303E4B;
-}
-
-.receipt-big-num {
-    font-family: var(--font-pixel);
-    font-variant-numeric: tabular-nums;
-    font-size: 2.05rem;
-    line-height: 0.96;
-    letter-spacing: -0.04em;
-    color: #001222;
-    margin-top: 4px;
-}
-
-.receipt-kv-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    font-size: 0.74rem;
-    color: #102435;
-    padding: 2px 0;
-}
-
-.receipt-kv-row strong {
-    color: #001222;
-    font-weight: 700;
-}
-
-.receipt-rank-dot {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 17px;
-    height: 17px;
-    border-radius: 9999px;
-    background: #001222;
-    color: #FFFFFF;
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    font-weight: 700;
-    margin-right: 6px;
-    flex-shrink: 0;
-}
-
-.receipt-barcode {
-    height: 22px;
-    width: 100%;
-    margin-top: 4px;
-    background: repeating-linear-gradient(
-        90deg,
-        #001222 0 2px, transparent 2px 4px,
-        #001222 4px 7px, transparent 7px 9px,
-        #001222 9px 10px, transparent 10px 13px,
-        #001222 13px 16px, transparent 16px 18px,
-        #001222 18px 19px, transparent 19px 23px
-    );
-}
-
-.receipt-footer-meta {
-    display: flex;
-    justify-content: space-between;
-    font-family: var(--font-mono);
-    font-size: 0.64rem;
-    text-transform: uppercase;
-    color: #303E4B;
-}
-
-/* ==========================================================================
-   ALTERNATING WARM SAND EDITORIAL BAND (#f6f5f4 — Adyen /report Signature!)
-   ========================================================================== */
-.adyen-sand-band {
-    background: var(--color-sand-100);
-    color: #001222;
-    border: 1px solid #001222;
-    border-radius: 0px;
-    padding: clamp(18px, 2.4vw, 28px);
-    margin: 18px 0;
-    animation: uiReveal 480ms var(--ease-quint) both;
-}
-
-.sand-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding-bottom: 12px;
-    margin-bottom: 16px;
-    border-bottom: 1px solid rgba(0, 18, 34, 0.22);
-}
-
-.sand-title {
-    font-family: var(--font-pixel);
-    font-size: clamp(1.15rem, 1.9vw, 1.65rem);
-    letter-spacing: -0.03em;
-    text-transform: uppercase;
-    color: #001222;
-    margin: 0;
-}
-
-.sand-sub {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    color: #5C6874;
-}
-
-.sand-insight-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 14px;
-    align-items: stretch;
-}
-
-.sand-box {
+.verdict-card {
     background: #FFFFFF;
-    border: 1px solid #001222;
-    border-radius: 0px;
-    padding: 16px;
+    border: 1px solid #282828;
+    border-radius: 14px;
+    box-shadow: var(--shadow-lift);
+    padding: 15px 17px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 8px;
+    gap: 9px;
     min-width: 0;
-    transition: background-color 180ms var(--ease-ui);
+    animation: hpReveal 440ms var(--ease-expo) both;
 }
 
-.sand-box:hover {
-    background: #EFEEED;
-}
+.verdict-card:nth-child(2) { animation-delay: 65ms; }
 
-.sand-box-top {
+.verdict-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
 }
 
-.sand-index-sq {
+.verdict-pin-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.verdict-pin {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 24px;
-    height: 24px;
-    background: #001222;
+    width: 21px;
+    height: 21px;
+    border-radius: 3px;
     color: #FFFFFF;
+    font-size: 0.66rem;
+    font-weight: 700;
+}
+
+.verdict-latency {
     font-family: var(--font-mono);
-    font-size: 0.76rem;
-    font-weight: 700;
-}
-
-.sand-metric-pixel {
-    font-family: var(--font-pixel);
     font-variant-numeric: tabular-nums;
-    font-size: 1.55rem;
-    line-height: 0.96;
-    letter-spacing: -0.04em;
-    color: #007F41;
+    font-size: 0.69rem;
+    background: #F3F4F6;
+    border: 1px solid #E5E7EB;
+    border-radius: 6px;
+    padding: 2px 7px;
+    color: #374151;
 }
 
-.sand-box-title {
-    font-family: var(--font-sans);
-    font-size: 0.94rem;
+.verdict-badge {
+    font-family: var(--font-display);
+    font-size: 1.18rem;
     font-weight: 700;
-    color: #001222;
-    line-height: 1.3;
+    line-height: 1.2;
 }
 
-.sand-box-desc {
-    font-size: 0.82rem;
-    color: #303E4B;
-    line-height: 1.48;
+.progress-track {
+    background: #F3F4F6;
+    border-radius: 999px;
+    height: 7px;
+    width: 100%;
+    overflow: hidden;
 }
 
-/* ==========================================================================
-   MCVE RECEIPT GAUGE, CALLOUTS & ERROR CARDS
-   ========================================================================== */
-.adyen-panel {
-    background: rgba(26, 43, 59, 0.42);
-    border: 1px solid var(--main-elevated);
-    border-radius: 0px;
+.progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    transform-origin: left center;
+    animation: barGrowX 520ms var(--ease-expo) both;
+}
+
+/* Heron AI Hairline-Divided Inspector Checklist + Cal.com Score Card */
+.cal-panel {
+    background: #FFFFFF;
+    border: 1px solid var(--line-card);
+    border-radius: var(--rad-card);
+    box-shadow: var(--shadow-lift);
     padding: 16px 18px;
     margin-bottom: 12px;
-    animation: uiReveal 420ms var(--ease-quint) both;
+    animation: hpReveal 440ms var(--ease-expo) both;
 }
 
 .gauge-panel {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 16px;
     flex-wrap: wrap;
 }
 
 .gauge-ring-wrap {
     position: relative;
-    width: 88px;
-    height: 88px;
+    width: 84px;
+    height: 84px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    animation: ringScale 420ms var(--ease-expo) both;
 }
 
 .gauge-ring-inner {
-    width: 70px;
-    height: 70px;
+    width: 66px;
+    height: 66px;
     border-radius: 50%;
-    background: #001222;
+    background: #FFFFFF;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-family: var(--font-pixel);
+    font-family: var(--font-display);
     font-variant-numeric: tabular-nums;
 }
 
-.coach-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-    gap: 10px;
-    align-items: stretch;
+/* Signature Heron AI Hairline-Divided Checklist Inspector */
+.heron-checklist {
+    background: #FFFFFF;
+    border: 1px solid var(--line-card);
+    border-radius: var(--rad-card);
+    box-shadow: var(--shadow-lift);
+    overflow: hidden;
 }
 
-.coach-card {
-    background: #F6F5F4;
-    border: 1px solid #001222;
-    border-radius: 0px;
-    padding: 14px 15px;
-    color: #001222;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-width: 0;
-}
-
-.coach-head {
+.heron-chk-row {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    gap: 8px;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 13px 18px;
+    border-bottom: 1px solid #ECEEF2;
+    transition: background-color 150ms var(--ease-ui);
 }
 
-.coach-title {
-    font-size: 0.86rem;
+.heron-chk-row:last-child { border-bottom: none; }
+.heron-chk-row:hover { background: #FAF9F5; }
+
+.heron-chk-code {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
     font-weight: 700;
-    color: #001222;
+    color: var(--accent-vermilion);
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
 }
 
-.status-pill {
+.heron-chk-title {
+    font-size: 0.89rem;
+    font-weight: 600;
+    color: #242424;
+    margin-bottom: 2px;
+}
+
+.heron-chk-advice {
+    font-size: 0.80rem;
+    color: var(--ink-subtle);
+    line-height: 1.48;
+}
+
+.heron-chk-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
-    font-size: 0.67rem;
+    font-size: 0.69rem;
     font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 2px;
+    padding: 4px 10px;
+    border-radius: 999px;
     white-space: nowrap;
+    flex-shrink: 0;
 }
 
-.pill-pass { background: #2DFD96; color: #001222; border: 1px solid #001222; }
-.pill-warn { background: #F7F0AF; color: #001222; border: 1px solid #001222; }
-.pill-fail { background: #F73F01; color: #FFFFFF; border: 1px solid #001222; }
+.pill-pass { background: #F0FDF4; color: #008A38; border: 1px solid #BBF7D0; }
+.pill-warn { background: #FFF5F2; color: #CC4510; border: 1px solid #FECACA; }
+.pill-fail { background: #FEF2F2; color: #DC2626; border: 1px solid #FCA5A5; }
 
-.adyen-callout {
-    background: var(--color-black-2800);
-    border: 1px solid var(--main-elevated);
-    border-left: 3px solid var(--color-green-900);
-    border-radius: 0px;
+.cal-callout {
+    background: #FFFFFF;
+    border: 1px solid #DEE1E6;
+    border-left: 3px solid var(--accent-vermilion);
+    border-radius: 10px;
+    box-shadow: var(--shadow-lift);
     padding: 11px 14px;
-    font-size: 0.85rem;
-    color: var(--main-strong);
+    font-size: 0.84rem;
+    color: #374151;
     line-height: 1.5;
     margin: 8px 0 12px 0;
 }
 
 .error-alert-box {
-    background: rgba(247, 63, 1, 0.14);
-    border: 1px solid var(--color-red-1500);
-    border-left: 4px solid var(--color-red-1500);
-    border-radius: 0px;
-    padding: 11px 14px;
-    color: #FFFFFF;
-    font-size: 0.86rem;
+    background: #FFF5F2;
+    border: 1px solid #FCA5A5;
+    border-left: 4px solid #F15534;
+    border-radius: 10px;
+    padding: 12px 15px;
+    color: #7C2D12;
+    font-size: 0.87rem;
     margin-bottom: 12px;
 }
 
 .case-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 12px;
     align-items: stretch;
     margin-top: 8px;
 }
 
 .case-card {
-    background: #F6F5F4;
-    border: 1px solid #001222;
-    border-top: 4px solid #001222;
-    border-radius: 0px;
-    padding: 15px 16px;
-    color: #001222;
+    background: #FFFFFF;
+    border: 1px solid var(--line-card);
+    border-radius: 14px;
+    box-shadow: var(--shadow-lift);
+    padding: 15px 17px;
     display: flex;
     flex-direction: column;
     gap: 6px;
     min-width: 0;
-    transition: opacity 180ms var(--ease-ui), transform 220ms var(--ease-quint);
+    transition: transform 200ms var(--ease-expo), border-color 160ms var(--ease-ui), opacity 160ms var(--ease-ui);
 }
 
 .case-card:hover {
+    border-color: #282828;
     transform: translateY(-2px);
 }
 
@@ -1006,20 +973,11 @@ summary:focus-visible {
 }
 
 /* ==========================================================================
-   SIDEBAR & STREAMLIT NATIVE WIDGETS — EXACT ADYEN RADII (4px / 6px)
+   CAL.COM TACTILE BEVELED BUTTONS, SEGMENTED TABS, FORMS & PILL FAQ ACCORDIONS
    ========================================================================== */
 div[data-testid="stSidebar"] {
-    background-color: #07182B;
-    border-right: 1px solid var(--main-light-sec);
-}
-
-.sb-brand {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 4px 2px 12px 2px;
-    border-bottom: 1px solid var(--main-light-sec);
-    margin-bottom: 12px;
+    background-color: #FFFFFF;
+    border-right: 1px solid #E5E7EB;
 }
 
 .sb-section-tag {
@@ -1027,178 +985,214 @@ div[data-testid="stSidebar"] {
     font-size: 0.66rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: var(--main-contrast);
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
     margin: 14px 0 7px 0;
 }
 
 .sb-node-card {
-    background: var(--color-black-2800);
-    border: 1px solid var(--main-elevated);
-    border-radius: var(--radius-chip);
-    padding: 8px 10px;
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    padding: 8px 11px;
     margin-bottom: 7px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--color-white);
+    font-size: 0.73rem;
+    color: #242424;
 }
 
-/* Primary Pill = Solid #FFFFFF bg + #001222 ink (Exact Adyen Explore/Report Active Pill!) */
+.sb-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+/* Tactile Cal.com Primary (#242424 + top inner bevel) & Secondary (#FFFFFF outlined) Buttons */
 .stButton > button {
     min-height: 44px !important;
-    border-radius: var(--radius-chip) !important;
-    font-family: var(--font-mono) !important;
+    border-radius: var(--rad-btn) !important;
+    font-family: var(--font-body) !important;
     font-weight: 600 !important;
-    font-size: 0.75rem !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.04em !important;
+    font-size: 0.82rem !important;
     cursor: pointer !important;
     touch-action: manipulation !important;
+    transition: background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui),
+                box-shadow 150ms var(--ease-ui), transform 110ms var(--ease-ui) !important;
+}
+
+.stButton > button:active {
+    transform: scale(0.985) !important;
     box-shadow: none !important;
-    transition: background-color 250ms var(--ease-ui), color 250ms var(--ease-ui), border-color 250ms var(--ease-ui) !important;
 }
 
 .stButton > button[kind="primary"],
 div[data-testid="stFormSubmitButton"] > button {
-    min-height: 46px !important;
-    background-color: #FFFFFF !important;
-    border: 1px solid #FFFFFF !important;
-    color: #001222 !important;
-    border-radius: var(--radius-btn) !important;
-    font-family: var(--font-mono) !important;
-    font-weight: 700 !important;
+    min-height: 44px !important;
+    background-color: #242424 !important;
+    border: 1px solid #242424 !important;
+    color: #FFFFFF !important;
+    border-radius: var(--rad-btn) !important;
+    box-shadow: var(--shadow-btn-primary) !important;
+    font-weight: 600 !important;
 }
 
 .stButton > button[kind="primary"]:hover,
 div[data-testid="stFormSubmitButton"] > button:hover {
-    background-color: var(--color-green-900) !important;
-    border-color: var(--color-green-900) !important;
-    color: #001222 !important;
+    background-color: #363636 !important;
+    border-color: #363636 !important;
 }
 
 .stButton > button[kind="secondary"] {
-    background-color: var(--color-black-2800) !important;
-    border: 1px solid var(--main-elevated) !important;
-    color: var(--color-white) !important;
-    backdrop-filter: blur(2px);
+    background-color: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
+    color: #242424 !important;
+    box-shadow: 0 1px 2px rgba(15, 35, 75, 0.04) !important;
 }
 
 .stButton > button[kind="secondary"]:hover {
-    background-color: #FFFFFF !important;
-    border-color: #FFFFFF !important;
-    color: #001222 !important;
+    background-color: #F3F4F6 !important;
+    border-color: #282828 !important;
+    color: #111111 !important;
 }
 
-/* Exact Adyen Tabs */
+/* Cal.com Segmented Tabs (10px radius) */
 div[data-testid="stTabs"] [role="tablist"] {
     gap: 6px;
-    background: var(--color-black-2800);
-    border: 1px solid var(--main-elevated);
-    border-radius: var(--radius-chip);
+    background: #F3F4F6;
+    box-shadow: var(--shadow-well);
+    border-radius: 12px;
     padding: 4px;
     overflow-x: auto;
 }
 
 div[data-testid="stTabs"] button[role="tab"] {
     min-height: 38px;
-    border-radius: 4px !important;
-    padding: 5px 13px !important;
+    border-radius: var(--rad-md) !important;
+    padding: 5px 14px !important;
     font-family: var(--font-mono) !important;
     font-weight: 600 !important;
     font-size: 0.74rem !important;
-    text-transform: uppercase !important;
-    color: var(--main-strong) !important;
+    color: var(--ink-muted) !important;
     border: none !important;
+    transition: background-color 120ms ease-out, color 120ms ease-out !important;
 }
 
 div[data-testid="stTabs"] button[role="tab"]:hover {
-    background: rgba(255, 255, 255, 0.12) !important;
-    color: #FFFFFF !important;
+    color: #242424 !important;
 }
 
 div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
     background: #FFFFFF !important;
-    color: #001222 !important;
+    color: #242424 !important;
+    box-shadow: var(--shadow-lift) !important;
 }
 
 div[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
     display: none !important;
 }
 
-/* Forms & Inputs */
+/* Cal.com Elevated White Form Card + #F3F4F6 Recessed Inputs */
 div[data-testid="stForm"] {
-    background: rgba(26, 43, 59, 0.42);
-    border: 1px solid var(--main-elevated);
-    border-radius: 0px;
+    background: #FFFFFF;
+    border: 1px solid var(--line-card);
+    border-radius: var(--rad-card);
+    box-shadow: var(--shadow-lift);
     padding: 18px 20px;
 }
 
 div[data-testid="stForm"] input,
 div[data-testid="stForm"] textarea,
 div[data-testid="stTextInput"] input {
-    background-color: #001222 !important;
-    color: #FFFFFF !important;
-    border: 1px solid var(--main-elevated) !important;
-    border-radius: var(--radius-chip) !important;
+    background-color: #F3F4F6 !important;
+    color: #242424 !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 10px !important;
     font-size: 0.90rem !important;
+    transition: background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui) !important;
 }
 
 div[data-testid="stForm"] input:focus,
 div[data-testid="stForm"] textarea:focus,
 div[data-testid="stTextInput"] input:focus {
-    border-color: var(--color-green-900) !important;
-    box-shadow: none !important;
+    background-color: #FFFFFF !important;
+    border-color: #242424 !important;
+    box-shadow: 0 0 0 3px rgba(241, 85, 52, 0.14) !important;
 }
 
 div[role="radiogroup"] { gap: 7px !important; }
 
 div[role="radiogroup"] label[data-baseweb="radio"] {
     min-height: 42px;
-    background: var(--color-black-2800);
-    border: 1px solid var(--main-elevated);
-    border-radius: var(--radius-chip);
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
     padding: 5px 12px;
     cursor: pointer;
+    transition: background-color 140ms var(--ease-ui), border-color 140ms var(--ease-ui);
 }
 
 div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) {
-    background: #FFFFFF !important;
-    border-color: #FFFFFF !important;
+    background: #242424 !important;
+    border-color: #242424 !important;
 }
 
 div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) p {
-    color: #001222 !important;
-    font-weight: 700 !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
 }
 
+/* Cal.com Soft #F3F4F6 Pill FAQ Accordions (20px radius, smooth expo open) */
 div[data-testid="stExpander"] {
-    background: rgba(26, 43, 59, 0.42);
-    border: 1px solid var(--main-elevated) !important;
-    border-radius: 0px !important;
+    background: #F3F4F6 !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: var(--rad-faq) !important;
+    margin-bottom: 8px;
+    transition: background-color 180ms var(--ease-expo), border-color 180ms var(--ease-expo);
+}
+
+div[data-testid="stExpander"]:has(details[open]) {
+    background: #FFFFFF !important;
+    border-color: #282828 !important;
+    box-shadow: var(--shadow-lift);
+}
+
+div[data-testid="stExpander"] summary {
+    min-height: 48px;
+    padding: 4px 8px;
+    cursor: pointer;
+}
+
+div[data-testid="stExpander"] summary p {
+    font-weight: 600 !important;
+    color: #242424 !important;
 }
 
 div[data-testid="stDataFrame"] {
     overflow-x: auto;
-    border-radius: 0px;
-    border: 1px solid var(--main-elevated);
+    border-radius: 14px;
+    border: 1px solid #DEE1E6;
+    background: #FFFFFF;
 }
 
-/* Mobile & Tablet Responsive Breakpoints (375px / 480px / 768px) */
+/* Responsive Breakpoints (375px / 480px / 768px) */
 @media (max-width: 768px) {
     .block-container,
     div[data-testid="stMainBlockContainer"] {
         padding-top: 3.8rem !important;
     }
-    .adyen-kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    .adyen-kpi-cell { border-right: none; border-bottom: 1px solid var(--main-light-sec); }
+    .hybrid-topshell { padding: 8px 12px; border-radius: 14px; }
+    .cal-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .heron-chk-row { flex-direction: column; gap: 6px; }
     .gauge-panel { flex-direction: column; align-items: flex-start; }
 }
 
 @media (max-width: 480px) {
-    .adyen-kpi-grid, .receipt-grid, .sand-insight-grid, .coach-grid, .case-grid {
+    .cal-kpi-grid, .verdict-grid, .case-grid {
         grid-template-columns: 1fr;
     }
 }
@@ -1211,7 +1205,6 @@ div[data-testid="stDataFrame"] {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
-    .adyen-marquee-track { animation: none !important; }
 }
 </style>
 """
