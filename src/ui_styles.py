@@ -1,25 +1,21 @@
 """
-EduAsk Blueprint Workbench — Hybrid Heron AI (#1, Awwwards SOTD 7.7) + Cal.com (#4, Awwwards Nominee).
+EduAsk Blueprint Workbench — Visually Audited Hybrid Heron AI (#1) + Cal.com (#4) Design System.
 
-Fuses:
-- Heron AI (Technical Drafting Blueprint):
-  * Warm architectural drafting-paper canvas (#F6F5F0) with 32px CAD gridlines
-  * Precision top ruler ticks, '+' corner crosshairs, bracketed monospace coordinates ([60,000], [01]..[05])
-  * High-signal vermilion-orange (#F15534) numbered diagnostic pins with translucent radar halo
-  * Hairline-divided inspector checklist rows with circular right-aligned status icons
-- Cal.com (Live DevTools Extracted SaaS Tokens):
-  * Floating frosted top navigation shell (rgba(244,244,244,0.78), blur(12px), 18px radius)
-  * Pure #FFFFFF cards with navy-tinted micro-elevation (--shadow-hp-lift: 0 0 0 1px #0f234b0f, 0 1px 2px #0f234b0a)
-  * Recessed #F3F4F6 input wells (--shadow-hp-well) & 4-corner riveted technical icon tiles
-  * Tactile beveled #242424 primary CTA buttons (inset 0 1px 0 rgba(255,255,255,0.16), 14px radius)
-  * #F3F4F6 pill FAQ accordions (20px radius), Cal.com expo-out curves cubic-bezier(0.19, 1, 0.22, 1) & 60ms stagger
+Fixes every single Streamlit 1.65 DOM/CSS edge case verified in Chrome DevTools:
+- Strict white text (#FFFFFF) on primary & form-submit buttons (never overridden by body p rules)
+- Native React Aria st.tabs styling ([data-testid="stTabs"] [role="tab"][aria-selected="true"])
+- Unified Inter + Space Grotesk + IBM Plex Mono across ALL native Streamlit inputs & labels
+- Clean frosted transparent top stHeader + hidden Deploy chrome so scrolling never clips cards
+- Distinct visual hierarchy: frosted Cal.com global nav bar vs compact Heron AI monospace pin chips
+- Alive GPU micro-animations, hover lifts, tactile button bevels, radar halo pins, and Cal.com
+  expo-out cubic-bezier(0.19, 1, 0.22, 1) transitions that work reliably across Windows desktop setups.
 """
 
 from __future__ import annotations
 
 PRESET_QUESTIONS = {
     "HQ · Pandas read_html": {
-        "short_label": "[01] HQ · Pandas",
+        "short_label": "01 · HQ Pandas",
         "pin_code": "01",
         "title": "Pandas read_html raises ImportError: html5lib not found despite installing html5lib",
         "tags": "python, pandas, html5lib, beautifulsoup4",
@@ -36,10 +32,10 @@ PRESET_QUESTIONS = {
             "and restarted Jupyter kernel, yet `pd.read_html()` still fails. Why does Pandas not detect "
             "the installed parser package?"
         ),
-        "hint": "Pin [01] · Sample HQ (#34555135): judul spesifik, potongan kode minimal, traceback eksak, dan usaha troubleshooting mandiri.",
+        "hint": "Pin [01] · Sample HQ (#34555135): judul spesifik, potongan kode minimal, traceback eksak, dan usaha pemecahan mandiri.",
     },
     "LQ_EDIT · SQL Server": {
-        "short_label": "[02] LQ_EDIT · SQL",
+        "short_label": "02 · LQ_EDIT SQL",
         "pin_code": "02",
         "title": "How to get all the child records from different tables based on given parent ID in sql server",
         "tags": "sql, sql-server",
@@ -53,7 +49,7 @@ PRESET_QUESTIONS = {
         "hint": "Pin [02] · Sample LQ_EDIT (#34552974): masalah nyata namun banyak typo, tanpa skema tabel/contoh data, dan belum ada query JOIN.",
     },
     "LQ_CLOSE · Python List": {
-        "short_label": "[03] LQ_CLOSE · List",
+        "short_label": "03 · LQ_CLOSE List",
         "pin_code": "03",
         "title": "Print list content in a given order",
         "tags": "python, list, python-2.7, for-loop",
@@ -64,7 +60,7 @@ PRESET_QUESTIONS = {
         "hint": "Pin [03] · Sample LQ_CLOSE (#34559136): terlalu singkat tanpa aturan urutan, kode percobaan, maupun pesan error — uji tombol Auto-Revise MCVE setelah inspeksi!",
     },
     "Disagreement · React Native": {
-        "short_label": "[04] Drift · React",
+        "short_label": "04 · Drift React",
         "pin_code": "04",
         "title": "React Native Post Request via Fetch throws Network Request Failed",
         "tags": "javascript, android, react-native, fetch",
@@ -148,13 +144,14 @@ QUALITY_META = {
 }
 
 CHART_COLORS = {
-    "bilstm": "#5F6570",       # Cal.com neutral charcoal-slate (hatched)
+    "bilstm_bg": "#E2E8F0",    # Visible light architectural slate fill
+    "bilstm_fg": "#334155",    # Crisp CAD hatch ink
     "distilbert": "#F15534",   # Heron AI signature vermilion signal
     "ink": "#242424",          # Cal.com primary ink
     "emerald": "#00A544",      # Semantic pass / HQ
     "amber": "#D97706",        # Semantic warning / LQ_EDIT
-    "vermilion": "#F15534",    # Semantic alert / LQ_CLOSE / active pin
-    "muted": "#D1D5DB",        # Faded node in Focus Mode (⌘H)
+    "vermilion": "#F15534",    # Semantic alert / LQ_CLOSE
+    "muted": "#D1D5DB",        # Faded node in Focus Filter
     "grid": "#ECEEF2",
 }
 
@@ -163,12 +160,11 @@ CUSTOM_CSS = """
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
-    /* Heron AI Drafting Canvas + Cal.com Crisp Surfaces */
     --bg-vellum: #F6F5F0;
     --bg-card: #FFFFFF;
-    --bg-surface-2: #F9FAFB;
+    --bg-surface-2: #FAF9F5;
     --bg-well: #F3F4F6;
-    --bg-glass: rgba(244, 244, 244, 0.78);
+    --bg-glass: rgba(255, 255, 255, 0.82);
 
     --ink-primary: #242424;
     --ink-charcoal: #282828;
@@ -178,42 +174,35 @@ CUSTOM_CSS = """
 
     --line-hairline: #E5E7EB;
     --line-card: #DEE1E6;
-    --line-draft: rgba(40, 40, 40, 0.14);
 
-    /* Heron AI Vermilion Signal + Cal.com Semantic Status */
     --accent-vermilion: #F15534;
     --accent-vermilion-dark: #CC4510;
     --accent-emerald: #00A544;
     --accent-amber: #D97706;
 
-    /* Cal.com Navy-Tinted (#0f234b) Micro-Elevation Shadows */
     --shadow-lift: 0 0 0 1px rgba(15, 35, 75, 0.06), 0 1px 2px rgba(15, 35, 75, 0.04);
-    --shadow-raised: inset 0 1px 0 #FFFFFF, 0 0 0 1px rgba(15, 35, 75, 0.07), 0 1px 2px rgba(15, 35, 75, 0.04);
-    --shadow-float: 0 0 0 1px rgba(15, 35, 75, 0.06), 0 4px 14px -4px rgba(15, 35, 75, 0.10);
+    --shadow-float: 0 0 0 1px rgba(15, 35, 75, 0.07), 0 6px 20px -6px rgba(15, 35, 75, 0.12);
     --shadow-well: inset 0 1px 3px rgba(15, 35, 75, 0.10), inset 0 0 0 1px rgba(15, 35, 75, 0.05), 0 1px 0 #FFFFFF;
-    --shadow-btn-primary: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 2px rgba(0, 0, 0, 0.06);
+    --shadow-btn-primary: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 4px rgba(15, 35, 75, 0.14);
 
-    /* Typography */
     --font-display: 'Space Grotesk', system-ui, sans-serif;
     --font-body: 'Inter', system-ui, -apple-system, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-    /* Cal.com Radii & Expo-Out Curves */
     --rad-sm: 8px;
     --rad-md: 10px;
-    --rad-btn: 14px;
-    --rad-card: 18px;
-    --rad-faq: 20px;
+    --rad-btn: 12px;
+    --rad-card: 16px;
+    --rad-faq: 18px;
     --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
-    --ease-fly: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-ui: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ==========================================================================
-   GPU-ACCELERATED MOTION (Cal.com Expo-Out Stagger + Heron AI Radar Halo)
+   PURPOSEFUL GPU ANIMATIONS (Always smooth & tactile across devices)
    ========================================================================== */
 @keyframes hpReveal {
-    from { opacity: 0; transform: translateY(16px); }
+    from { opacity: 0; transform: translateY(14px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
@@ -223,30 +212,55 @@ CUSTOM_CSS = """
 }
 
 @keyframes radarHalo {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(241, 85, 52, 0.34); }
-    50% { box-shadow: 0 0 0 8px rgba(241, 85, 52, 0.0); }
+    0% { box-shadow: 0 0 0 0 rgba(241, 85, 52, 0.44); }
+    70% { box-shadow: 0 0 0 11px rgba(241, 85, 52, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(241, 85, 52, 0); }
 }
 
-@keyframes ringScale {
-    from { opacity: 0; transform: scale(0.90); }
+@keyframes liveDotPulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 165, 68, 0.48); }
+    70% { box-shadow: 0 0 0 7px rgba(0, 165, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 165, 68, 0); }
+}
+
+@keyframes scanSweep {
+    0% { transform: translateX(-100%); opacity: 0; }
+    20% { opacity: 0.7; }
+    80% { opacity: 0.7; }
+    100% { transform: translateX(400%); opacity: 0; }
+}
+
+@keyframes ringPop {
+    from { opacity: 0; transform: scale(0.88); }
     to { opacity: 1; transform: scale(1); }
 }
 
 /* ==========================================================================
-   DRAFTING-PAPER GRID CANVAS (Heron AI Vellum #F6F5F0 + 32px CAD Grid)
+   BASE DRAFTING-GRID CANVAS + UNIFIED TYPOGRAPHY (NO SOURCE SANS LEAKS)
    ========================================================================== */
 .stApp {
-    font-family: var(--font-body);
+    font-family: var(--font-body) !important;
     color: var(--ink-primary);
     background-color: var(--bg-vellum);
     background-image:
-        linear-gradient(to right, rgba(15, 35, 75, 0.042) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 35, 75, 0.042) 1px, transparent 1px);
+        linear-gradient(to right, rgba(15, 35, 75, 0.048) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 35, 75, 0.048) 1px, transparent 1px);
     background-size: 32px 32px;
     font-size: 14.5px;
     line-height: 1.52;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+}
+
+/* Unify font across Streamlit widgets WITHOUT touching Material Symbols icons */
+.stApp [data-testid="stMarkdownContainer"],
+.stApp [data-testid="stMarkdownContainer"] p,
+.stApp [data-testid="stMarkdownContainer"] li,
+.stApp label,
+.stApp input,
+.stApp textarea,
+.stApp select {
+    font-family: var(--font-body) !important;
 }
 
 code, pre {
@@ -257,7 +271,7 @@ code, pre {
     border-radius: 6px;
 }
 
-/* Protect Streamlit Material Symbols icons */
+/* Protect Streamlit Material Symbols icons strictly */
 [data-testid="stIconMaterial"],
 .material-symbols-rounded,
 .material-symbols-outlined {
@@ -269,15 +283,26 @@ code, pre {
     padding: 0 !important;
 }
 
+/* Clean frosted transparent Streamlit header — zero ugly beige cut-off or Deploy noise */
 header[data-testid="stHeader"] {
-    background: rgba(246, 245, 240, 0.90) !important;
-    backdrop-filter: none !important;
-    border-bottom: 1px solid rgba(40, 40, 40, 0.08);
+    background: rgba(246, 245, 240, 0.72) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid rgba(15, 35, 75, 0.06) !important;
+    height: 2.9rem !important;
+    min-height: 2.9rem !important;
+}
+
+[data-testid="stDecoration"],
+[data-testid="stDeployButton"],
+[data-testid="stAppDeployButton"],
+.stAppDeployButton {
+    display: none !important;
 }
 
 .block-container,
 div[data-testid="stMainBlockContainer"] {
-    padding-top: 3.9rem !important;
+    padding-top: 3.45rem !important;
     padding-bottom: 3.2rem;
     padding-left: clamp(0.9rem, 2.4vw, 2.4rem) !important;
     padding-right: clamp(0.9rem, 2.4vw, 2.4rem) !important;
@@ -285,13 +310,14 @@ div[data-testid="stMainBlockContainer"] {
 }
 
 .stApp h1, .stApp h2, .stApp h3 {
-    font-family: var(--font-display);
+    font-family: var(--font-display) !important;
     color: var(--ink-primary);
     letter-spacing: -0.02em;
     text-wrap: balance;
 }
 
-.stApp p, .stApp li, .stApp label, .stCaption {
+/* Body text color ONLY outside buttons/tabs/pills so primary button text stays pure #FFFFFF! */
+.stApp [data-testid="stMarkdownContainer"] p:not(button p):not([role="tab"] p) {
     color: var(--ink-body);
 }
 
@@ -306,7 +332,7 @@ summary:focus-visible {
 }
 
 /* ==========================================================================
-   CAL.COM FLOATING FROSTED TOP SHELL + HERON AI COORDINATE META
+   CAL.COM FLOATING FROSTED TOP SHELL + 4-CORNER RIVETED ICON TILE
    ========================================================================== */
 .hybrid-topshell {
     display: flex;
@@ -315,14 +341,14 @@ summary:focus-visible {
     flex-wrap: wrap;
     gap: 10px;
     background: var(--bg-glass);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid #DEE1E6;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line-card);
     border-radius: var(--rad-card);
     box-shadow: var(--shadow-float);
     padding: 10px 16px;
-    margin-bottom: 14px;
-    animation: hpReveal 460ms var(--ease-expo) both;
+    margin-bottom: 10px;
+    animation: hpReveal 480ms var(--ease-expo) both;
 }
 
 .shell-brand {
@@ -331,23 +357,27 @@ summary:focus-visible {
     gap: 10px;
 }
 
-/* Cal.com 4-corner riveted technical icon tile */
 .rivet-tile {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: 9px;
     border: 1px solid #DEE1E6;
     background:
-        radial-gradient(circle at 4px 4px, #D1D5DB 1.3px, transparent 1.4px),
-        radial-gradient(circle at calc(100% - 4px) 4px, #D1D5DB 1.3px, transparent 1.4px),
-        radial-gradient(circle at 4px calc(100% - 4px), #D1D5DB 1.3px, transparent 1.4px),
-        radial-gradient(circle at calc(100% - 4px) calc(100% - 4px), #D1D5DB 1.3px, transparent 1.4px),
+        radial-gradient(circle at 4px 4px, #CBD5E1 1.3px, transparent 1.4px),
+        radial-gradient(circle at calc(100% - 4px) 4px, #CBD5E1 1.3px, transparent 1.4px),
+        radial-gradient(circle at 4px calc(100% - 4px), #CBD5E1 1.3px, transparent 1.4px),
+        radial-gradient(circle at calc(100% - 4px) calc(100% - 4px), #CBD5E1 1.3px, transparent 1.4px),
         linear-gradient(180deg, #FFFFFF 0%, #EFEFEF 100%);
     box-shadow: inset 0 0 0 1.5px #FFFFFF, 0 1px 2px rgba(15, 35, 75, 0.06);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    transition: transform 240ms var(--ease-expo);
+}
+
+.rivet-tile:hover {
+    transform: rotate(-4deg) scale(1.04);
 }
 
 .shell-title {
@@ -374,7 +404,6 @@ summary:focus-visible {
     gap: 8px;
 }
 
-/* Cal.com Pill Badge with inner sub-chip */
 .cal-pill-badge {
     display: inline-flex;
     align-items: center;
@@ -383,13 +412,19 @@ summary:focus-visible {
     background: #FFFFFF;
     border: 1px solid #E5E7EB;
     border-radius: var(--rad-sm);
-    padding: 3px 10px 3px 4px;
+    padding: 3px 10px 3px 5px;
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
     font-size: 0.71rem;
     font-weight: 500;
     color: var(--ink-primary);
     box-shadow: var(--shadow-lift);
+    transition: border-color 150ms var(--ease-ui), transform 180ms var(--ease-expo);
+}
+
+.cal-pill-badge:hover {
+    border-color: #282828;
+    transform: translateY(-1px);
 }
 
 .cal-sub-chip {
@@ -397,7 +432,7 @@ summary:focus-visible {
     color: #242424;
     border-radius: 5px;
     padding: 2px 6px;
-    font-size: 0.65rem;
+    font-size: 0.64rem;
     font-weight: 700;
     letter-spacing: 0.05em;
 }
@@ -412,177 +447,23 @@ summary:focus-visible {
     color: #008A38;
 }
 
-/* ==========================================================================
-   HERON AI ARCHITECTURAL BLUEPRINT FRAME (Ruler Ticks + Crosshairs + Pins)
-   ========================================================================== */
-.blueprint-hero {
-    position: relative;
-    background: #FFFFFF;
-    border: 1px solid #282828;
-    border-radius: var(--rad-card);
-    box-shadow: var(--shadow-float);
-    overflow: hidden;
-    margin-bottom: 18px;
-    animation: hpReveal 560ms var(--ease-expo) both;
-}
-
-/* Precision CAD ruler strip across the top of the frame */
-.blueprint-ruler {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 7px 16px;
-    background:
-        repeating-linear-gradient(90deg, rgba(40,40,40,0.22) 0 1px, transparent 1px 12px) left bottom / 100% 5px no-repeat,
-        #FAF9F5;
-    border-bottom: 1px solid rgba(40, 40, 40, 0.14);
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--ink-subtle);
-}
-
-.bp-coord {
-    color: var(--accent-vermilion);
-    font-weight: 700;
-}
-
-.blueprint-body {
-    display: grid;
-    grid-template-columns: minmax(280px, 1.45fr) minmax(240px, 0.85fr);
-    gap: 0;
-}
-
-@media (max-width: 900px) {
-    .blueprint-body { grid-template-columns: 1fr; }
-}
-
-.bp-left {
-    padding: 20px 22px;
-    border-right: 1px dashed rgba(40, 40, 40, 0.22);
-    position: relative;
-}
-
-@media (max-width: 900px) {
-    .bp-left { border-right: none; border-bottom: 1px dashed rgba(40, 40, 40, 0.22); }
-}
-
-.bp-crosshair {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: rgba(40, 40, 40, 0.35);
-    user-select: none;
-}
-
-.bp-headline {
-    font-family: var(--font-display) !important;
-    font-size: clamp(1.38rem, 2.3vw, 2.02rem);
-    font-weight: 700;
-    text-transform: uppercase;
-    line-height: 1.06;
-    letter-spacing: -0.025em;
-    color: #242424 !important;
-    margin: 6px 0 10px 0;
-}
-
-.bp-headline span {
-    color: var(--accent-vermilion);
-}
-
-.bp-lead {
-    font-size: 0.90rem;
-    color: var(--ink-body);
-    line-height: 1.55;
-    max-width: 60ch;
-    margin: 0 0 14px 0;
-}
-
-.bp-pins-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.heron-pin-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: #FAF9F5;
-    border: 1px solid #DEE1E6;
-    border-radius: 8px;
-    padding: 5px 10px 5px 6px;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: #242424;
-}
-
-.heron-pin-sq {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 22px;
-    border-radius: 3px;
-    background: var(--accent-vermilion);
-    color: #FFFFFF;
-    font-family: var(--font-mono);
-    font-size: 0.67rem;
-    font-weight: 700;
-    animation: radarHalo 2.6s ease-in-out infinite;
-}
-
-.bp-right {
-    padding: 18px 20px;
-    background: #FAF9F5;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 8px;
-}
-
-.bp-rail-kicker {
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-muted);
-    padding-bottom: 8px;
-    border-bottom: 1px solid rgba(40, 40, 40, 0.14);
-}
-
-.bp-rail-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 0;
-    border-bottom: 1px solid rgba(40, 40, 40, 0.10);
-    font-size: 0.82rem;
-    color: #242424;
-}
-
-.bp-rail-row:last-child { border-bottom: none; padding-bottom: 0; }
-
-.bp-rail-val {
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    font-weight: 700;
-    font-size: 0.80rem;
-    color: #242424;
+.live-pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #00A544;
+    display: inline-block;
+    animation: liveDotPulse 2.1s infinite;
 }
 
 /* ==========================================================================
-   CAL.COM FEATURE KPI GRID (White Elevated Cards + Riveted Micro-Badges)
+   CAL.COM KPI GRID + ROUNDED CHART CONTAINERS
    ========================================================================== */
 .cal-kpi-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
     gap: 12px;
-    margin: 0 0 18px 0;
+    margin: 0 0 16px 0;
     align-items: stretch;
 }
 
@@ -597,8 +478,8 @@ summary:focus-visible {
     justify-content: space-between;
     gap: 6px;
     min-width: 0;
-    animation: hpReveal 520ms var(--ease-expo) both;
-    transition: transform 200ms var(--ease-expo), box-shadow 180ms var(--ease-ui), border-color 180ms var(--ease-ui);
+    animation: hpReveal 500ms var(--ease-expo) both;
+    transition: transform 220ms var(--ease-expo), box-shadow 200ms var(--ease-ui), border-color 180ms var(--ease-ui);
 }
 
 .cal-kpi-card:nth-child(2) { animation-delay: 60ms; }
@@ -608,7 +489,7 @@ summary:focus-visible {
 .cal-kpi-card:hover {
     border-color: #282828;
     box-shadow: var(--shadow-float);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
 }
 
 .cal-kpi-top {
@@ -635,6 +516,7 @@ summary:focus-visible {
     border-radius: 4px;
     background: #F3F4F6;
     color: #242424;
+    white-space: nowrap;
 }
 
 .cal-kpi-tag-orange {
@@ -645,21 +527,38 @@ summary:focus-visible {
 .cal-kpi-val {
     font-family: var(--font-display);
     font-variant-numeric: tabular-nums;
-    font-size: clamp(1.48rem, 2.0vw, 1.85rem);
+    font-size: 1.72rem;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     color: var(--ink-primary);
-    line-height: 1.1;
+    line-height: 1.12;
 }
 
 .cal-kpi-sub {
-    font-size: 0.79rem;
+    font-size: 0.78rem;
     color: var(--ink-subtle);
     line-height: 1.4;
+    min-height: 2.8em;
+}
+
+/* Make every Plotly chart sit inside a crisp rounded Cal.com card */
+div[data-testid="stPlotlyChart"] {
+    background: #FFFFFF;
+    border: 1px solid var(--line-card);
+    border-radius: var(--rad-card);
+    box-shadow: var(--shadow-lift);
+    padding: 8px 10px 4px 10px;
+    overflow: hidden;
+    transition: border-color 180ms var(--ease-ui), box-shadow 200ms var(--ease-ui);
+}
+
+div[data-testid="stPlotlyChart"]:hover {
+    border-color: #CBD5E1;
+    box-shadow: var(--shadow-float);
 }
 
 /* ==========================================================================
-   SECTION HEADERS, TELEMETRY WELL & HERON DIAGNOSTIC VERDICT CARDS
+   SECTION HEADERS, TELEMETRY WELL, DIAGNOSTIC VERDICTS & HERON CHECKLIST
    ========================================================================== */
 .hybrid-sec-head {
     display: flex;
@@ -667,14 +566,14 @@ summary:focus-visible {
     align-items: baseline;
     flex-wrap: wrap;
     gap: 8px;
-    margin: 22px 0 12px 0;
+    margin: 20px 0 10px 0;
     padding-bottom: 8px;
     border-bottom: 1px dashed rgba(40, 40, 40, 0.22);
 }
 
 .hybrid-sec-head h2 {
     font-family: var(--font-display) !important;
-    font-size: 1.18rem;
+    font-size: 1.16rem;
     font-weight: 700;
     color: #242424 !important;
     margin: 0;
@@ -682,7 +581,7 @@ summary:focus-visible {
 
 .hybrid-sec-head span {
     font-family: var(--font-mono);
-    font-size: 0.71rem;
+    font-size: 0.70rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--ink-muted);
@@ -725,7 +624,6 @@ summary:focus-visible {
     color: #CC4510;
 }
 
-/* Heron AI Diagnostic Verdict Cards with Numbered Pin + Cal.com Card Polish */
 .verdict-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
@@ -736,7 +634,7 @@ summary:focus-visible {
 
 .verdict-card {
     background: #FFFFFF;
-    border: 1px solid #282828;
+    border: 1px solid var(--line-card);
     border-radius: 14px;
     box-shadow: var(--shadow-lift);
     padding: 15px 17px;
@@ -746,9 +644,11 @@ summary:focus-visible {
     gap: 9px;
     min-width: 0;
     animation: hpReveal 440ms var(--ease-expo) both;
+    transition: transform 220ms var(--ease-expo), box-shadow 200ms var(--ease-ui);
 }
 
-.verdict-card:nth-child(2) { animation-delay: 65ms; }
+.verdict-card:nth-child(2) { animation-delay: 75ms; }
+.verdict-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-float); }
 
 .verdict-top {
     display: flex;
@@ -771,19 +671,20 @@ summary:focus-visible {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 21px;
-    height: 21px;
-    border-radius: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
     color: #FFFFFF;
     font-size: 0.66rem;
     font-weight: 700;
+    animation: radarHalo 2.6s infinite;
 }
 
 .verdict-latency {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
     font-size: 0.69rem;
-    background: #F3F4F6;
+    background: #FFFFFF;
     border: 1px solid #E5E7EB;
     border-radius: 6px;
     padding: 2px 7px;
@@ -798,7 +699,7 @@ summary:focus-visible {
 }
 
 .progress-track {
-    background: #F3F4F6;
+    background: rgba(15, 35, 75, 0.08);
     border-radius: 999px;
     height: 7px;
     width: 100%;
@@ -809,10 +710,9 @@ summary:focus-visible {
     height: 100%;
     border-radius: 999px;
     transform-origin: left center;
-    animation: barGrowX 520ms var(--ease-expo) both;
+    animation: barGrowX 620ms var(--ease-expo) both;
 }
 
-/* Heron AI Hairline-Divided Inspector Checklist + Cal.com Score Card */
 .cal-panel {
     background: #FFFFFF;
     border: 1px solid var(--line-card);
@@ -839,7 +739,7 @@ summary:focus-visible {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    animation: ringScale 420ms var(--ease-expo) both;
+    animation: ringPop 460ms var(--ease-expo) both;
 }
 
 .gauge-ring-inner {
@@ -871,11 +771,11 @@ summary:focus-visible {
     gap: 14px;
     padding: 13px 18px;
     border-bottom: 1px solid #ECEEF2;
-    transition: background-color 150ms var(--ease-ui);
+    transition: background-color 150ms var(--ease-ui), padding-left 180ms var(--ease-expo);
 }
 
 .heron-chk-row:last-child { border-bottom: none; }
-.heron-chk-row:hover { background: #FAF9F5; }
+.heron-chk-row:hover { background: #FAF9F5; padding-left: 22px; }
 
 .heron-chk-code {
     font-family: var(--font-mono);
@@ -959,21 +859,22 @@ summary:focus-visible {
     flex-direction: column;
     gap: 6px;
     min-width: 0;
-    transition: transform 200ms var(--ease-expo), border-color 160ms var(--ease-ui), opacity 160ms var(--ease-ui);
+    transition: transform 220ms var(--ease-expo), border-color 160ms var(--ease-ui), box-shadow 180ms var(--ease-ui), opacity 180ms var(--ease-ui);
 }
 
 .case-card:hover {
     border-color: #282828;
-    transform: translateY(-2px);
+    box-shadow: var(--shadow-float);
+    transform: translateY(-3px);
 }
 
 .case-card-dim {
-    opacity: 0.28;
+    opacity: 0.26;
     filter: grayscale(0.8);
 }
 
 /* ==========================================================================
-   CAL.COM TACTILE BEVELED BUTTONS, SEGMENTED TABS, FORMS & PILL FAQ ACCORDIONS
+   FIX #1: CRYSTAL-CLEAR PRIMARY BUTTONS + SMOOTH TRANSITIONS ON ALL BUTTONS
    ========================================================================== */
 div[data-testid="stSidebar"] {
     background-color: #FFFFFF;
@@ -1012,91 +913,136 @@ div[data-testid="stSidebar"] {
     margin-right: 7px;
 }
 
-/* Tactile Cal.com Primary (#242424 + top inner bevel) & Secondary (#FFFFFF outlined) Buttons */
-.stButton > button {
-    min-height: 44px !important;
+.stButton > button,
+div[data-testid="stFormSubmitButton"] > button {
+    min-height: 42px !important;
     border-radius: var(--rad-btn) !important;
     font-family: var(--font-body) !important;
     font-weight: 600 !important;
     font-size: 0.82rem !important;
     cursor: pointer !important;
     touch-action: manipulation !important;
-    transition: background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui),
-                box-shadow 150ms var(--ease-ui), transform 110ms var(--ease-ui) !important;
+    transition: background-color 160ms var(--ease-ui), border-color 160ms var(--ease-ui),
+                box-shadow 180ms var(--ease-ui), transform 140ms var(--ease-expo) !important;
 }
 
-.stButton > button:active {
-    transform: scale(0.985) !important;
+.stButton > button:active,
+div[data-testid="stFormSubmitButton"] > button:active {
+    transform: scale(0.98) !important;
     box-shadow: none !important;
 }
 
+/* Primary & Submit Button: Crisp #FFFFFF text on #242424 tactile beveled dark fill! */
 .stButton > button[kind="primary"],
 div[data-testid="stFormSubmitButton"] > button {
-    min-height: 44px !important;
     background-color: #242424 !important;
     border: 1px solid #242424 !important;
     color: #FFFFFF !important;
-    border-radius: var(--rad-btn) !important;
     box-shadow: var(--shadow-btn-primary) !important;
+}
+
+.stButton > button[kind="primary"] *,
+.stButton > button[kind="primary"] p,
+div[data-testid="stFormSubmitButton"] > button *,
+div[data-testid="stFormSubmitButton"] > button p {
+    color: #FFFFFF !important;
     font-weight: 600 !important;
 }
 
 .stButton > button[kind="primary"]:hover,
 div[data-testid="stFormSubmitButton"] > button:hover {
-    background-color: #363636 !important;
-    border-color: #363636 !important;
+    background-color: #F15534 !important;
+    border-color: #F15534 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 16px -4px rgba(241, 85, 52, 0.42) !important;
 }
 
+/* Secondary Outlined Button */
 .stButton > button[kind="secondary"] {
     background-color: #FFFFFF !important;
-    border: 1px solid #E5E7EB !important;
-    color: #242424 !important;
-    box-shadow: 0 1px 2px rgba(15, 35, 75, 0.04) !important;
-}
-
-.stButton > button[kind="secondary"]:hover {
-    background-color: #F3F4F6 !important;
-    border-color: #282828 !important;
-    color: #111111 !important;
-}
-
-/* Cal.com Segmented Tabs (10px radius) */
-div[data-testid="stTabs"] [role="tablist"] {
-    gap: 6px;
-    background: #F3F4F6;
-    box-shadow: var(--shadow-well);
-    border-radius: 12px;
-    padding: 4px;
-    overflow-x: auto;
-}
-
-div[data-testid="stTabs"] button[role="tab"] {
-    min-height: 38px;
-    border-radius: var(--rad-md) !important;
-    padding: 5px 14px !important;
-    font-family: var(--font-mono) !important;
-    font-weight: 600 !important;
-    font-size: 0.74rem !important;
-    color: var(--ink-muted) !important;
-    border: none !important;
-    transition: background-color 120ms ease-out, color 120ms ease-out !important;
-}
-
-div[data-testid="stTabs"] button[role="tab"]:hover {
-    color: #242424 !important;
-}
-
-div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
-    background: #FFFFFF !important;
+    border: 1px solid #DEE1E6 !important;
     color: #242424 !important;
     box-shadow: var(--shadow-lift) !important;
 }
 
-div[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+.stButton > button[kind="secondary"] *,
+.stButton > button[kind="secondary"] p {
+    color: #242424 !important;
+}
+
+.stButton > button[kind="secondary"]:hover {
+    background-color: #FAF9F5 !important;
+    border-color: #242424 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: var(--shadow-float) !important;
+}
+
+/* ==========================================================================
+   FIX #3: REACT ARIA ST.TABS (Streamlit 1.65 uses div[role="tab"]!)
+   ========================================================================== */
+div[data-testid="stTabs"] [role="tablist"] {
+    display: flex !important;
+    gap: 6px !important;
+    background: #F3F4F6 !important;
+    box-shadow: var(--shadow-well) !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 12px !important;
+    padding: 5px !important;
+    margin-bottom: 14px !important;
+    overflow-x: auto !important;
+}
+
+div[data-testid="stTabs"] [role="tab"] {
+    min-height: 36px !important;
+    border-radius: 9px !important;
+    padding: 6px 14px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    cursor: pointer !important;
+    transition: background-color 150ms var(--ease-ui), color 150ms var(--ease-ui),
+                box-shadow 150ms var(--ease-ui), transform 140ms var(--ease-expo) !important;
+}
+
+div[data-testid="stTabs"] [role="tab"] p {
+    font-family: var(--font-mono) !important;
+    font-weight: 600 !important;
+    font-size: 0.74rem !important;
+    color: #5F6570 !important;
+    margin: 0 !important;
+}
+
+div[data-testid="stTabs"] [role="tab"]:hover {
+    background: rgba(255, 255, 255, 0.65) !important;
+}
+
+div[data-testid="stTabs"] [role="tab"]:hover p {
+    color: #242424 !important;
+}
+
+div[data-testid="stTabs"] [role="tab"][aria-selected="true"],
+div[data-testid="stTabs"] [role="tab"][data-selected="true"],
+div[data-testid="stTabs"] [role="tab"][data-selected] {
+    background: #FFFFFF !important;
+    border-color: #DEE1E6 !important;
+    box-shadow: var(--shadow-lift) !important;
+}
+
+div[data-testid="stTabs"] [role="tab"][aria-selected="true"] p,
+div[data-testid="stTabs"] [role="tab"][data-selected="true"] p,
+div[data-testid="stTabs"] [role="tab"][data-selected] p {
+    color: #242424 !important;
+    font-weight: 700 !important;
+}
+
+/* Hide raw Streamlit tab bottom underline indicator */
+div[data-testid="stTabs"] [data-baseweb="tab-highlight"],
+div[data-testid="stTabs"] [data-testid="stTabHighlight"] {
     display: none !important;
 }
 
-/* Cal.com Elevated White Form Card + #F3F4F6 Recessed Inputs */
+/* ==========================================================================
+   FORMS, RADIOS & CAL.COM WHITE EXPANDER / FAQ ACCORDIONS
+   ========================================================================== */
 div[data-testid="stForm"] {
     background: #FFFFFF;
     border: 1px solid var(--line-card);
@@ -1108,12 +1054,13 @@ div[data-testid="stForm"] {
 div[data-testid="stForm"] input,
 div[data-testid="stForm"] textarea,
 div[data-testid="stTextInput"] input {
+    font-family: var(--font-body) !important;
     background-color: #F3F4F6 !important;
     color: #242424 !important;
     border: 1px solid #E5E7EB !important;
     border-radius: 10px !important;
     font-size: 0.90rem !important;
-    transition: background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui) !important;
+    transition: background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui), box-shadow 150ms var(--ease-ui) !important;
 }
 
 div[data-testid="stForm"] input:focus,
@@ -1127,13 +1074,17 @@ div[data-testid="stTextInput"] input:focus {
 div[role="radiogroup"] { gap: 7px !important; }
 
 div[role="radiogroup"] label[data-baseweb="radio"] {
-    min-height: 42px;
+    min-height: 40px;
     background: #F9FAFB;
     border: 1px solid #E5E7EB;
     border-radius: 10px;
     padding: 5px 12px;
     cursor: pointer;
-    transition: background-color 140ms var(--ease-ui), border-color 140ms var(--ease-ui);
+    transition: background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui);
+}
+
+div[role="radiogroup"] label[data-baseweb="radio"]:hover {
+    border-color: #242424;
 }
 
 div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) {
@@ -1141,24 +1092,29 @@ div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) {
     border-color: #242424 !important;
 }
 
+div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) *,
 div[role="radiogroup"] label[data-baseweb="radio"]:has(input:checked) p {
     color: #FFFFFF !important;
     font-weight: 600 !important;
 }
 
-/* Cal.com Soft #F3F4F6 Pill FAQ Accordions (20px radius, smooth expo open) */
+/* Crisp White Cal.com Card Expander / FAQ Pill Rows */
 div[data-testid="stExpander"] {
-    background: #F3F4F6 !important;
-    border: 1px solid #E5E7EB !important;
+    background: #FFFFFF !important;
+    border: 1px solid var(--line-card) !important;
     border-radius: var(--rad-faq) !important;
-    margin-bottom: 8px;
-    transition: background-color 180ms var(--ease-expo), border-color 180ms var(--ease-expo);
+    box-shadow: var(--shadow-lift) !important;
+    margin-bottom: 10px;
+    transition: border-color 180ms var(--ease-expo), box-shadow 180ms var(--ease-expo), transform 180ms var(--ease-expo);
+}
+
+div[data-testid="stExpander"]:hover {
+    border-color: #282828 !important;
 }
 
 div[data-testid="stExpander"]:has(details[open]) {
-    background: #FFFFFF !important;
     border-color: #282828 !important;
-    box-shadow: var(--shadow-lift);
+    box-shadow: var(--shadow-float) !important;
 }
 
 div[data-testid="stExpander"] summary {
@@ -1168,6 +1124,7 @@ div[data-testid="stExpander"] summary {
 }
 
 div[data-testid="stExpander"] summary p {
+    font-family: var(--font-body) !important;
     font-weight: 600 !important;
     color: #242424 !important;
 }
@@ -1183,7 +1140,7 @@ div[data-testid="stDataFrame"] {
 @media (max-width: 768px) {
     .block-container,
     div[data-testid="stMainBlockContainer"] {
-        padding-top: 3.8rem !important;
+        padding-top: 3.3rem !important;
     }
     .hybrid-topshell { padding: 8px 12px; border-radius: 14px; }
     .cal-kpi-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1194,16 +1151,6 @@ div[data-testid="stDataFrame"] {
 @media (max-width: 480px) {
     .cal-kpi-grid, .verdict-grid, .case-grid {
         grid-template-columns: 1fr;
-    }
-}
-
-/* Full WCAG Reduced Motion Support */
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
     }
 }
 </style>

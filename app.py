@@ -1,14 +1,17 @@
 """
-EduAsk Blueprint Workbench — Hybrid Heron AI (#1, Awwwards SOTD) + Cal.com (#4, Awwwards Nominee).
+EduAsk Blueprint Workbench — Visually Audited Hybrid Heron AI (#1) + Cal.com (#4).
 
-Complete UI/UX overhaul preserving 100% of trained model weights (Bi-LSTM + DistilBERT),
-Unified Anti-Leakage preprocessing, LIME Explainable AI, MCVE Coaching Rubric, and real
-15,000 hold-out Colab evaluation artifacts:
-- Heron AI: Warm drafting-grid vellum (#F6F5F0), CAD ruler strip, '+' corner crosshairs,
-  vermilion (#F15534) numbered diagnostic pins with radar halo, hairline-divided MCVE checklist.
-- Cal.com: Frosted floating top shell, horizontal [01]..[05] module navigation, pure #FFFFFF
-  elevated cards (--shadow-hp-lift), recessed #F3F4F6 wells, tactile beveled #242424 CTAs,
-  4-corner riveted icon tile, #F3F4F6 pill FAQ accordions, expo-out transitions, 100% st.html() safe.
+Preserves 100% of trained model weights (Bi-LSTM + DistilBERT), Unified Anti-Leakage
+preprocessing, LIME Explainable AI, MCVE Coaching Rubric, and real 15,000 hold-out
+Colab evaluation metrics — with genuine interactive animations & verified Chrome DevTools polish:
+- Interactive Heron AI × Cal.com Blueprint Hero (st.html with unsafe_allow_javascript=True):
+  * Real-time mouse-tracking CAD crosshair coordinates [X, Y]
+  * Continuous sweeping CAD scanner line & pulsing #F15534 diagnostic pins (01 / 02 / 03)
+  * Hover/click pin popovers with animated leader lines showing real UAP metrics
+  * Smooth Cal.com expo-out requestAnimationFrame count-up KPIs (75.34%, 96.68%, 17.8 ms, 60,000)
+- Fixed Bi-LSTM CAD-hatched Plotly bars (100% legible), zero modebar/legend collisions,
+  centered donut gauges, balanced split workbench, crisp white primary button labels, and
+  native React Aria st.tabs styling.
 """
 
 from __future__ import annotations
@@ -46,10 +49,18 @@ from src.xai_lime import (
     summarize_lime_educationally,
 )
 
+PLOTLY_CONFIG = {"displayModeBar": False, "responsive": True}
 
-def render_html(markup: str) -> None:
-    """Render HTML/CSS via st.html() so Streamlit 1.65+ never falls back to raw text."""
+
+def render_html(markup: str, allow_js: bool = False) -> None:
+    """Render HTML/CSS (and optional interactive JS widgets) reliably via st.html()."""
     if hasattr(st, "html"):
+        if allow_js:
+            try:
+                st.html(markup, unsafe_allow_javascript=True)
+                return
+            except TypeError:
+                pass
         st.html(markup)
     else:
         st.markdown(markup, unsafe_allow_html=True)
@@ -79,7 +90,7 @@ PLOTLY_HYBRID_LAYOUT = dict(
     font=dict(family="Inter, sans-serif", color="#242424", size=12),
     paper_bgcolor="#FFFFFF",
     plot_bgcolor="#FFFFFF",
-    margin=dict(l=22, r=22, t=46, b=36),
+    margin=dict(l=20, r=20, t=64, b=36),
     hoverlabel=dict(
         bgcolor="#242424",
         bordercolor="#242424",
@@ -94,7 +105,6 @@ NAV_MODULES = [
     ("traces", "[04] XAI & Bipartite"),
     ("docs", "[05] Docs & UAP Q&A"),
 ]
-NAV_LABEL_MAP = dict(NAV_MODULES)
 
 ICON_RIVET_LOGO = svg_img_tag(
     '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#242424" stroke-width="2" '
@@ -167,7 +177,477 @@ def get_secret_hf_repo() -> str:
 
 
 # ============================================================================
-# HYBRID HERON AI + CAL.COM UI COMPONENTS (100% st.html() Safe)
+# INTERACTIVE ANIMATED HERON AI × CAL.COM BLUEPRINT HERO (LIVE JS + CANVAS)
+# ============================================================================
+def render_interactive_blueprint_hero(bi: Dict[str, Any], dt: Dict[str, Any]) -> None:
+    """
+    Signature Heron AI (#1) + Cal.com (#4) interactive CAD blueprint hero:
+    - Live mouse-tracking CAD crosshair guidelines & [X, Y] coordinate readout
+    - Continuous subtle CAD scanner sweep across top ruler ticks
+    - 3 interactive pulsing #F15534 diagnostic pins (01 / 02 / 03) — click or hover to switch
+      the animated diagnostic code-reference card & leader line!
+    - Smooth Cal.com expo-out requestAnimationFrame count-up numerals on mount
+    """
+    dt_acc = dt["accuracy"] * 100
+    bi_acc = bi["accuracy"] * 100
+    dt_auc = dt["roc_auc_macro"] * 100
+    bi_lat = bi["cpu_latency_ms"]
+    dt_lat = dt["cpu_latency_ms"]
+
+    hero_html = f"""
+    <style>
+      .hb-shell {{
+        position: relative;
+        background: #FFFFFF;
+        border: 1px solid #DEE1E6;
+        border-radius: 18px;
+        box-shadow: 0 0 0 1px rgba(15,35,75,0.06), 0 8px 26px -10px rgba(15,35,75,0.12);
+        overflow: hidden;
+        margin: 4px 0 18px 0;
+        font-family: 'Inter', system-ui, sans-serif;
+      }}
+      .hb-ruler {{
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 8px 16px;
+        background:
+          repeating-linear-gradient(90deg, rgba(40,40,40,0.20) 0 1px, transparent 1px 12px) left bottom / 100% 5px no-repeat,
+          #FAF9F5;
+        border-bottom: 1px solid #E5E7EB;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #5F6570;
+        overflow: hidden;
+      }}
+      .hb-scan-beam {{
+        position: absolute;
+        top: 0; bottom: 0; left: 0;
+        width: 110px;
+        background: linear-gradient(90deg, transparent, rgba(241,85,52,0.16), transparent);
+        pointer-events: none;
+        animation: hbScan 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }}
+      @keyframes hbScan {{
+        0% {{ transform: translateX(-140px); }}
+        100% {{ transform: translateX(1320px); }}
+      }}
+      .hb-grid {{
+        display: grid;
+        grid-template-columns: minmax(290px, 1.38fr) minmax(260px, 0.92fr);
+      }}
+      @media (max-width: 900px) {{
+        .hb-grid {{ grid-template-columns: 1fr; }}
+        .hb-canvas {{ border-right: none !important; border-bottom: 1px dashed rgba(40,40,40,0.20); }}
+      }}
+      .hb-canvas {{
+        position: relative;
+        padding: 22px 24px 20px 24px;
+        border-right: 1px dashed rgba(40,40,40,0.20);
+        background-color: #FFFFFF;
+        background-image:
+          linear-gradient(to right, rgba(15,35,75,0.032) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(15,35,75,0.032) 1px, transparent 1px);
+        background-size: 24px 24px;
+        overflow: hidden;
+      }}
+      .hb-xhair-x, .hb-xhair-y {{
+        position: absolute;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 220ms ease;
+      }}
+      .hb-xhair-x {{
+        left: 0; right: 0; height: 1px;
+        border-top: 1px dashed rgba(241, 85, 52, 0.28);
+      }}
+      .hb-xhair-y {{
+        top: 0; bottom: 0; width: 1px;
+        border-left: 1px dashed rgba(241, 85, 52, 0.28);
+      }}
+      .hb-canvas:hover .hb-xhair-x,
+      .hb-canvas:hover .hb-xhair-y {{ opacity: 1; }}
+      .hb-eyebrow {{
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.07em;
+        color: #6A6E78;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }}
+      .hb-eyebrow-tag {{
+        background: rgba(241, 85, 52, 0.11);
+        color: #CC4510;
+        padding: 2px 7px;
+        border-radius: 4px;
+        font-weight: 700;
+      }}
+      .hb-title {{
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(22px, 2.35vw, 32px);
+        font-weight: 700;
+        line-height: 1.06;
+        letter-spacing: -0.025em;
+        text-transform: uppercase;
+        color: #242424;
+        margin: 0 0 10px 0;
+      }}
+      .hb-title em {{
+        font-style: normal;
+        color: #F15534;
+      }}
+      .hb-desc {{
+        font-size: 13.8px;
+        line-height: 1.56;
+        color: #4B5563;
+        max-width: 58ch;
+        margin: 0 0 16px 0;
+      }}
+      /* Interactive Heron AI Diagnostic Pins */
+      .hb-pin-bar {{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+        position: relative;
+        z-index: 2;
+      }}
+      .hb-pin-btn {{
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #FAF9F5;
+        border: 1px solid #DEE1E6;
+        border-radius: 10px;
+        padding: 6px 12px 6px 7px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #242424;
+        cursor: pointer;
+        transition: transform 200ms cubic-bezier(0.19,1,0.22,1), border-color 160ms ease, background 160ms ease, box-shadow 180ms ease;
+      }}
+      .hb-pin-btn:hover {{
+        transform: translateY(-2px);
+        border-color: #242424;
+        background: #FFFFFF;
+        box-shadow: 0 4px 12px -4px rgba(15,35,75,0.12);
+      }}
+      .hb-pin-btn.is-active {{
+        background: #242424;
+        border-color: #242424;
+        color: #FFFFFF;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 6px 14px -6px rgba(15,35,75,0.28);
+      }}
+      .hb-pin-sq {{
+        width: 22px; height: 22px;
+        border-radius: 4px;
+        background: #F15534;
+        color: #FFFFFF;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10.5px;
+        font-weight: 700;
+        animation: hbHalo 2.4s infinite;
+      }}
+      @keyframes hbHalo {{
+        0% {{ box-shadow: 0 0 0 0 rgba(241,85,52,0.48); }}
+        70% {{ box-shadow: 0 0 0 10px rgba(241,85,52,0); }}
+        100% {{ box-shadow: 0 0 0 0 rgba(241,85,52,0); }}
+      }}
+      /* Interactive Heron AI Popover Callout Card */
+      .hb-popover {{
+        position: relative;
+        z-index: 2;
+        background: #FFFFFF;
+        border: 1px solid #282828;
+        border-left: 4px solid #F15534;
+        border-radius: 10px;
+        padding: 11px 14px;
+        box-shadow: 0 4px 14px -4px rgba(15,35,75,0.10);
+        transition: opacity 200ms ease, transform 240ms cubic-bezier(0.19,1,0.22,1);
+      }}
+      .hb-popover.is-swapping {{
+        opacity: 0.25;
+        transform: translateY(4px);
+      }}
+      .hb-pop-code {{
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: #F15534;
+        letter-spacing: 0.06em;
+        margin-bottom: 2px;
+      }}
+      .hb-pop-title {{
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: #242424;
+        margin-bottom: 2px;
+      }}
+      .hb-pop-body {{
+        font-size: 12.5px;
+        color: #5F6570;
+        line-height: 1.45;
+      }}
+      /* Right-hand Heron AI Hairline Inspector Rail */
+      .hb-rail {{
+        background: #FAF9F5;
+        padding: 20px 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 6px;
+      }}
+      .hb-rail-head {{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: #6A6E78;
+        padding-bottom: 9px;
+        border-bottom: 1px solid rgba(40,40,40,0.12);
+      }}
+      .hb-stat-row {{
+        padding: 9px 0;
+        border-bottom: 1px solid rgba(40,40,40,0.09);
+        transition: padding-left 200ms cubic-bezier(0.19,1,0.22,1);
+      }}
+      .hb-stat-row:last-child {{ border-bottom: none; padding-bottom: 0; }}
+      .hb-stat-row:hover {{ padding-left: 5px; }}
+      .hb-stat-top {{
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 5px;
+      }}
+      .hb-stat-lbl {{
+        font-size: 12.5px;
+        font-weight: 500;
+        color: #374151;
+      }}
+      .hb-stat-num {{
+        font-family: 'IBM Plex Mono', monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: 14px;
+        font-weight: 700;
+        color: #242424;
+      }}
+      .hb-mini-track {{
+        height: 5px;
+        background: #E5E7EB;
+        border-radius: 999px;
+        overflow: hidden;
+      }}
+      .hb-mini-fill {{
+        height: 100%;
+        border-radius: 999px;
+        width: 0%;
+        transition: width 950ms cubic-bezier(0.19, 1, 0.22, 1);
+      }}
+    </style>
+
+    <section class="hb-shell" id="hb-hero-root" aria-label="EduAsk Interactive Blueprint">
+      <div class="hb-ruler">
+        <div class="hb-scan-beam"></div>
+        <span>+ WORKBENCH / EDUCATION NLP DIAGNOSTICS</span>
+        <span><span id="hb-coord-readout" style="color:#F15534;">[X:0600, Y:0140]</span> &middot; 60,000 STACK OVERFLOW &middot; 0% AUG</span>
+      </div>
+      <div class="hb-grid">
+        <div class="hb-canvas" id="hb-canvas-zone">
+          <div class="hb-xhair-x" id="hb-xh-x"></div>
+          <div class="hb-xhair-y" id="hb-xh-y"></div>
+
+          <div class="hb-eyebrow">
+            <span class="hb-eyebrow-tag">LIVE BLUEPRINT</span>
+            <span>KLIK ATAU ARAHKAN KURSOR KE PIN DIAGNOSTIK [01]–[03]</span>
+          </div>
+          <h1 class="hb-title">EVALUASI KUALITAS PERTANYAAN <em>PEMROGRAMAN PELAJAR.</em></h1>
+          <p class="hb-desc">
+            Perbandingan <strong>Bi-LSTM + Masked Self-Attention</strong> vs <strong>Fine-Tuned DistilBERT</strong>
+            berbasis <strong>Explainable AI (LIME)</strong> dan rubrik edukasi <strong>MCVE</strong> pada 60.000 data nyata.
+          </p>
+
+          <div class="hb-pin-bar" role="tablist" aria-label="Pin Diagnostik Model">
+            <button type="button" class="hb-pin-btn is-active" data-pin="0">
+              <span class="hb-pin-sq">01</span><span>DistilBERT {dt_acc:.2f}%</span>
+            </button>
+            <button type="button" class="hb-pin-btn" data-pin="1">
+              <span class="hb-pin-sq">02</span><span>Bi-LSTM {bi_lat}ms CPU</span>
+            </button>
+            <button type="button" class="hb-pin-btn" data-pin="2">
+              <span class="hb-pin-sq">03</span><span>LIME + MCVE Rubric</span>
+            </button>
+          </div>
+
+          <div class="hb-popover" id="hb-pop-card">
+            <div class="hb-pop-code" id="hb-pop-code">EDU-NLP §01 · PRETRAINED TRANSFORMER</div>
+            <div class="hb-pop-title" id="hb-pop-title">Fine-Tuned DistilBERT unggul +3.80% Accuracy (McNemar p &lt; 0.001)</div>
+            <div class="hb-pop-body" id="hb-pop-body">Mencapai 75.34% Accuracy, 75.23% Macro-F1, dan 96.68% ROC-AUC pada kelas HQ dengan memperbaiki 1,782 kesalahan Bi-LSTM pada istilah teknis.</div>
+          </div>
+        </div>
+
+        <div class="hb-rail">
+          <div class="hb-rail-head">
+            <span>REAL-TIME TELEMETRY RAIL</span>
+            <span style="color:#008A38;">● VERIFIED 15K TEST</span>
+          </div>
+
+          <div class="hb-stat-row">
+            <div class="hb-stat-top">
+              <span class="hb-stat-lbl">DistilBERT HQ ROC-AUC</span>
+              <span class="hb-stat-num" style="color:#008A38;" data-count="96.68" data-suffix="%" data-dec="2">0.00%</span>
+            </div>
+            <div class="hb-mini-track"><div class="hb-mini-fill" data-width="96.7%" style="background:#00A544;"></div></div>
+          </div>
+
+          <div class="hb-stat-row">
+            <div class="hb-stat-top">
+              <span class="hb-stat-lbl">DistilBERT Macro ROC-AUC</span>
+              <span class="hb-stat-num" data-count="{dt_auc:.2f}" data-suffix="%" data-dec="2">0.00%</span>
+            </div>
+            <div class="hb-mini-track"><div class="hb-mini-fill" data-width="{dt_auc:.1f}%" style="background:#F15534;"></div></div>
+          </div>
+
+          <div class="hb-stat-row">
+            <div class="hb-stat-top">
+              <span class="hb-stat-lbl">DistilBERT vs Bi-LSTM Accuracy</span>
+              <span class="hb-stat-num" data-count="{dt_acc:.2f}" data-suffix="%" data-dec="2">0.00%</span>
+            </div>
+            <div class="hb-mini-track"><div class="hb-mini-fill" data-width="{dt_acc:.1f}%" style="background:#242424;"></div></div>
+          </div>
+
+          <div class="hb-stat-row">
+            <div class="hb-stat-top">
+              <span class="hb-stat-lbl">Bi-LSTM CPU Latency (11.9× Faster)</span>
+              <span class="hb-stat-num" style="color:#CC4510;" data-count="{bi_lat:.2f}" data-suffix=" ms" data-dec="2">0.00 ms</span>
+            </div>
+            <div class="hb-mini-track"><div class="hb-mini-fill" data-width="86%" style="background:#D97706;"></div></div>
+          </div>
+
+          <div class="hb-stat-row">
+            <div class="hb-stat-top">
+              <span class="hb-stat-lbl">Anti-Leakage HTML Reduction</span>
+              <span class="hb-stat-num" style="color:#008A38;">100% &rarr; 4.3%</span>
+            </div>
+            <div class="hb-mini-track"><div class="hb-mini-fill" data-width="95.7%" style="background:#00A544;"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      (function() {{
+        const root = document.getElementById('hb-hero-root');
+        if (!root) return;
+
+        // 1. Live CAD crosshair tracking & coordinate display
+        const canvas = document.getElementById('hb-canvas-zone');
+        const xhX = document.getElementById('hb-xh-x');
+        const xhY = document.getElementById('hb-xh-y');
+        const coord = document.getElementById('hb-coord-readout');
+        if (canvas && xhX && xhY && coord) {{
+          canvas.addEventListener('mousemove', function(e) {{
+            const rect = canvas.getBoundingClientRect();
+            const x = Math.max(0, Math.round(e.clientX - rect.left));
+            const y = Math.max(0, Math.round(e.clientY - rect.top));
+            xhX.style.top = y + 'px';
+            xhY.style.left = x + 'px';
+            coord.textContent = '[X:' + String(x).padStart(4, '0') + ', Y:' + String(y).padStart(4, '0') + ']';
+          }});
+        }}
+
+        // 2. Interactive diagnostic pin selector (click + hover)
+        const pinsData = [
+          {{
+            code: 'EDU-NLP §01 · PRETRAINED TRANSFORMER (BEST)',
+            title: 'Fine-Tuned DistilBERT unggul +3.80% Accuracy (McNemar p < 0.001)',
+            body: 'Mencapai {dt_acc:.2f}% Accuracy, {dt["f1_macro"]*100:.2f}% Macro-F1, dan 96.68% ROC-AUC kelas HQ — memperbaiki 1,782 kesalahan Bi-LSTM pada istilah teknis & library baru.'
+          }},
+          {{
+            code: 'EDU-CPU §02 · LIGHTWEIGHT RECURRENT BASELINE',
+            title: 'Bi-LSTM + Masked Self-Attention 11.9× lebih cepat di CPU',
+            body: 'Hanya 20.67 MB (5.24M parameter) dengan latensi {bi_lat:.2f} ms/soal (vs DistilBERT {dt_lat:.1f} ms) dan akurasi {bi_acc:.2f}% — ideal untuk pre-screening kelas real-time.'
+          }},
+          {{
+            code: 'EDU-XAI §03 · EXPLAINABLE AI + PEDAGOGICAL RUBRIC',
+            title: 'LIME Token Attribution + 6-Kriteria Checklist MCVE',
+            body: 'Menyorot kata teknis pendukung (+) vs kata ambigu (−) dan memandu pelajar mengubah pertanyaan LQ_CLOSE (57.5%) menjadi HQ terverifikasi (93.2% · MCVE 100/100).'
+          }}
+        ];
+        const pinBtns = root.querySelectorAll('.hb-pin-btn');
+        const popCard = document.getElementById('hb-pop-card');
+        const popCode = document.getElementById('hb-pop-code');
+        const popTitle = document.getElementById('hb-pop-title');
+        const popBody = document.getElementById('hb-pop-body');
+
+        function activatePin(idx) {{
+          const d = pinsData[idx];
+          if (!d || !popCard) return;
+          pinBtns.forEach(function(b, i) {{ b.classList.toggle('is-active', i === idx); }});
+          popCard.classList.add('is-swapping');
+          setTimeout(function() {{
+            popCode.textContent = d.code;
+            popTitle.textContent = d.title;
+            popBody.textContent = d.body;
+            popCard.classList.remove('is-swapping');
+          }}, 120);
+        }}
+
+        pinBtns.forEach(function(btn) {{
+          const idx = parseInt(btn.getAttribute('data-pin'), 10);
+          btn.addEventListener('click', function() {{ activatePin(idx); }});
+          btn.addEventListener('mouseenter', function() {{ activatePin(idx); }});
+        }});
+
+        // 3. Smooth Cal.com expo-out count-up animation + animated rail micro-bars
+        const counters = root.querySelectorAll('[data-count]');
+        const startTime = performance.now();
+        const duration = 950;
+        function tick(now) {{
+          const t = Math.min(1, (now - startTime) / duration);
+          const eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+          counters.forEach(function(el) {{
+            const target = parseFloat(el.getAttribute('data-count'));
+            const dec = parseInt(el.getAttribute('data-dec') || '2', 10);
+            const suffix = el.getAttribute('data-suffix') || '';
+            el.textContent = (target * eased).toFixed(dec) + suffix;
+          }});
+          if (t < 1) requestAnimationFrame(tick);
+        }}
+        requestAnimationFrame(tick);
+
+        // Animate rail bars smoothly after initial paint
+        setTimeout(function() {{
+          root.querySelectorAll('.hb-mini-fill').forEach(function(bar, i) {{
+            setTimeout(function() {{
+              bar.style.width = bar.getAttribute('data-width') || '0%';
+            }}, i * 75);
+          }});
+        }}, 80);
+      }})();
+    </script>
+    """
+    render_html(hero_html, allow_js=True)
+
+
+# ============================================================================
+# REUSABLE HYBRID UI COMPONENTS (100% st.html() Safe)
 # ============================================================================
 def style_hybrid_axes(fig: go.Figure) -> go.Figure:
     fig.update_xaxes(
@@ -183,8 +663,7 @@ def style_hybrid_axes(fig: go.Figure) -> go.Figure:
     return fig
 
 
-def render_topshell(active_key: str, bilstm_ok: bool, distilbert_ok: bool, focus_mode: bool) -> None:
-    """Cal.com frosted glass top shell + Heron AI status coordinates."""
+def render_topshell(bilstm_ok: bool, distilbert_ok: bool, focus_mode: bool) -> None:
     if bilstm_ok and distilbert_ok:
         eng_chip, eng_cls, eng_txt = "2/2 LIVE", "cal-sub-chip-green", "Bi-LSTM + DistilBERT"
     elif bilstm_ok:
@@ -193,7 +672,7 @@ def render_topshell(active_key: str, bilstm_ok: bool, distilbert_ok: bool, focus
         eng_chip, eng_cls, eng_txt = "REPORT", "", "Colab Telemetry"
 
     focus_html = (
-        '<span class="cal-pill-badge"><span class="cal-sub-chip cal-sub-chip-orange">⌘H</span>Focus: Bermasalah</span>'
+        '<span class="cal-pill-badge"><span class="cal-sub-chip cal-sub-chip-orange">FOCUS</span>Kasus Bermasalah</span>'
         if focus_mode
         else '<span class="cal-pill-badge"><span class="cal-sub-chip">DATA</span>60,000 Rows · 0% Aug</span>'
     )
@@ -209,14 +688,13 @@ def render_topshell(active_key: str, bilstm_ok: bool, distilbert_ok: bool, focus
         f'</div>'
         f'<div class="shell-badges">'
         f'{focus_html}'
-        f'<span class="cal-pill-badge"><span class="cal-sub-chip {eng_cls}">{eng_chip}</span>{html.escape(eng_txt)}</span>'
+        f'<span class="cal-pill-badge"><span class="live-pulse-dot" style="margin-left:4px;"></span><span class="cal-sub-chip {eng_cls}">{eng_chip}</span>{html.escape(eng_txt)}</span>'
         f'</div>'
         f'</header>'
     )
 
 
 def render_top_nav_bar() -> None:
-    """Horizontal Cal.com + Heron AI [01]..[05] module navigation bar (primary = #242424 beveled active pill)."""
     cols = st.columns(len(NAV_MODULES), gap="small")
     for col, (mod_key, mod_label) in zip(cols, NAV_MODULES):
         is_active = st.session_state["active_module"] == mod_key
@@ -236,14 +714,13 @@ def render_section_head(code: str, title: str, subtitle: str = "") -> None:
     sub_html = f"<span>{html.escape(subtitle)}</span>" if subtitle else ""
     render_html(
         f'<div class="hybrid-sec-head">'
-        f'<h2><span style="font-family:IBM Plex Mono,monospace; color:#F15534; font-size:0.92rem; margin-right:6px;">[{html.escape(code)}]</span>{html.escape(title)}</h2>'
+        f'<h2><span style="font-family:IBM Plex Mono,monospace; color:#F15534; font-size:0.90rem; margin-right:6px;">[{html.escape(code)}]</span>{html.escape(title)}</h2>'
         f'{sub_html}'
         f'</div>'
     )
 
 
 def render_cal_kpis(items: List[Tuple[str, str, str, str, bool]]) -> None:
-    """items: (label, tag_code, value, sub, highlight_orange)."""
     cards = []
     for label, tag_code, value, sub, is_orange in items:
         tag_cls = "cal-kpi-tag cal-kpi-tag-orange" if is_orange else "cal-kpi-tag"
@@ -258,7 +735,6 @@ def render_cal_kpis(items: List[Tuple[str, str, str, str, bool]]) -> None:
 
 
 def render_verdict_cards(results: List[Dict[str, Any]]) -> None:
-    """Heron AI numbered diagnostic pin cards + Cal.com clean progress tracks."""
     cards = []
     for idx, res in enumerate(results, start=1):
         lbl = res["predicted_label"]
@@ -286,7 +762,6 @@ def render_verdict_cards(results: List[Dict[str, Any]]) -> None:
 
 
 def render_heron_mcve_inspector(rubric: Dict[str, Any], show_rows: bool = True) -> None:
-    """Cal.com Circular MCVE Score Ring + Signature Heron AI hairline-divided Checklist Inspector."""
     score = max(0, min(100, int(rubric["score"])))
     if score >= 80:
         ring_col, fg_col = "#00A544", "#008A38"
@@ -355,18 +830,22 @@ def render_live_telemetry_well(title: str, body: str, tags: str) -> None:
 
 
 # ============================================================================
-# CLEAN LIGHT ARCHITECTURAL PLOTLY CHARTS (Zero visual noise, colorblind-safe)
+# VISUALLY VERIFIED PLOTLY CHARTS (100% VISIBLE HATCHED BARS, ZERO OVERLAP)
 # ============================================================================
+def _bilstm_hatched_marker() -> Dict[str, Any]:
+    """Crisp Heron AI CAD diagonal hatch on light slate #E2E8F0 with dark #242424 border (100% legible!)."""
+    return dict(
+        color=CHART_COLORS["bilstm_bg"],
+        line=dict(color="#242424", width=1.1),
+        pattern=dict(shape="/", bgcolor="#E2E8F0", fgcolor="#334155", solidity=0.28),
+    )
+
+
 def make_probability_chart(results: List[Dict[str, Any]]) -> go.Figure:
     fig = go.Figure()
     for res in results:
         probs = [res["probabilities"][c] * 100 for c in LABEL_LIST]
         is_bilstm = "Bi-LSTM" in res["model_name"]
-        marker_cfg = (
-            dict(color="#5F6570", pattern=dict(shape="/", fgcolor="#FFFFFF", solidity=0.35))
-            if is_bilstm
-            else dict(color="#F15534")
-        )
         fig.add_trace(
             go.Bar(
                 name=res["model_name"],
@@ -375,17 +854,17 @@ def make_probability_chart(results: List[Dict[str, Any]]) -> go.Figure:
                 text=[f"{p:.1f}%" for p in probs],
                 textposition="outside",
                 textfont=dict(family="IBM Plex Mono, monospace", size=11, color="#242424"),
-                marker=marker_cfg,
+                marker=_bilstm_hatched_marker() if is_bilstm else dict(color="#F15534", line=dict(color="#CC4510", width=0.8)),
             )
         )
     fig.update_layout(
         **PLOTLY_HYBRID_LAYOUT,
         barmode="group",
-        title=dict(text="Distribusi Probabilitas Kelas (%)", font=dict(family="Space Grotesk, sans-serif", size=14, color="#242424")),
-        yaxis=dict(title="Probabilitas (%)", range=[0, 116]),
+        title=dict(text="Distribusi Probabilitas Kelas (%)", x=0.02, xanchor="left", font=dict(family="Space Grotesk, sans-serif", size=14, color="#242424")),
+        yaxis=dict(title="Probabilitas (%)", range=[0, 118]),
         xaxis=dict(title="Kelas Kualitas"),
-        height=285,
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, font=dict(size=11)),
+        height=295,
+        legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="left", x=0.0, font=dict(size=11)),
     )
     return style_hybrid_axes(fig)
 
@@ -395,23 +874,22 @@ def make_lime_bar_chart(features: List[Dict[str, Any]], title: str) -> go.Figure
     words = [f["word"] for f in ordered]
     weights = [f["weight"] for f in ordered]
     colors = ["#00A544" if w >= 0 else "#F15534" for w in weights]
-    patterns = ["" if w >= 0 else "/" for w in weights]
     fig = go.Figure(
         go.Bar(
             x=weights,
             y=words,
             orientation="h",
-            marker=dict(color=colors, pattern=dict(shape=patterns, fgcolor="#FFFFFF", solidity=0.28)),
+            marker=dict(color=colors, line=dict(color="#242424", width=0.6)),
             text=[f"{w:+.3f}" for w in weights],
             textposition="outside",
             textfont=dict(family="IBM Plex Mono, monospace", size=11, color="#242424"),
         )
     )
-    fig.add_vline(x=0, line_width=1.2, line_color="#282828")
+    fig.add_vline(x=0, line_width=1.3, line_color="#282828")
     fig.update_layout(
         **PLOTLY_HYBRID_LAYOUT,
-        title=dict(text=title, font=dict(family="Space Grotesk, sans-serif", size=13, color="#242424")),
-        xaxis_title="Bobot LIME (+ Mendukung [Hijau] / - Menolak [Vermilion Arsir])",
+        title=dict(text=title, x=0.02, xanchor="left", font=dict(family="Space Grotesk, sans-serif", size=13, color="#242424")),
+        xaxis_title="Bobot LIME (+ Mendukung [Hijau] / - Menolak [Vermilion])",
         yaxis_title="",
         height=315,
     )
@@ -426,7 +904,7 @@ def make_ring_chart(label: str, value_pct: float, color: str, subtitle: str) -> 
         go.Pie(
             values=[value_pct, rem],
             labels=[label, "Gap"],
-            hole=0.77,
+            hole=0.76,
             sort=False,
             direction="clockwise",
             marker=dict(colors=[color, "#ECEEF2"], line=dict(color="#FFFFFF", width=2)),
@@ -438,14 +916,14 @@ def make_ring_chart(label: str, value_pct: float, color: str, subtitle: str) -> 
         paper_bgcolor="#FFFFFF",
         plot_bgcolor="#FFFFFF",
         showlegend=False,
-        height=205,
-        margin=dict(l=8, r=8, t=30, b=8),
-        title=dict(text=label, x=0.5, font=dict(family="IBM Plex Mono, monospace", size=11, color="#5F6570")),
+        height=215,
+        margin=dict(l=8, r=8, t=38, b=10),
+        title=dict(text=label, x=0.5, xanchor="center", y=0.95, yanchor="top", font=dict(family="IBM Plex Mono, monospace", size=11, color="#5F6570")),
         annotations=[
             dict(
                 text=f"<b>{value_pct:.2f}%</b><br><span style='font-size:10px;color:#6A6E78'>{subtitle}</span>",
                 x=0.5,
-                y=0.5,
+                y=0.49,
                 showarrow=False,
                 font=dict(family="IBM Plex Mono, monospace", size=16, color="#242424"),
             )
@@ -486,8 +964,8 @@ def make_bipartite_sankey(matrix: List[List[int]], model_label: str) -> go.Figur
         paper_bgcolor="#FFFFFF",
         plot_bgcolor="#FFFFFF",
         font=dict(family="IBM Plex Mono, monospace", size=11, color="#242424"),
-        title=dict(text=f"Bipartite State Flow · 15,000 Hold-Out Test Set ({model_label})", font=dict(family="Space Grotesk, sans-serif", size=14, color="#242424")),
-        margin=dict(l=14, r=14, t=46, b=16),
+        title=dict(text=f"Bipartite State Flow · 15,000 Hold-Out Test Set ({model_label})", x=0.02, xanchor="left", font=dict(family="Space Grotesk, sans-serif", size=14, color="#242424")),
+        margin=dict(l=14, r=14, t=48, b=16),
         height=370,
     )
     return fig
@@ -508,12 +986,12 @@ def make_fleet_cloud_scatter(df_p: pd.DataFrame, focus_mode: bool) -> go.Figure:
                 x=sub["BiLSTM_Conf"] * 100,
                 y=sub["DistilBERT_Conf"] * 100,
                 mode="markers",
-                name=f"{name} ({len(sub)})" + (" [Faded ⌘H]" if is_faded else ""),
+                name=f"{name} ({len(sub)})" + (" [Faded]" if is_faded else ""),
                 marker=dict(
                     symbol=sym,
                     size=6 if is_faded else 8,
                     color="#D1D5DB" if is_faded else col,
-                    opacity=0.22 if is_faded else 0.80,
+                    opacity=0.22 if is_faded else 0.82,
                     line=dict(width=0.6, color="#FFFFFF"),
                 ),
                 customdata=sub[["Id", "Title", "BiLSTM_Pred", "DistilBERT_Pred"]].values,
@@ -528,19 +1006,21 @@ def make_fleet_cloud_scatter(df_p: pd.DataFrame, focus_mode: bool) -> go.Figure:
     fig.update_layout(
         **PLOTLY_HYBRID_LAYOUT,
         title=dict(
-            text="Question Confidence Cloud (1,000 Test Samples)" + (" · ⌘H Focus Active" if focus_mode else ""),
+            text="Question Confidence Cloud (1,000 Test Samples)" + (" · Focus Filter Active" if focus_mode else ""),
+            x=0.02,
+            xanchor="left",
             font=dict(family="Space Grotesk, sans-serif", size=14, color="#242424"),
         ),
         xaxis=dict(title="Bi-LSTM Confidence (%)", range=[30, 102]),
         yaxis=dict(title="DistilBERT Confidence (%)", range=[30, 102]),
-        height=390,
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, font=dict(size=11)),
+        height=400,
+        legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="left", x=0, font=dict(size=11)),
     )
     return style_hybrid_axes(fig)
 
 
 # ============================================================================
-# MODULE 01: LIVE LAB & LIME WORKBENCH (Heron AI Blueprint + Cal.com Form)
+# MODULE 01: LIVE LAB & LIME WORKBENCH
 # ============================================================================
 def page_live_lab(
     artifacts: Dict[str, Any],
@@ -554,41 +1034,13 @@ def page_live_lab(
     bi = res["bilstm"] if res else {"accuracy": 0.7154, "f1_macro": 0.7178, "roc_auc_macro": 0.8809, "cpu_latency_ms": 17.79}
     dt = res["distilbert"] if res else {"accuracy": 0.7534, "f1_macro": 0.7523, "roc_auc_macro": 0.9045, "cpu_latency_ms": 212.0}
 
-    # Signature Heron AI Blueprint Frame (Ruler + Crosshairs + Vermilion Pins + Hairline Summary Rail)
-    render_html(
-        f'<section class="blueprint-hero" aria-label="Ringkasan Sistem EduAsk">'
-        f'<div class="blueprint-ruler">'
-        f'<span>+ WORKBENCH / EDUCATION NLP DIAGNOSTICS</span>'
-        f'<span><span class="bp-coord">[60,000 · SO-QUALITY]</span> &middot; 0% AUGMENTATION &middot; SEED 42</span>'
-        f'</div>'
-        f'<div class="blueprint-body">'
-        f'<div class="bp-left">'
-        f'<div class="bp-crosshair">+ [01] REAL-TIME QUESTION QUALITY &amp; LIME DIAGNOSTIC</div>'
-        f'<h1 class="bp-headline">EVALUASI KUALITAS PERTANYAAN <span>PEMROGRAMAN PELAJAR.</span></h1>'
-        f'<p class="bp-lead">Inspeksi pertanyaan pemrograman secara langsung menggunakan perbandingan '
-        f'<strong>Bi-LSTM + Masked Self-Attention</strong> dan <strong>Fine-Tuned DistilBERT</strong>, '
-        f'lengkap dengan sorotan bobot kata <strong>LIME</strong> dan checklist revisi <strong>MCVE</strong>.</p>'
-        f'<div class="bp-pins-row">'
-        f'<div class="heron-pin-item"><span class="heron-pin-sq">01</span><span>DistilBERT {dt["accuracy"]*100:.2f}% Acc</span></div>'
-        f'<div class="heron-pin-item"><span class="heron-pin-sq">02</span><span>Bi-LSTM {bi["cpu_latency_ms"]}ms CPU</span></div>'
-        f'<div class="heron-pin-item"><span class="heron-pin-sq">03</span><span>LIME + MCVE Rubric</span></div>'
-        f'</div>'
-        f'</div>'
-        f'<div class="bp-right">'
-        f'<div class="bp-rail-kicker">YOUR MODELS. YOUR RUBRIC. CONNECTED.</div>'
-        f'<div class="bp-rail-row"><span>HQ ROC-AUC (DistilBERT)</span><span class="bp-rail-val" style="color:#008A38;">96.68%</span></div>'
-        f'<div class="bp-rail-row"><span>Macro ROC-AUC OvR</span><span class="bp-rail-val">{dt["roc_auc_macro"]*100:.2f}%</span></div>'
-        f'<div class="bp-rail-row"><span>Uji Signifikansi McNemar</span><span class="bp-rail-val" style="color:#CC4510;">&chi;&sup2;=108.14 (p&lt;0.001)</span></div>'
-        f'<div class="bp-rail-row"><span>Audit Anti-Leakage HTML</span><span class="bp-rail-val">100% &rarr; 4.3%</span></div>'
-        f'</div>'
-        f'</div>'
-        f'</section>'
-    )
+    # Interactive Animated Heron AI × Cal.com Blueprint Hero!
+    render_interactive_blueprint_hero(bi=bi, dt=dt)
 
     render_section_head(
         "01",
         "Workbench Uji Pertanyaan & Inspektor LIME",
-        "PILIH PIN CONTOH CEPAT ATAU KETIK PERTANYAAN PEMROGRAMAN",
+        "MUAT SAMPEL UJI CEPAT ATAU KETIK PERTANYAAN PEMROGRAMAN ANDA",
     )
 
     for k, default in [
@@ -602,7 +1054,6 @@ def page_live_lab(
         if k not in st.session_state:
             st.session_state[k] = default
 
-    # Quick Preset Pin Bar
     preset_keys = list(PRESET_QUESTIONS.keys())
     p_cols = st.columns([1, 1, 1, 1, 0.55], gap="small")
     for col, pk in zip(p_cols[:4], preset_keys):
@@ -708,7 +1159,7 @@ def page_live_lab(
                     if run_bert:
                         if distilbert is None:
                             distilbert_missing_notice = True
-                            st.write("3. DistilBERT live dilewati (bobot belum dipasang; seluruh metrik & galeri Colab tetap aktif).")
+                            st.write("3. DistilBERT live dilewati (bobot belum dipasang; metrik & galeri Colab tetap aktif).")
                         else:
                             st.write("3. Inferensi Fine-Tuned DistilBERT...")
                             res_dt = distilbert.predict_single(title_in, body_in, tags_in)
@@ -750,14 +1201,15 @@ def page_live_lab(
     saved = st.session_state.get("last_lab_result")
     with col_right:
         if saved is None:
+            # Balanced right-hand inspector filling vertical height cleanly (zero awkward empty void!)
             render_html(
                 '<div class="cal-panel">'
-                '<div class="cal-kpi-lbl"><span style="color:#F15534;">[INSPECTOR]</span> SIAP MENGEVALUASI</div>'
-                '<div style="font-family:Space Grotesk,sans-serif; font-size:1.14rem; font-weight:700; color:#242424; margin:4px 0 8px 0;">Alur Inspeksi 3 Langkah</div>'
+                '<div class="cal-kpi-lbl"><span style="color:#F15534;">[INSPECTOR]</span> ALUR DIAGNOSTIK 3 LANGKAH</div>'
+                '<div style="font-family:Space Grotesk,sans-serif; font-size:1.10rem; font-weight:700; color:#242424; margin:4px 0 10px 0;">Cara Kerja Evaluasi Pertanyaan</div>'
                 '<div class="heron-checklist" style="box-shadow:none; border-radius:12px;">'
-                '<div class="heron-chk-row"><div><div class="heron-chk-code">STEP 01</div><div class="heron-chk-title">Muat Sampel / Ketik Pertanyaan</div><div class="heron-chk-advice">Gunakan pin cepat [01]–[04] di atas atau ketik pertanyaan pemrograman Anda.</div></div></div>'
-                '<div class="heron-chk-row"><div><div class="heron-chk-code">STEP 02</div><div class="heron-chk-title">Jalankan Prediksi + LIME</div><div class="heron-chk-advice">Dapatkan klasifikasi HQ / LQ_EDIT / LQ_CLOSE beserta bobot kata berpengaruh.</div></div></div>'
-                '<div class="heron-chk-row"><div><div class="heron-chk-code">STEP 03</div><div class="heron-chk-title">Perbaiki Lewat Checklist MCVE</div><div class="heron-chk-advice">Uji tombol Auto-Revise untuk melihat pertanyaan LQ_CLOSE melonjak ke HQ (93.2%).</div></div></div>'
+                '<div class="heron-chk-row"><div><div class="heron-chk-code">STEP 01</div><div class="heron-chk-title">Muat Sampel / Ketik Pertanyaan</div><div class="heron-chk-advice">Klik salah satu tombol 01–04 di atas atau ketik pertanyaan pemrograman Anda.</div></div></div>'
+                '<div class="heron-chk-row"><div><div class="heron-chk-code">STEP 02</div><div class="heron-chk-title">Inspeksi Bi-LSTM / DistilBERT + LIME</div><div class="heron-chk-advice">Model memprediksi HQ / LQ_EDIT / LQ_CLOSE beserta bobot kata berpengaruh.</div></div></div>'
+                '<div class="heron-chk-row"><div><div class="heron-chk-code">STEP 03</div><div class="heron-chk-title">Revisi Instan Berbasis Rubrik MCVE</div><div class="heron-chk-advice">Uji tombol Auto-Revise pada sampel LQ_CLOSE untuk melihat lonjakan ke HQ (93.2%).</div></div></div>'
                 '</div>'
                 '</div>'
             )
@@ -768,10 +1220,27 @@ def page_live_lab(
                     st.session_state["input_tags"],
                 )
                 render_heron_mcve_inspector(preview_rubric, show_rows=False)
+            else:
+                render_html(
+                    '<div class="cal-panel">'
+                    '<div class="cal-kpi-lbl"><span style="color:#F15534;">[LEGEND]</span> 3 KELAS KUALITAS STACK OVERFLOW</div>'
+                    '<div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">'
+                    '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 10px; background:#F0FDF4; border:1px solid #BBF7D0; border-radius:9px;">'
+                    '<span style="font-size:0.80rem; color:#064E3B;"><strong>HQ</strong> · Kode minimal + error spesifik + konteks lengkap</span>'
+                    '<span class="heron-chk-pill pill-pass">PASS</span></div>'
+                    '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 10px; background:#FFFBEB; border:1px solid #FDE68A; border-radius:9px;">'
+                    '<span style="font-size:0.80rem; color:#78350F;"><strong>LQ_EDIT</strong> · Masalah nyata tetapi butuh penyuntingan struktur</span>'
+                    '<span class="heron-chk-pill" style="background:#FEF3C7; color:#B45309; border:1px solid #FDE68A;">EDIT</span></div>'
+                    '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 10px; background:#FFF5F2; border:1px solid #FECACA; border-radius:9px;">'
+                    '<span style="font-size:0.80rem; color:#7C2D12;"><strong>LQ_CLOSE</strong> · Terlalu singkat, tanpa kode maupun usaha mandiri</span>'
+                    '<span class="heron-chk-pill pill-warn">RISK</span></div>'
+                    '</div>'
+                    '</div>'
+                )
         elif saved.get("error"):
             render_html(
                 '<div class="error-alert-box" role="alert"><strong>Input masih kosong:</strong> '
-                'Isi minimal <strong>Judul</strong> atau <strong>Isi Pertanyaan</strong>, atau klik salah satu pin contoh di atas.</div>'
+                'Isi minimal <strong>Judul</strong> atau <strong>Isi Pertanyaan</strong>, atau klik salah satu sampel 01–04 di atas.</div>'
             )
         else:
             if saved.get("distilbert_missing"):
@@ -796,7 +1265,7 @@ def page_live_lab(
 
             if res_list:
                 render_verdict_cards(res_list)
-                st.plotly_chart(make_probability_chart(res_list), use_container_width=True)
+                st.plotly_chart(make_probability_chart(res_list), use_container_width=True, config=PLOTLY_CONFIG)
 
                 top_pred = res_list[0]["predicted_label"]
                 if top_pred in ("LQ_CLOSE", "LQ_EDIT"):
@@ -832,6 +1301,7 @@ def page_live_lab(
                         st.plotly_chart(
                             make_lime_bar_chart(lime_res["features"], f"Top-{len(lime_res['features'])} Kontribusi Kata ({m_name})"),
                             use_container_width=True,
+                            config=PLOTLY_CONFIG,
                         )
                         st.markdown(summarize_lime_educationally(lime_res["target_label"], lime_res["features"]))
             else:
@@ -903,7 +1373,7 @@ def page_live_lab(
 
 
 # ============================================================================
-# MODULE 02: MODEL BENCHMARK (Cal.com KPIs + Rings + Curves + CPU Burst Sim)
+# MODULE 02: MODEL BENCHMARK (FIXED VISIBLE BI-LSTM HATCH BARS + CENTERED RINGS)
 # ============================================================================
 def page_benchmark(artifacts: Dict[str, Any]) -> None:
     render_section_head(
@@ -922,19 +1392,19 @@ def page_benchmark(artifacts: Dict[str, Any]) -> None:
     render_cal_kpis([
         ("DISTILBERT ACCURACY", "+3.80%", f"{dt['accuracy']*100:.2f}%", f"Unggul atas Bi-LSTM ({bi['accuracy']*100:.2f}%) pada 15k Test Set", True),
         ("MACRO F1-SCORE", "+3.45%", f"{dt['f1_macro']*100:.2f}%", f"Bi-LSTM: {bi['f1_macro']*100:.2f}% · Konsisten di semua kelas", False),
-        ("ROC-AUC OVR MACRO", "HQ 96.68%", f"{dt['roc_auc_macro']*100:.2f}%", f"Bi-LSTM: {bi['roc_auc_macro']*100:.2f}% · Pemisahan HQ sangat tajam", False),
+        ("ROC-AUC OVR MACRO", "HQ 96.68%", f"{dt['roc_auc_macro']*100:.2f}%", f"Bi-LSTM: {bi['roc_auc_macro']*100:.2f}% · Pemisahan HQ tajam", False),
         ("KECEPATAN CPU BI-LSTM", f"{speedup:.1f}X", f"{bi['cpu_latency_ms']} ms", f"vs DistilBERT {dt['cpu_latency_ms']} ms · 6.2× lebih ringan", True),
     ])
 
     r1, r2, r3, r4 = st.columns(4)
     with r1:
-        st.plotly_chart(make_ring_chart("DISTILBERT HQ AUC", dt["roc_auc_per_class"]["HQ"] * 100, "#00A544", "CLASS HQ"), use_container_width=True)
+        st.plotly_chart(make_ring_chart("DISTILBERT HQ AUC", dt["roc_auc_per_class"]["HQ"] * 100, "#00A544", "CLASS HQ"), use_container_width=True, config=PLOTLY_CONFIG)
     with r2:
-        st.plotly_chart(make_ring_chart("DISTILBERT MACRO AUC", dt["roc_auc_macro"] * 100, "#F15534", "OVR 3-CLASS"), use_container_width=True)
+        st.plotly_chart(make_ring_chart("DISTILBERT MACRO AUC", dt["roc_auc_macro"] * 100, "#F15534", "OVR 3-CLASS"), use_container_width=True, config=PLOTLY_CONFIG)
     with r3:
-        st.plotly_chart(make_ring_chart("DISTILBERT ACCURACY", dt["accuracy"] * 100, "#242424", "+3.80% GAIN"), use_container_width=True)
+        st.plotly_chart(make_ring_chart("DISTILBERT ACCURACY", dt["accuracy"] * 100, "#242424", "+3.80% GAIN"), use_container_width=True, config=PLOTLY_CONFIG)
     with r4:
-        st.plotly_chart(make_ring_chart("BI-LSTM ACCURACY", bi["accuracy"] * 100, "#5F6570", "17.8 MS CPU"), use_container_width=True)
+        st.plotly_chart(make_ring_chart("BI-LSTM ACCURACY", bi["accuracy"] * 100, "#5F6570", "17.8 MS CPU"), use_container_width=True, config=PLOTLY_CONFIG)
 
     tab1, tab2, tab3, tab4 = st.tabs([
         "[01] Metrik & F1 per Kelas",
@@ -943,8 +1413,8 @@ def page_benchmark(artifacts: Dict[str, Any]) -> None:
         "[04] Grafik Laporan 300 DPI",
     ])
 
-    bi_marker = dict(color="#5F6570", pattern=dict(shape="/", fgcolor="#FFFFFF", solidity=0.35))
-    dt_marker = dict(color="#F15534")
+    bi_marker = _bilstm_hatched_marker()
+    dt_marker = dict(color="#F15534", line=dict(color="#CC4510", width=0.8))
 
     with tab1:
         c1, c2 = st.columns(2)
@@ -953,19 +1423,19 @@ def page_benchmark(artifacts: Dict[str, Any]) -> None:
             bi_vals = [bi["accuracy"]*100, bi["f1_macro"]*100, bi["precision_macro"]*100, bi["recall_macro"]*100, bi["roc_auc_macro"]*100]
             dt_vals = [dt["accuracy"]*100, dt["f1_macro"]*100, dt["precision_macro"]*100, dt["recall_macro"]*100, dt["roc_auc_macro"]*100]
             fig_ov = go.Figure()
-            fig_ov.add_trace(go.Bar(name="Bi-LSTM (Arsir)", x=overall_metrics, y=bi_vals, text=[f"{v:.2f}%" for v in bi_vals], textposition="outside", textfont=dict(family="IBM Plex Mono,monospace", size=10, color="#5F6570"), marker=bi_marker))
+            fig_ov.add_trace(go.Bar(name="Bi-LSTM (Arsir CAD)", x=overall_metrics, y=bi_vals, text=[f"{v:.2f}%" for v in bi_vals], textposition="outside", textfont=dict(family="IBM Plex Mono,monospace", size=10, color="#334155"), marker=bi_marker))
             fig_ov.add_trace(go.Bar(name="DistilBERT (Vermilion)", x=overall_metrics, y=dt_vals, text=[f"{v:.2f}%" for v in dt_vals], textposition="outside", textfont=dict(family="IBM Plex Mono,monospace", size=10, color="#242424"), marker=dt_marker))
-            fig_ov.update_layout(**PLOTLY_HYBRID_LAYOUT, barmode="group", title=dict(text="Metrik Keseluruhan (15.000 Data Uji)", font=dict(family="Space Grotesk,sans-serif", size=14, color="#242424")), yaxis=dict(title="Skor (%)", range=[0, 114]), height=350, legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1))
-            st.plotly_chart(style_hybrid_axes(fig_ov), use_container_width=True)
+            fig_ov.update_layout(**PLOTLY_HYBRID_LAYOUT, barmode="group", title=dict(text="Metrik Keseluruhan (15.000 Data Uji)", x=0.02, xanchor="left", font=dict(family="Space Grotesk,sans-serif", size=14, color="#242424")), yaxis=dict(title="Skor (%)", range=[0, 118]), height=365, legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="left", x=0))
+            st.plotly_chart(style_hybrid_axes(fig_ov), use_container_width=True, config=PLOTLY_CONFIG)
 
         with c2:
             bi_cls = [bi["classification_report"][c]["f1-score"] * 100 for c in LABEL_LIST]
             dt_cls = [dt["classification_report"][c]["f1-score"] * 100 for c in LABEL_LIST]
             fig_cls = go.Figure()
-            fig_cls.add_trace(go.Bar(name="Bi-LSTM (Arsir)", x=LABEL_LIST, y=bi_cls, text=[f"{v:.2f}%" for v in bi_cls], textposition="outside", textfont=dict(family="IBM Plex Mono,monospace", size=10, color="#5F6570"), marker=bi_marker))
+            fig_cls.add_trace(go.Bar(name="Bi-LSTM (Arsir CAD)", x=LABEL_LIST, y=bi_cls, text=[f"{v:.2f}%" for v in bi_cls], textposition="outside", textfont=dict(family="IBM Plex Mono,monospace", size=10, color="#334155"), marker=bi_marker))
             fig_cls.add_trace(go.Bar(name="DistilBERT (Vermilion)", x=LABEL_LIST, y=dt_cls, text=[f"{v:.2f}%" for v in dt_cls], textposition="outside", textfont=dict(family="IBM Plex Mono,monospace", size=10, color="#242424"), marker=dt_marker))
-            fig_cls.update_layout(**PLOTLY_HYBRID_LAYOUT, barmode="group", title=dict(text="F1-Score per Kelas Kualitas", font=dict(family="Space Grotesk,sans-serif", size=14, color="#242424")), yaxis=dict(title="F1-Score (%)", range=[0, 114]), height=350, legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1))
-            st.plotly_chart(style_hybrid_axes(fig_cls), use_container_width=True)
+            fig_cls.update_layout(**PLOTLY_HYBRID_LAYOUT, barmode="group", title=dict(text="F1-Score per Kelas Kualitas", x=0.02, xanchor="left", font=dict(family="Space Grotesk,sans-serif", size=14, color="#242424")), yaxis=dict(title="F1-Score (%)", range=[0, 118]), height=365, legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="left", x=0))
+            st.plotly_chart(style_hybrid_axes(fig_cls), use_container_width=True, config=PLOTLY_CONFIG)
 
         summary_table = pd.DataFrame([
             {
@@ -996,14 +1466,14 @@ def page_benchmark(artifacts: Dict[str, Any]) -> None:
                 fig_l1 = go.Figure()
                 fig_l1.add_trace(go.Scatter(x=df_bi["epoch"], y=df_bi[y_tr_col]*mult, mode="lines+markers", name="Train", marker=dict(symbol="circle", size=7), line=dict(color="#242424", width=2.2)))
                 fig_l1.add_trace(go.Scatter(x=df_bi["epoch"], y=df_bi[y_va_col]*mult, mode="lines+markers", name="Validation", marker=dict(symbol="diamond", size=8), line=dict(color="#D97706", width=2.2, dash="dash")))
-                fig_l1.update_layout(**PLOTLY_HYBRID_LAYOUT, title=dict(text=f"Bi-LSTM + Attention — {y_title} (Best Epoch 7)", font=dict(family="Space Grotesk,sans-serif", size=13, color="#242424")), xaxis_title="Epoch", yaxis_title=y_title, height=330)
-                st.plotly_chart(style_hybrid_axes(fig_l1), use_container_width=True)
+                fig_l1.update_layout(**PLOTLY_HYBRID_LAYOUT, title=dict(text=f"Bi-LSTM + Attention — {y_title} (Best Epoch 7)", x=0.02, xanchor="left", font=dict(family="Space Grotesk,sans-serif", size=13, color="#242424")), xaxis_title="Epoch", yaxis_title=y_title, height=340, legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="left", x=0))
+                st.plotly_chart(style_hybrid_axes(fig_l1), use_container_width=True, config=PLOTLY_CONFIG)
             with lc2:
                 fig_l2 = go.Figure()
                 fig_l2.add_trace(go.Scatter(x=df_dt["epoch"], y=df_dt[y_tr_col]*mult, mode="lines+markers", name="Train", marker=dict(symbol="circle", size=7), line=dict(color="#242424", width=2.2)))
                 fig_l2.add_trace(go.Scatter(x=df_dt["epoch"], y=df_dt[y_va_col]*mult, mode="lines+markers", name="Validation", marker=dict(symbol="diamond", size=8), line=dict(color="#F15534", width=2.3)))
-                fig_l2.update_layout(**PLOTLY_HYBRID_LAYOUT, title=dict(text=f"DistilBERT Fine-Tuned — {y_title} (Best Epoch 3)", font=dict(family="Space Grotesk,sans-serif", size=13, color="#242424")), xaxis_title="Epoch", yaxis_title=y_title, xaxis=dict(dtick=1), height=330)
-                st.plotly_chart(style_hybrid_axes(fig_l2), use_container_width=True)
+                fig_l2.update_layout(**PLOTLY_HYBRID_LAYOUT, title=dict(text=f"DistilBERT Fine-Tuned — {y_title} (Best Epoch 3)", x=0.02, xanchor="left", font=dict(family="Space Grotesk,sans-serif", size=13, color="#242424")), xaxis_title="Epoch", yaxis_title=y_title, xaxis=dict(dtick=1), height=340, legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="left", x=0))
+                st.plotly_chart(style_hybrid_axes(fig_l2), use_container_width=True, config=PLOTLY_CONFIG)
 
     with tab3:
         cont = cmp["contingency"]
@@ -1022,16 +1492,13 @@ def page_benchmark(artifacts: Dict[str, Any]) -> None:
             fig_cont = go.Figure(go.Bar(
                 x=["Keduanya Benar", "DistilBERT Benar", "Bi-LSTM Benar", "Keduanya Salah"],
                 y=vals_c,
-                marker=dict(
-                    color=["#00A544", "#F15534", "#D97706", "#5F6570"],
-                    pattern=dict(shape=["", "", "/", "x"], fgcolor="#FFFFFF", solidity=0.25),
-                ),
+                marker=dict(color=["#00A544", "#F15534", "#D97706", "#64748B"], line=dict(color="#242424", width=0.6)),
                 text=[f"{v:,}" for v in vals_c],
                 textposition="outside",
                 textfont=dict(family="IBM Plex Mono,monospace", size=11, color="#242424"),
             ))
-            fig_cont.update_layout(**PLOTLY_HYBRID_LAYOUT, title=dict(text="Kesepakatan Prediksi (15.000 Data Uji)", font=dict(family="Space Grotesk,sans-serif", size=13, color="#242424")), yaxis=dict(title="Jumlah Sampel", range=[0, max(vals_c)*1.18]), height=310)
-            st.plotly_chart(style_hybrid_axes(fig_cont), use_container_width=True)
+            fig_cont.update_layout(**PLOTLY_HYBRID_LAYOUT, title=dict(text="Kesepakatan Prediksi (15.000 Data Uji)", x=0.02, xanchor="left", font=dict(family="Space Grotesk,sans-serif", size=13, color="#242424")), yaxis=dict(title="Jumlah Sampel", range=[0, max(vals_c)*1.18]), height=315)
+            st.plotly_chart(style_hybrid_axes(fig_cont), use_container_width=True, config=PLOTLY_CONFIG)
 
         st.markdown("---")
         st.markdown("**Simulasi Beban Kelas (CPU Inference Burst Simulator):**")
@@ -1087,7 +1554,7 @@ def page_corpus(artifacts: Dict[str, Any], focus_mode: bool) -> None:
     with t1:
         df_p = artifacts["pred_sample_df"]
         if df_p is not None:
-            st.plotly_chart(make_fleet_cloud_scatter(df_p, focus_mode=focus_mode), use_container_width=True)
+            st.plotly_chart(make_fleet_cloud_scatter(df_p, focus_mode=focus_mode), use_container_width=True, config=PLOTLY_CONFIG)
             fc1, fc2, fc3 = st.columns([1.4, 1.3, 1.0])
             with fc1:
                 search_kw = st.text_input("Cari kata kunci judul atau tag:", placeholder="python, pandas, sql, react...")
@@ -1120,16 +1587,16 @@ def page_corpus(artifacts: Dict[str, Any], focus_mode: bool) -> None:
                 name="Sebelum Cleaning (Risiko Shortcut)", x=LABEL_LIST, y=before_y,
                 text=[f"{v:.1f}%" for v in before_y], textposition="outside",
                 textfont=dict(family="IBM Plex Mono,monospace", size=11, color="#CC4510"),
-                marker=dict(color="#F15534", pattern=dict(shape="/", fgcolor="#FFFFFF", solidity=0.28)),
+                marker=dict(color="#F15534", line=dict(color="#CC4510", width=0.8)),
             ))
             fig_leak.add_trace(go.Bar(
                 name="Sesudah Unified Cleaning (Bersih)", x=LABEL_LIST, y=after_y,
                 text=[f"{v:.2f}%" for v in after_y], textposition="outside",
                 textfont=dict(family="IBM Plex Mono,monospace", size=11, color="#008A38"),
-                marker=dict(color="#00A544"),
+                marker=dict(color="#00A544", line=dict(color="#008A38", width=0.8)),
             ))
-            fig_leak.update_layout(**PLOTLY_HYBRID_LAYOUT, barmode="group", title=dict(text="Audit Tag HTML Mentah: Sebelum vs Sesudah Cleaning", font=dict(family="Space Grotesk,sans-serif", size=14, color="#242424")), yaxis=dict(title="% Baris Mengandung HTML", range=[0, 118]), height=355, legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1))
-            st.plotly_chart(style_hybrid_axes(fig_leak), use_container_width=True)
+            fig_leak.update_layout(**PLOTLY_HYBRID_LAYOUT, barmode="group", title=dict(text="Audit Tag HTML Mentah: Sebelum vs Sesudah Cleaning", x=0.02, xanchor="left", font=dict(family="Space Grotesk,sans-serif", size=14, color="#242424")), yaxis=dict(title="% Baris Mengandung HTML", range=[0, 118]), height=365, legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="left", x=0))
+            st.plotly_chart(style_hybrid_axes(fig_leak), use_container_width=True, config=PLOTLY_CONFIG)
         with a2:
             st.markdown(
                 """
@@ -1153,10 +1620,10 @@ def page_corpus(artifacts: Dict[str, Any], focus_mode: bool) -> None:
                 textfont=dict(family="IBM Plex Mono,monospace", size=10, color="#242424"),
                 marker_color="#242424",
             ))
-            fig_tags.update_layout(**PLOTLY_HYBRID_LAYOUT, title=dict(text=f"Top {top_n} Tag Pemrograman (60k Data)", font=dict(family="Space Grotesk,sans-serif", size=14, color="#242424")), xaxis_title="Frekuensi", yaxis_title="", height=max(320, top_n * 25))
+            fig_tags.update_layout(**PLOTLY_HYBRID_LAYOUT, title=dict(text=f"Top {top_n} Tag Pemrograman (60k Data)", x=0.02, xanchor="left", font=dict(family="Space Grotesk,sans-serif", size=14, color="#242424")), xaxis_title="Frekuensi", yaxis_title="", height=max(320, top_n * 25))
             fig_tags.update_xaxes(gridcolor="#ECEEF2", range=[0, max(tags_df["count"]) * 1.18], tickfont=dict(color="#5F6570", family="IBM Plex Mono,monospace"))
             fig_tags.update_yaxes(showgrid=False, tickfont=dict(color="#242424", family="IBM Plex Mono,monospace"))
-            st.plotly_chart(fig_tags, use_container_width=True)
+            st.plotly_chart(fig_tags, use_container_width=True, config=PLOTLY_CONFIG)
         with c2:
             wc_rows = [
                 {"Kelas": c, "Rata-rata": eda["word_count_stats"][c]["mean"], "Median": int(eda["word_count_stats"][c]["median"]), "P90": eda["word_count_stats"][c]["p90"], "Maks": eda["word_count_stats"][c]["max"]}
@@ -1209,7 +1676,7 @@ def page_traces(artifacts: Dict[str, Any], focus_mode: bool) -> None:
                 horizontal=True,
             )
             cm = res["distilbert"]["confusion_matrix"] if "DistilBERT" in model_sel else res["bilstm"]["confusion_matrix"]
-            st.plotly_chart(make_bipartite_sankey(cm, model_sel), use_container_width=True)
+            st.plotly_chart(make_bipartite_sankey(cm, model_sel), use_container_width=True, config=PLOTLY_CONFIG)
             cm_df = pd.DataFrame(cm, index=[f"TRUE · {c}" for c in LABEL_LIST], columns=[f"PRED · {c}" for c in LABEL_LIST])
             st.caption("Matriks kontingensi eksak (15.000 hold-out Test Set):")
             st.dataframe(cm_df, use_container_width=True)
@@ -1254,7 +1721,7 @@ def page_traces(artifacts: Dict[str, Any], focus_mode: bool) -> None:
                         f'<span class="heron-chk-pill {pill_cls}">{pill_txt}</span></div>'
                     )
                     render_html(render_highlighted_text_html(sample["combined_text"], feats))
-                    st.plotly_chart(make_lime_bar_chart(feats, f"Top-{len(feats)} Bobot LIME ({m_title})"), use_container_width=True)
+                    st.plotly_chart(make_lime_bar_chart(feats, f"Top-{len(feats)} Bobot LIME ({m_title})"), use_container_width=True, config=PLOTLY_CONFIG)
 
     with t3:
         if error_samples:
@@ -1292,7 +1759,7 @@ def page_traces(artifacts: Dict[str, Any], focus_mode: bool) -> None:
 
 
 # ============================================================================
-# MODULE 05: ARCHITECTURE BLUEPRINT, UAP MATRIX & CAL.COM PILL FAQ ACCORDIONS
+# MODULE 05: ARCHITECTURE BLUEPRINT, UAP MATRIX & CAL.COM FAQ ACCORDIONS
 # ============================================================================
 def page_docs() -> None:
     render_section_head(
@@ -1374,7 +1841,6 @@ def main() -> None:
     artifacts = load_all_artifacts()
     bilstm = get_bilstm_predictor()
 
-    # Collapsible Sidebar strictly for Model Engine Controls, Focus Filter (⌘H), & LIME Sliders
     with st.sidebar:
         render_html(
             '<div style="display:flex; align-items:center; gap:9px; padding-bottom:10px; border-bottom:1px solid #E5E7EB; margin-bottom:10px;">'
@@ -1384,7 +1850,7 @@ def main() -> None:
             '</div>'
         )
 
-        render_html('<div class="sb-section-tag">FOCUS FILTER (⌘H)</div>')
+        render_html('<div class="sb-section-tag">FOCUS FILTER</div>')
         focus_mode = st.toggle(
             "Isolasi Kasus Bermasalah",
             value=False,
@@ -1426,7 +1892,7 @@ def main() -> None:
         lime_num_samples_bert = st.slider("Sampel Perturbasi DistilBERT", min_value=40, max_value=200, value=80, step=20)
 
     active = st.session_state["active_module"]
-    render_topshell(active, bilstm_ok=bilstm is not None, distilbert_ok=distilbert is not None, focus_mode=focus_mode)
+    render_topshell(bilstm_ok=bilstm is not None, distilbert_ok=distilbert is not None, focus_mode=focus_mode)
     render_top_nav_bar()
 
     if active == "lab":
