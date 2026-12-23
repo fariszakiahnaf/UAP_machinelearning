@@ -14,9 +14,10 @@ from typing import Any, Callable, Dict, List
 import numpy as np
 from lime.lime_text import LimeTextExplainer
 
-from src.preprocessing import LABEL_LIST
+from src.preprocessing import LABEL_LIST, build_combined_text, clean_body_or_title, clean_tags
 
 _TOKEN_SPLIT_RE = re.compile(r"([A-Za-z0-9_+#.-]+)")
+_FIELD_SEP = "\u2029"
 
 
 def explain_with_lime(
@@ -41,6 +42,62 @@ def explain_with_lime(
     return {
         "target_label": LABEL_LIST[target_label_id],
         "features": features,
+        "local_pred": round(float(exp.local_pred[0]), 4) if hasattr(exp, "local_pred") and len(exp.local_pred) else None,
+        "intercept": round(float(exp.intercept[target_label_id]), 4),
+    }
+
+
+def explain_question_with_lime(
+    title: str,
+    body: str,
+    tags: str,
+    predict_proba_fn: Callable[[List[str]], np.ndarray],
+    target_label_id: int,
+    num_features: int = 10,
+    num_samples: int = 120,
+    seed: int = 42,
+) -> Dict[str, Any]:
+    """
+    Field-anchored LIME explainer:
+    - Keeps structural headers ('Title:', 'Tags:', 'Body:') FIXED inside the wrapped
+      predict_proba_fn so Bi-LSTM / DistilBERT always receive their exact training format.
+    - Perturbs ONLY genuine words written by the user, preventing synthetic labels
+      ('Title', 'Tags', 'Body') from ever polluting LIME token weights.
+    """
+    clean_t = clean_body_or_title(title).replace(_FIELD_SEP, " ")
+    clean_tg = clean_tags(tags).replace(_FIELD_SEP, " ")
+    clean_b = clean_body_or_title(body).replace(_FIELD_SEP, " ")
+
+    user_doc = f"{clean_t}{_FIELD_SEP}{clean_tg}{_FIELD_SEP}{clean_b}"
+
+    def _anchored_predict_proba(perturbed_docs: List[str]) -> np.ndarray:
+        rebuilt_batch: List[str] = []
+        for doc in perturbed_docs:
+            parts = doc.split(_FIELD_SEP)
+            p_t = parts[0] if len(parts) > 0 else ""
+            p_tg = parts[1] if len(parts) > 1 else ""
+            p_b = parts[2] if len(parts) > 2 else ""
+            rebuilt_batch.append(build_combined_text(p_t, p_b, p_tg))
+        return predict_proba_fn(rebuilt_batch)
+
+    explainer = LimeTextExplainer(class_names=LABEL_LIST, random_state=seed)
+    exp = explainer.explain_instance(
+        user_doc,
+        _anchored_predict_proba,
+        num_features=num_features,
+        num_samples=num_samples,
+        labels=(target_label_id,),
+    )
+    raw_features = exp.as_list(label=target_label_id)
+    features = [{"word": w, "weight": round(float(wt), 5)} for w, wt in raw_features]
+
+    display_parts = [p for p in [clean_t, clean_b] if p]
+    display_text = " — ".join(display_parts) if display_parts else clean_tg
+
+    return {
+        "target_label": LABEL_LIST[target_label_id],
+        "features": features,
+        "display_text": display_text,
         "local_pred": round(float(exp.local_pred[0]), 4) if hasattr(exp, "local_pred") and len(exp.local_pred) else None,
         "intercept": round(float(exp.intercept[target_label_id]), 4),
     }

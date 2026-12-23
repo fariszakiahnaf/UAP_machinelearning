@@ -36,7 +36,7 @@ from src.inference import (
 from src.preprocessing import ID2LABEL, LABEL_LIST, build_combined_text
 from src.translator import prepare_text_for_english_model
 from src.ui_styles import HQ_REVISION_DEMO, PRESET_QUESTIONS, QUALITY_META
-from src.xai_lime import explain_with_lime, summarize_lime_educationally
+from src.xai_lime import explain_question_with_lime, summarize_lime_educationally
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 FRONTEND_DIST = PROJECT_ROOT / "frontend" / "dist"
@@ -265,7 +265,9 @@ def handle_component_action(
         auto_translate = bool(event.get("autoTranslate", True))
 
         tr_meta = prepare_text_for_english_model(title, body, auto_translate=auto_translate)
-        combined = build_combined_text(str(tr_meta["modelTitle"]), str(tr_meta["modelBody"]), tags)
+        model_title = str(tr_meta["modelTitle"])
+        model_body = str(tr_meta["modelBody"])
+        display_fallback = " — ".join([p for p in [model_title.strip(), model_body.strip()] if p])
         predictor = distilbert if (model_key == "distilbert" and distilbert is not None) else bilstm
         actual_key = "distilbert" if (predictor is distilbert and distilbert is not None) else "bilstm"
         model_name = "DistilBERT (Fine-Tuned)" if actual_key == "distilbert" else "Bi-LSTM + Attention"
@@ -278,7 +280,7 @@ def handle_component_action(
                 "targetLabel": ID2LABEL.get(target_id, "HQ"),
                 "features": [],
                 "summaryId": "Model belum tersedia untuk menjalankan LIME.",
-                "combinedText": combined,
+                "combinedText": display_fallback,
                 "localPred": None,
                 "intercept": 0.0,
                 "latencyMs": 0.0,
@@ -288,8 +290,10 @@ def handle_component_action(
 
         t0 = time.perf_counter()
         try:
-            lime_out = explain_with_lime(
-                combined_text=combined,
+            lime_out = explain_question_with_lime(
+                title=model_title,
+                body=model_body,
+                tags=tags,
                 predict_proba_fn=predictor.predict_proba,
                 target_label_id=target_id,
                 num_features=num_features,
@@ -304,7 +308,7 @@ def handle_component_action(
                 "targetLabel": lime_out["target_label"],
                 "features": lime_out["features"],
                 "summaryId": _clean_plain_summary(summary_md),
-                "combinedText": combined,
+                "combinedText": lime_out["display_text"],
                 "localPred": lime_out["local_pred"],
                 "intercept": lime_out["intercept"],
                 "latencyMs": elapsed_ms,
@@ -318,7 +322,7 @@ def handle_component_action(
                 "targetLabel": ID2LABEL.get(target_id, "HQ"),
                 "features": [],
                 "summaryId": "",
-                "combinedText": combined,
+                "combinedText": display_fallback,
                 "localPred": None,
                 "intercept": 0.0,
                 "latencyMs": 0.0,

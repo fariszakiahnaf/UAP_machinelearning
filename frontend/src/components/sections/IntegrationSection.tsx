@@ -14,6 +14,30 @@ interface IntegrationSectionProps {
   onOpenExplorerTab: (tab: string) => void;
 }
 
+const STRUCTURAL_PREFIXES = new Set(["title", "tags", "body"]);
+
+/**
+ * Filter out synthetic structural prefixes ('Title', 'Tags', 'Body') from pre-computed
+ * Colab LIME samples unless the user's actual question genuinely contains that word.
+ */
+function filterStructuralFeatures(
+  features: LimeFeature[],
+  title: string,
+  body: string
+): LimeFeature[] {
+  const userWords = new Set(
+    `${title} ${body}`
+      .toLowerCase()
+      .split(/[^a-z0-9_+#-]+/)
+      .filter(Boolean)
+  );
+  return features.filter((f) => {
+    const w = f.word.toLowerCase();
+    if (!STRUCTURAL_PREFIXES.has(w)) return true;
+    return userWords.has(w);
+  });
+}
+
 function renderLightLimeSnippet(text: string, features: LimeFeature[]): React.ReactNode {
   const map = new Map<string, number>();
   let maxAbs = 0.01;
@@ -71,6 +95,34 @@ export const IntegrationSection: React.FC<IntegrationSectionProps> = ({
 
   const safeIdx = Math.min(selectedIdx, Math.max(0, limeSamples.length - 1));
   const activeSample = limeSamples[safeIdx] || null;
+
+  const biFeatures = useMemo(
+    () =>
+      activeSample
+        ? filterStructuralFeatures(
+            activeSample.bilstm.top_features_for_predicted,
+            activeSample.title,
+            activeSample.body
+          )
+        : [],
+    [activeSample]
+  );
+
+  const dtFeatures = useMemo(
+    () =>
+      activeSample
+        ? filterStructuralFeatures(
+            activeSample.distilbert.top_features_for_predicted,
+            activeSample.title,
+            activeSample.body
+          )
+        : [],
+    [activeSample]
+  );
+
+  const displaySnippet = activeSample
+    ? `${activeSample.title}${activeSample.body ? ` — ${activeSample.body}` : ""}`
+    : "";
 
   const isRescue = useMemo(() => {
     if (!activeSample) return false;
@@ -289,10 +341,7 @@ export const IntegrationSection: React.FC<IntegrationSectionProps> = ({
                       </span>
                     </div>
                     <div className="font-mono-tech text-[11.5px] leading-[1.65] text-[#1D1C1B] bg-[#FAF9F7] rounded-[10px] p-2.5 border border-black/[0.06] flex-1 overflow-hidden">
-                      {renderLightLimeSnippet(
-                        activeSample.combined_text || activeSample.body,
-                        activeSample.bilstm.top_features_for_predicted
-                      )}
+                      {renderLightLimeSnippet(displaySnippet, biFeatures)}
                     </div>
                     <div className="mt-2.5 flex items-center justify-between font-mono-tech text-[10px] text-[#525252]">
                       <span>Membaca per kata</span>
@@ -320,10 +369,7 @@ export const IntegrationSection: React.FC<IntegrationSectionProps> = ({
                       </span>
                     </div>
                     <div className="font-mono-tech text-[11.5px] leading-[1.65] text-[#1D1C1B] bg-[#FAF9F7] rounded-[10px] p-2.5 border border-black/[0.06] flex-1 overflow-hidden">
-                      {renderLightLimeSnippet(
-                        activeSample.combined_text || activeSample.body,
-                        activeSample.distilbert.top_features_for_predicted
-                      )}
+                      {renderLightLimeSnippet(displaySnippet, dtFeatures)}
                     </div>
                     <div className="mt-2.5 flex items-center justify-between font-mono-tech text-[10px] text-[#525252]">
                       <span>Membaca konteks kalimat</span>
@@ -345,7 +391,7 @@ export const IntegrationSection: React.FC<IntegrationSectionProps> = ({
                     </div>
                     <div className="space-y-1.5 my-auto">
                       {(() => {
-                        const feats = activeSample.distilbert.top_features_for_predicted.slice(0, 5);
+                        const feats = dtFeatures.slice(0, 5);
                         const maxW = Math.max(0.01, ...feats.map((f) => Math.abs(f.weight)));
                         return feats.map((f) => {
                           const pos = f.weight >= 0;
