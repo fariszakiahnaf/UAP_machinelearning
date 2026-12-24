@@ -14,11 +14,9 @@ import {
   ShieldCheck,
   Sparkles,
   Target,
-  Terminal,
   Wand2,
   CheckCircle2,
   XCircle,
-  AlertTriangle,
 } from "lucide-react";
 import type {
   EdaStats,
@@ -40,6 +38,7 @@ import { JockeyPill } from "../primitives/JockeyPill";
 import { JockeyButton } from "../primitives/JockeyButton";
 import { ArBracketHighlight } from "../primitives/ArBracketHighlight";
 import { StarburstGlyph } from "../primitives/JockeyLogo";
+import { InteractiveAiPipeline } from "./InteractiveAiPipeline";
 
 interface UseCasesSectionProps {
   results: ResultsSummary;
@@ -1506,21 +1505,21 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
         </div>
 
         {/* ================================================================
-            3.3 CARA KERJA AI DI BALIK LAYAR (PENJELASAN AWAM PEMBERSIHAN DATA)
+            3.3 INTERACTIVE ANIMATED PIPELINE: ALUR CARA KERJA AI
            ================================================================ */}
         <div className="py-16 md:py-24 border-t border-white/10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             <div className="lg:col-span-5 space-y-5">
-              <JockeyPill variant="dark">CARA KERJA AI</JockeyPill>
+              <JockeyPill variant="dark">ALUR CARA KERJA AI</JockeyPill>
               <h2 className="font-display text-[34px] sm:text-[44px] lg:text-[48px] font-normal leading-[1.08] tracking-[-0.02em] text-white">
-                AI dibersihkan dari &ldquo;contekan&rdquo; agar menilai dengan adil.
+                Lihat bagaimana pertanyaanmu diproses langkah demi langkah.
               </h2>
               <p className="text-[16px] text-[#B5B5B0] leading-[1.58] max-w-[450px]">
-                Di data mentah, pertanyaan kategori Bagus &amp; Kurang Jelas membawa tag HTML seperti{" "}
-                <code className="font-mono-tech text-[#F5F5F4]">&lt;p&gt;</code>, sedangkan kategori Perlu Edit tidak. Kami membersihkan tag HTML itu (dari 100% turun ke{" "}
-                <span className="text-[#A6EF80]">4,3%</span>) agar{" "}
+                Setiap kali kamu mengirim pertanyaan, sistem otomatis menjalankan 4 tahap: membersihkan &ldquo;contekan&rdquo; tag HTML (100% →{" "}
+                <span className="text-[#A6EF80]">4,3%</span>), menilai lewat{" "}
                 <strong className="text-white font-normal">Bi-LSTM</strong> &amp;{" "}
-                <strong className="text-white font-normal">DistilBERT</strong> benar-benar menilai isi pertanyaan, bukan sekadar formatnya.
+                <strong className="text-white font-normal">DistilBERT</strong>, lalu menampilkan alasan kata{" "}
+                <strong className="text-white font-normal">LIME</strong> dan 6 saran perbaikan.
               </p>
               <div className="pt-2">
                 <JockeyButton
@@ -1533,110 +1532,7 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-[28px] bg-[#060606] border border-white/10 p-5 sm:p-6 space-y-4">
-                <div className="rounded-[14px] bg-[#111110] border border-white/10 p-4 font-mono-tech text-[12px] sm:text-[12.5px] leading-[1.65] overflow-x-auto">
-                  <div className="flex items-center gap-2 text-[#A3A3A3] text-[10.5px] mb-2">
-                    <Terminal className="w-3.5 h-3.5 text-[#FF69A0]" />
-                    <span>Alur otomatis setiap kali kamu klik &ldquo;Cek Kualitas&rdquo;</span>
-                  </div>
-                  <pre className="m-0 text-[#F5F5F4]">
-                    <code>
-                      <span className="text-[#A3A3A3]">1. teks_bersih = </span>
-                      <span className="text-[#FF69A0]">bersihkan_format_html</span>
-                      <span>(</span>
-                      <span className="text-[#FF7A3C]">judul</span>
-                      <span>, </span>
-                      <span className="text-[#FF7A3C]">isi</span>
-                      <span>, </span>
-                      <span className="text-[#FF7A3C]">topik</span>
-                      <span>)</span>
-                      {"\n"}
-                      <span className="text-[#A3A3A3]">2. hasil_ai    = </span>
-                      <span className="text-[#FF69A0]">nilai_dengan_model</span>
-                      <span>(teks_bersih, model=</span>
-                      <span className="text-[#A6EF80]">&quot;Bi-LSTM / DistilBERT&quot;</span>
-                      <span>)</span>
-                    </code>
-                  </pre>
-                </div>
-
-                {/* 3 Kartu Tahap Proses */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="rounded-[10px] bg-[#141413] border border-[#FF5C3E]/30 p-3 flex flex-col justify-between min-h-[126px]">
-                    <div className="flex items-center gap-1.5 font-mono-tech text-[9.5px] text-[#FF7A59]">
-                      <AlertTriangle className="w-3 h-3 shrink-0" />
-                      <span>1. TEKS MENTAH (100% HTML)</span>
-                    </div>
-                    <div className="font-mono-tech text-[10.5px] text-[#D4D4D0] leading-snug my-2">
-                      <span className="text-[#FF5C3E]">&lt;p&gt;&lt;code&gt;</span>pd.read_html()
-                      <span className="text-[#FF5C3E]">&lt;/code&gt;&lt;/p&gt;</span>
-                    </div>
-                    <span className="self-start px-1.5 py-[2px] rounded-[3.4px] bg-black/60 border border-white/15 font-mono-tech text-[9px] text-[#FF7A59]">
-                      RAWAN MENYONTEK
-                    </span>
-                  </div>
-
-                  <div className="rounded-[10px] bg-[#141413] border border-[#A6EF80]/30 p-3 flex flex-col justify-between min-h-[126px]">
-                    <div className="font-mono-tech text-[9.5px] text-[#A6EF80]">
-                      2. TEKS BERSIH (4,3% SISA)
-                    </div>
-                    <div className="font-mono-tech text-[10.5px] text-[#F5F5F4] leading-snug my-2">
-                      pd.read_html() ·{" "}
-                      <span className="text-[#A6EF80]">vector&lt;int&gt;</span> tetap aman
-                    </div>
-                    <span className="self-start px-1.5 py-[2px] rounded-[3.4px] bg-black/60 border border-white/15 font-mono-tech text-[9px] text-[#A6EF80]">
-                      ADIL &amp; RAPI
-                    </span>
-                  </div>
-
-                  <div className="rounded-[10px] bg-[#141413] border border-white/12 p-3 flex flex-col justify-between min-h-[126px]">
-                    <div className="font-mono-tech text-[9.5px] text-[#FFCF9C]">
-                      3. ALASAN KATA (LIME)
-                    </div>
-                    <div className="font-mono-tech text-[10.5px] space-y-0.5 my-2">
-                      <div className="text-[#A6EF80]">+0.24 importerror (bagus)</div>
-                      <div className="text-[#A6EF80]">+0.19 html5lib (bagus)</div>
-                      <div className="text-[#FF7A59]">−0.18 urgent (kurang baik)</div>
-                    </div>
-                    <span className="self-start px-1.5 py-[2px] rounded-[3.4px] bg-black/60 border border-white/15 font-mono-tech text-[9px] text-white">
-                      MUDAH DIPAHAMI
-                    </span>
-                  </div>
-                </div>
-
-                {/* Ringkasan Hasil Nyata */}
-                <div className="rounded-[14px] bg-[#111110] border border-white/10 p-4 font-mono-tech text-[11.5px] sm:text-[12px] leading-[1.6] overflow-x-auto">
-                  <pre className="m-0 text-[#D4D4D0]">
-                    <code>
-                      {"[\n"}
-                      {"  { "}
-                      <span className="text-[#FF7A3C]">&quot;model&quot;</span>:{" "}
-                      <span className="text-[#FFCF9C]">&quot;DistilBERT&quot;</span>,{" "}
-                      <span className="text-[#FF7A3C]">&quot;akurasi_uji&quot;</span>:{" "}
-                      <span className="text-[#A6EF80]">
-                        &quot;{(results.distilbert.accuracy * 100).toFixed(2)}%&quot;
-                      </span>
-                      , <span className="text-[#FF7A3C]">&quot;deteksi_bagus&quot;</span>:{" "}
-                      <span className="text-[#A6EF80]">
-                        &quot;{(results.distilbert.roc_auc_per_class.HQ * 100).toFixed(2)}%&quot;
-                      </span>{" "}
-                      {"},\n"}
-                      {"  { "}
-                      <span className="text-[#FF7A3C]">&quot;model&quot;</span>:{" "}
-                      <span className="text-[#FFCF9C]">&quot;Bi-LSTM&quot;</span>,{" "}
-                      <span className="text-[#FF7A3C]">&quot;kecepatan_cpu&quot;</span>:{" "}
-                      <span className="text-[#A6EF80]">
-                        &quot;{results.bilstm.cpu_latency_ms.toFixed(1)} ms (0,018 dtk)&quot;
-                      </span>
-                      , <span className="text-[#FF7A3C]">&quot;ukuran&quot;</span>:{" "}
-                      <span className="text-[#A6EF80]">
-                        &quot;{results.bilstm.model_size_mb.toFixed(1)} MB&quot;
-                      </span>{" "}
-                      {"}\n]"}
-                    </code>
-                  </pre>
-                </div>
-              </div>
+              <InteractiveAiPipeline results={results} minimalMotion={minimalMotion} />
             </div>
           </div>
 
