@@ -30,9 +30,8 @@ kaggle.json
 .env
 .streamlit/secrets.toml
 
-# Large DistilBERT weights (>100 MB GitHub limit): host on Hugging Face Hub for Streamlit Cloud
-artifacts/distilbert_model/*.safetensors
-artifacts/distilbert_model/*.bin
+# Large DistilBERT weights (>100 MB GitHub limit): keep entire folder local-only so config.json without weights is never pushed
+artifacts/distilbert_model/
 
 # Frontend Node dependencies (keep frontend/dist committed for Streamlit Community Cloud)
 frontend/node_modules/

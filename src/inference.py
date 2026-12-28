@@ -150,9 +150,12 @@ class DistilBertPredictor:
         self.max_len = max_len
         self.labels = LABEL_LIST
 
-        self.tokenizer = AutoTokenizer.from_pretrained(source)
+        is_local = Path(source).is_dir()
+        self.tokenizer = AutoTokenizer.from_pretrained(source, local_files_only=is_local)
         # Always upcast to float32 on CPU to guarantee full compatibility with FP16 safetensors
-        model = AutoModelForSequenceClassification.from_pretrained(source)
+        model = AutoModelForSequenceClassification.from_pretrained(
+            source, local_files_only=is_local
+        )
         if self.device.type == "cpu":
             model = model.float()
         self.model = model.to(self.device).eval()

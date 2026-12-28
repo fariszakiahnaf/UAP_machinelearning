@@ -38,7 +38,7 @@ def explain_with_lime(
         labels=(target_label_id,),
     )
     raw_features = exp.as_list(label=target_label_id)
-    features = [{"word": w, "weight": round(float(wt), 5)} for w, wt in raw_features]
+    features = [{"word": str(w), "weight": round(float(wt), 5)} for w, wt in raw_features]
     return {
         "target_label": LABEL_LIST[target_label_id],
         "features": features,
@@ -89,7 +89,7 @@ def explain_question_with_lime(
         labels=(target_label_id,),
     )
     raw_features = exp.as_list(label=target_label_id)
-    features = [{"word": w, "weight": round(float(wt), 5)} for w, wt in raw_features]
+    features = [{"word": str(w), "weight": round(float(wt), 5)} for w, wt in raw_features]
 
     display_parts = [p for p in [clean_t, clean_b] if p]
     display_text = " — ".join(display_parts) if display_parts else clean_tg
