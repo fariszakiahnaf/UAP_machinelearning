@@ -37,3 +37,9 @@ artifacts/distilbert_model/*.bin
 # Frontend Node dependencies (keep frontend/dist committed for Streamlit Community Cloud)
 frontend/node_modules/
 
+# Internal assistant Q&A guides & design planning notes (keep out of GitHub repo)
+docs/ASSISTANT_QA_GUIDE.md
+desain_spec.md
+rencana_implementasi.md
+design-system/
+

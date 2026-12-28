@@ -165,7 +165,6 @@ LIME (*Local Interpretable Model-agnostic Explanations*) digunakan untuk menjela
 
 - **Live Demo (Streamlit Community Cloud):** *(Tempel tautan deployment Anda di sini setelah publish, contoh: `https://eduask-ai-so-quality.streamlit.app`)*
 - **Notebook Eksperimen Lengkap (Google Colab T4 GPU):** [notebooks/01_training_bilstm_distilbert_lime.ipynb](notebooks/01_training_bilstm_distilbert_lime.ipynb)
-- **Panduan Tanya-Jawab Presentasi Asisten:** [docs/ASSISTANT_QA_GUIDE.md](docs/ASSISTANT_QA_GUIDE.md)
 
 ### Struktur Proyek
 ```text
@@ -185,11 +184,13 @@ LIME (*Local Interpretable Model-agnostic Explanations*) digunakan untuk menjela
 │   ├── inference.py                                 # Engine inferensi Bi-LSTM & DistilBERT (Lokal/HF Hub)
 │   ├── xai_lime.py                                  # Wrapper LIME, HTML token highlighter & ringkasan edukatif
 │   ├── coaching.py                                  # Rubrik MCVE Educational Question Quality Coach
-│   └── ui_styles.py                                 # Preset contoh pertanyaan & styling CSS kustom
-├── artifacts/
-│   ├── bilstm_model/                                # Bobot Bi-LSTM terbaik (20.67 MB), vocab & config
-│   ├── metrics/                                     # Seluruh metrik JSON, history, LIME & error analysis
-│   └── figures/                                     # 8 grafik evaluasi 300 DPI siap laporan
-└── docs/
-    └── ASSISTANT_QA_GUIDE.md                        # Ringkasan teknis persiapan tanya-jawab asisten
+│   ├── translator.py                                # Penerjemah otomatis ID -> EN pelindung blok kode
+│   └── ui_styles.py                                 # Preset contoh pertanyaan & konfigurasi metadata
+├── frontend/
+│   ├── src/                                         # Antarmuka interaktif React + Tailwind + Three.js
+│   └── dist/                                        # Bundel produksi terkompilasi untuk Streamlit Cloud
+└── artifacts/
+    ├── bilstm_model/                                # Bobot Bi-LSTM terbaik (20.67 MB), vocab & config
+    ├── metrics/                                     # Seluruh metrik JSON, history, LIME & error analysis
+    └── figures/                                     # 8 grafik evaluasi 300 DPI siap laporan
 ```
