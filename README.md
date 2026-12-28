@@ -163,7 +163,7 @@ LIME (*Local Interpretable Model-agnostic Explanations*) digunakan untuk menjela
 
 ## 5. Live Demo Link
 
-- **Live Demo (Streamlit Community Cloud):** *(Tempel tautan deployment Anda di sini setelah publish, contoh: `https://eduask-ai-so-quality.streamlit.app`)*
+- **Live Demo (Streamlit Community Cloud):** *(Tempel tautan deployment Anda di sini setelah publish, contoh: `[https://eduask-ai-so-quality.streamlit.app](https://uapmachinelearning-faris.streamlit.app/)`)*
 - **Notebook Eksperimen Lengkap (Google Colab T4 GPU):** [notebooks/01_training_bilstm_distilbert_lime.ipynb](notebooks/01_training_bilstm_distilbert_lime.ipynb)
 
 ### Struktur Proyek
