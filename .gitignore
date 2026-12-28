@@ -30,8 +30,9 @@ kaggle.json
 .env
 .streamlit/secrets.toml
 
-# Large DistilBERT weights (>100 MB GitHub limit): keep entire folder local-only so config.json without weights is never pushed
-artifacts/distilbert_model/
+# Unsharded DistilBERT weights (>100 MB GitHub limit): sharded <70 MB files in artifacts/distilbert_model/ ARE tracked
+artifacts/distilbert_model/model.safetensors
+artifacts/distilbert_model/*.bin
 
 # Frontend Node dependencies (keep frontend/dist committed for Streamlit Community Cloud)
 frontend/node_modules/
